@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập khách hàng (OTP) — v1-phone-otp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- Khung Website khách hàng (giữ nguyên phong cách pub-header của 00-full-mvp) -->
+    <div class="site" id="site">
+      <header class="pub-header">
+        <div class="pub-brand">
+          <div class="pub-logo-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3"/></svg>
+          </div>
+          <div>
+            <span class="pub-brand-name">Minh Quang</span>
+            <span class="pub-brand-sub">OPTICAL STUDIO · 148 XÃ ĐÀN</span>
+          </div>
+        </div>
+        <span class="pub-where">Sổ Kính</span>
+      </header>
+
+      <!-- Điểm nhúng: màn 06-order-lookup-eye-book gọi OtpLogin.mount(el, {onSuccess}) -->
+      <main id="otpRoot" class="otp-root" aria-live="polite"></main>
+
+      <footer class="pub-foot">Cần hỗ trợ? Gọi cửa hàng <b>024 3888 9999</b> · 8:00–20:00</footer>
+    </div>
+
+    <!-- Bảng điều khiển DEMO: không thuộc sản phẩm thật -->
+    <aside class="demo" id="demo" aria-label="Bảng điều khiển demo">
+      <div class="demo-head">
+        <span class="demo-tag">CHỈ DEMO · không thuộc sản phẩm</span>
+        <button type="button" class="demo-toggle" id="demoToggle" aria-expanded="true">Thu gọn</button>
+      </div>
+      <div class="demo-body" id="demoBody">
+        <section>
+          <h3>1. Chọn SĐT thử</h3>
+          <div class="demo-list" id="demoPhones"></div>
+        </section>
+        <section>
+          <h3>2. Tin nhắn giả lập (không gửi thật)</h3>
+          <div class="demo-sms" id="demoSms"><span class="muted">Chưa có mã nào được sinh.</span></div>
+          <label class="chip chip-sm"><input type="checkbox" id="demoFast" /><span>Rút ngắn thời gian (hiệu lực 30s, gửi lại 10s)</span></label>
+          <label class="chip chip-sm"><input type="checkbox" id="demoBanner" checked /><span>Hiện tin nhắn giả lập phía trên form</span></label>
+        </section>
+        <section>
+          <h3>3. Tua nhanh trạng thái</h3>
+          <div class="demo-actions">
+            <button type="button" class="btn btn-sm" data-demo="skipCooldown">Bỏ qua đếm ngược gửi lại</button>
+            <button type="button" class="btn btn-sm" data-demo="expire">Cho mã hết hạn</button>
+            <button type="button" class="btn btn-sm" data-demo="fillWrong">Điền mã sai</button>
+            <button type="button" class="btn btn-sm" data-demo="fillRight">Điền mã đúng</button>
+            <button type="button" class="btn btn-sm" data-demo="unlock">Mở khoá giới hạn</button>
+            <button type="button" class="btn btn-sm btn-danger" data-demo="reset">Làm lại từ đầu</button>
+          </div>
+        </section>
+        <section>
+          <h3>4. Kết quả bàn giao cho màn 06</h3>
+          <pre class="demo-pre" id="demoOut">// chưa xác thực</pre>
+        </section>
+        <section>
+          <h3>Giả định chờ DEC-030 (P03)</h3>
+          <ul class="demo-assume">
+            <li>Mã 6 số, hiệu lực 5 phút.</li>
+            <li>Gửi lại sau 60 giây; tối đa 3 lần gửi / 15 phút.</li>
+            <li>Tối đa 5 lần nhập sai / mã; vượt thì khoá 15 phút (theo mức DEC-015).</li>
+            <li>Kênh nhận mã: Zalo OA hoặc email theo kênh đã đăng ký — chưa chốt, UI chỉ nói “kênh đã đăng ký”.</li>
+          </ul>
+        </section>
+      </div>
+    </aside>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

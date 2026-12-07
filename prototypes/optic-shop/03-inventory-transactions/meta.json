@@ -1,0 +1,19 @@
+{
+  "project": "optic-shop",
+  "slug": "03-inventory-transactions",
+  "title": "Kho hàng và giao dịch kho",
+  "domain": "02-management-saas",
+  "persona": "operator-admin",
+  "approved_version": "",
+  "versions": [
+    {
+      "version": "v1-multi-line-ledger",
+      "created_at": "2026-12-07T13:40:49+07:00",
+      "phase": "P05",
+      "stage": "phase",
+      "notes": "Lập phiếu kho nhiều dòng: chọn sản phẩm → bắt buộc chọn biến thể (màu/size) hoặc dải độ SPH/CYL có tồn hiện tại; Nhập/Xuất/Điều chỉnh; PO; cảnh báo xuất quá tồn; xác nhận trước khi ghi; sổ giao dịch lọc được. Sửa căn lệch chip/checkbox/select.",
+      "rev": 1,
+      "sealed": false
+    }
+  ]
+}

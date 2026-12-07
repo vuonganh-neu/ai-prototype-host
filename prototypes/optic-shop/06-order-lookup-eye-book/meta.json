@@ -1,0 +1,19 @@
+{
+  "project": "optic-shop",
+  "slug": "06-order-lookup-eye-book",
+  "title": "Tra cứu đơn và Sổ kính",
+  "domain": "02-management-saas",
+  "persona": "consumer-reader",
+  "approved_version": "",
+  "versions": [
+    {
+      "version": "v1-mobile-portal",
+      "created_at": "2026-12-07T13:41:00+07:00",
+      "phase": "P05",
+      "stage": "phase",
+      "notes": "Cổng khách (mobile-first) sau SĐT+OTP giả lập: danh sách đơn nhiều trạng thái (lọc/tải thêm), Sổ kính giữ bố cục cũ (biểu đồ độ cận, bộ kính, lịch sử đo/toa) tối ưu 375px/tablet; dữ liệu mẫu nhiều đơn, nhiều lần khám, danh sách dài, trạng thái rỗng; sửa căn lệch chip/checkbox/select.",
+      "rev": 1,
+      "sealed": false
+    }
+  ]
+}

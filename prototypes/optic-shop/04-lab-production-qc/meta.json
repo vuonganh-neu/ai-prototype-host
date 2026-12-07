@@ -1,0 +1,19 @@
+{
+  "project": "optic-shop",
+  "slug": "04-lab-production-qc",
+  "title": "Sản xuất Lab và QC",
+  "domain": "02-management-saas",
+  "persona": "operator-admin",
+  "approved_version": "",
+  "versions": [
+    {
+      "version": "v1-kanban-table-gates",
+      "created_at": "2026-12-07T13:40:50+07:00",
+      "phase": "P05",
+      "stage": "phase",
+      "notes": "Kanban + chế độ Bảng (tìm kiếm, lọc trạng thái/KTV), kéo thả có cổng QC và xác nhận nhảy bước, thay thế bằng nút/bàn phím cho tablet, bảng đơn Lab đã hoàn thành cuộn được, sửa căn lệch chip/checkbox/select.",
+      "rev": 1,
+      "sealed": false
+    }
+  ]
+}

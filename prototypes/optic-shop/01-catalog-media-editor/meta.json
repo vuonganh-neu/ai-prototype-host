@@ -1,10 +1,10 @@
 {
   "project": "optic-shop",
   "slug": "01-catalog-media-editor",
-  "title": "Sản phẩm, Biến thể & Ma trận Tròng kính",
+  "title": "Thêm/sửa sản phẩm",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "",
+  "approved_version": "v2-variants-lens-matrix",
   "versions": [
     {
       "version": "v1-dynamic-studio",
@@ -82,6 +82,17 @@
           "at": "2026-11-24T17:44:58+07:00"
         }
       ]
+    },
+    {
+      "version": "v3-type-aware-stock-tiers",
+      "created_at": "2026-12-07T13:40:21+07:00",
+      "phase": "P05",
+      "stage": "phase",
+      "notes": "v3: form đổi theo loại sản phẩm (tròng/gọng/gọng có biến thể/phụ kiện), nhập tồn theo dải độ SPH×CYL, guide + biểu đồ dải độ chống chồng lấn/khoảng hở, sửa căn lệch checkbox/select",
+      "rev": 1,
+      "sealed": false
     }
-  ]
+  ],
+  "promoted_at": "2026-11-24T19:24:49+07:00",
+  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d"
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-24T18:44:01+07:00",
+  "updated_at": "2026-12-07T13:44:39+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -441,7 +441,8 @@
       "slug": "optic-shop",
       "phases": [
         "P00A",
-        "P01D"
+        "P01D",
+        "P05"
       ],
       "features": [
         {
@@ -519,13 +520,14 @@
         },
         {
           "slug": "01-catalog-media-editor",
-          "title": "Sản phẩm, Biến thể & Ma trận Tròng kính",
+          "title": "Thêm/sửa sản phẩm",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "",
-          "promoted_to": "",
+          "approved_version": "v2-variants-lens-matrix",
+          "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d",
           "phases": [
-            "P01D"
+            "P01D",
+            "P05"
           ],
           "versions": [
             {
@@ -597,18 +599,34 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v3-type-aware-stock-tiers",
+              "created_at": "2026-12-07T13:40:21+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "v3: form đổi theo loại sản phẩm (tròng/gọng/gọng có biến thể/phụ kiện), nhập tồn theo dải độ SPH×CYL, guide + biểu đồ dải độ chống chồng lấn/khoảng hở, sửa căn lệch checkbox/select",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
         {
           "slug": "02-clinical-exam-rx",
-          "title": "Đo mắt & Phiếu Khúc xạ Chuẩn Lâm sàng",
+          "title": "Đo mắt và Toa kính",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "",
-          "promoted_to": "",
+          "approved_version": "v2-clinical-rx-sheet",
+          "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d",
           "phases": [
-            "P01D"
+            "P01D",
+            "P05"
           ],
           "versions": [
             {
@@ -677,6 +695,133 @@
                     "IDEA": 1
                   }
                 },
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v3-guided-exam-flow",
+              "created_at": "2026-12-07T13:41:10+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "v3 (P05): luồng khám dạng stepper theo quy trình cửa hàng kính VN (đo máy → thử kính/PD → thị lực/kết luận/ký), ẩn trường theo loại khám, bỏ đo chuyên sâu bệnh viện khỏi luồng chính, giữ split-view lịch sử + biểu đồ SE, sửa căn lệch checkbox/select.",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "03-inventory-transactions",
+          "title": "Kho hàng và giao dịch kho",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "",
+          "promoted_to": "",
+          "phases": [
+            "P05"
+          ],
+          "versions": [
+            {
+              "version": "v1-multi-line-ledger",
+              "created_at": "2026-12-07T13:40:49+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "Lập phiếu kho nhiều dòng: chọn sản phẩm → bắt buộc chọn biến thể (màu/size) hoặc dải độ SPH/CYL có tồn hiện tại; Nhập/Xuất/Điều chỉnh; PO; cảnh báo xuất quá tồn; xác nhận trước khi ghi; sổ giao dịch lọc được. Sửa căn lệch chip/checkbox/select.",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "04-lab-production-qc",
+          "title": "Sản xuất Lab và QC",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "",
+          "promoted_to": "",
+          "phases": [
+            "P05"
+          ],
+          "versions": [
+            {
+              "version": "v1-kanban-table-gates",
+              "created_at": "2026-12-07T13:40:50+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "Kanban + chế độ Bảng (tìm kiếm, lọc trạng thái/KTV), kéo thả có cổng QC và xác nhận nhảy bước, thay thế bằng nút/bàn phím cho tablet, bảng đơn Lab đã hoàn thành cuộn được, sửa căn lệch chip/checkbox/select.",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "05-customer-login-otp",
+          "title": "Đăng nhập khách hàng (OTP)",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "",
+          "promoted_to": "",
+          "phases": [
+            "P05"
+          ],
+          "versions": [
+            {
+              "version": "v1-phone-otp",
+              "created_at": "2026-12-07T13:40:46+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "Mobile-first: nhập SĐT -> OTP 6 số -> chọn hồ sơ -> vào tra cứu. Sinh/kiểm OTP mô phỏng, không gửi thật (P03). Kênh/giới hạn là placeholder chờ DEC-030.",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "06-order-lookup-eye-book",
+          "title": "Tra cứu đơn và Sổ kính",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "",
+          "promoted_to": "",
+          "phases": [
+            "P05"
+          ],
+          "versions": [
+            {
+              "version": "v1-mobile-portal",
+              "created_at": "2026-12-07T13:41:00+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "Cổng khách (mobile-first) sau SĐT+OTP giả lập: danh sách đơn nhiều trạng thái (lọc/tải thêm), Sổ kính giữ bố cục cũ (biểu đồ độ cận, bộ kính, lịch sử đo/toa) tối ưu 375px/tablet; dữ liệu mẫu nhiều đơn, nhiều lần khám, danh sách dài, trạng thái rỗng; sửa căn lệch chip/checkbox/select.",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
                 "stale": [],
                 "open": 0
               }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho hàng và giao dịch kho — v1-multi-line-ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="proto-bar no-print">
+    <div class="proto-bar-inner">
+      <div class="proto-switch-group" role="tablist">
+        <button class="proto-switch-btn active" role="tab" data-testid="shell.surface.store">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Quản lý Cửa hàng &amp; Lab</span>
+        </button>
+        <button class="proto-switch-btn" role="tab" id="pubBtn" data-testid="shell.surface.public">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Website &amp; Sổ Kính</span>
+        </button>
+      </div>
+      <div class="proto-bar-meta">
+        <span class="proto-ver-pill">P05 · v1-multi-line-ledger</span>
+        <button class="proto-reset-btn" id="resetDemoBtn" data-testid="shell.reset" title="Khôi phục dữ liệu mẫu ban đầu">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="storeSurface" class="app-layout" data-screen="store" data-testid="store.screen">
+    <aside class="sidebar no-print" id="storeSidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3M2.5 13l1-5h2M21.5 13l-1-5h-2"/></svg></div>
+          <div class="sidebar-brand-text"><div class="sidebar-brand-name">Minh Quang</div><div class="sidebar-brand-sub">Quản lý cửa hàng kính</div></div>
+        </div>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Thu gọn / Mở rộng menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+      <div class="sidebar-bottom-meta"><div class="sidebar-version-tag">v3.0 · Single Store</div></div>
+    </aside>
+
+    <div class="app-body" id="appBody">
+      <header class="app-header no-print">
+        <div class="app-header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+          <span class="header-crumb" data-testid="store.crumb">Kho hàng &amp; Sổ giao dịch</span>
+        </div>
+        <div class="app-header-center">
+          <button class="global-search-trigger" id="globalSearchTrigger" title="Tìm nhanh (⌘K)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Tra cứu nhanh khách, SĐT, đơn hàng, mã kính...</span><kbd>⌘K</kbd>
+          </button>
+        </div>
+        <div class="app-header-right">
+          <button class="btn btn-primary btn-sm" id="headerNewOrderBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span>Đơn mới</span></button>
+          <button class="header-zalo-btn" id="openZaloBtn" title="Zalo OA Outbox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="header-zalo-count">2</span></button>
+          <div class="role-switcher-box">
+            <div class="role-avatar" id="roleAvatar">Q</div>
+            <select id="roleSelect" data-testid="shell.role" class="header-role-select" aria-label="Chọn vai trò nhân viên">
+              <option value="OWNER_ADMIN">Chủ cửa hàng · ADMIN</option>
+              <option value="SALES_CASHIER">Thu ngân / Tư vấn · POS</option>
+              <option value="OPTOMETRIST">KTV Khúc xạ · ĐO MẮT</option>
+              <option value="LAB_TECHNICIAN">KTV Gia công · LAB</option>
+            </select>
+          </div>
+        </div>
+      </header>
+      <main class="app-main" id="storeMain"></main>
+      <footer class="app-footer no-print">
+        <div>© 2026 Kính Mắt Minh Quang · 148 Xã Đàn, Đống Đa, Hà Nội</div>
+        <div class="muted-xs">Nền tảng Quản lý Cửa hàng Quang học &amp; Phòng Lab Nội bộ · Dữ liệu lưu cục bộ trên trình duyệt (P05 Prototype)</div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="sidebarBackdrop" class="drawer-backdrop hidden no-print"></div>
+  <div id="modalRoot"></div>
+  <div class="toast-container" id="toastBox"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu đơn và Sổ kính — v1-mobile-portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Thanh giả lập cổng vào: CHỈ có trong mockup. Bản thật = luồng SĐT + OTP (05-customer-login-otp). -->
+  <div class="mock-bar" data-testid="mock.gate">
+    <span class="mock-tag">MOCKUP</span>
+    <label for="gateSelect" class="mock-lbl">Cổng vào (giả lập)</label>
+    <select id="gateSelect" class="select select-sm" data-testid="mock.gate.select">
+      <option value="lan">Đã xác thực · Nguyễn Thị Lan (nhiều đơn, nhiều toa)</option>
+      <option value="khoa">Đã xác thực · Trần Minh Khoa (ít dữ liệu)</option>
+      <option value="nam">Đã xác thực · Lê Hoàng Nam (khách mới, rỗng)</option>
+      <option value="out">Chưa xác thực (placeholder OTP)</option>
+    </select>
+  </div>
+
+  <header class="pub-header">
+    <div class="pub-container pub-header-top">
+      <div class="pub-brand">
+        <div class="pub-logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3"/></svg></div>
+        <div><span class="pub-brand-name">Minh Quang</span><span class="pub-brand-sub">OPTICAL STUDIO · 148 XÃ ĐÀN</span></div>
+      </div>
+      <div id="whoBox" class="who-box"></div>
+    </div>
+    <div class="pub-nav-strip"><div class="pub-container pub-nav-scroll" id="siteNav"></div></div>
+  </header>
+
+  <main id="main" class="pub-main" data-testid="portal.main"></main>
+
+  <footer class="pub-footer">
+    <div class="pub-container">
+      <div class="pub-footer-grid">
+        <div><strong>Kính Mắt Minh Quang</strong><div class="foot-sub">148 Xã Đàn, Hà Nội · 024 3xxx xxxx<br/>Mở cửa 8:00–20:30 mỗi ngày</div></div>
+        <div><button class="pub-footer-link">Chính sách bảo hành</button><button class="pub-footer-link">Đổi trả &amp; giao nhận</button></div>
+        <div><button class="pub-footer-link">Đặt lịch đo mắt</button><button class="pub-footer-link">Quyền riêng tư</button></div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sheetBackdrop" class="sheet-backdrop hidden"></div>
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

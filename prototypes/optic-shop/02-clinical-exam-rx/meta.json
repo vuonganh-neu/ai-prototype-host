@@ -1,10 +1,10 @@
 {
   "project": "optic-shop",
   "slug": "02-clinical-exam-rx",
-  "title": "Đo mắt & Phiếu Khúc xạ Chuẩn Lâm sàng",
+  "title": "Đo mắt và Toa kính",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "",
+  "approved_version": "v2-clinical-rx-sheet",
   "versions": [
     {
       "version": "v1-clinical-refraction",
@@ -62,6 +62,17 @@
       ],
       "sealed_at": "2026-11-24T18:43:50+07:00",
       "sealed_by": "vuonganhvu"
+    },
+    {
+      "version": "v3-guided-exam-flow",
+      "created_at": "2026-12-07T13:41:10+07:00",
+      "phase": "P05",
+      "stage": "phase",
+      "notes": "v3 (P05): luồng khám dạng stepper theo quy trình cửa hàng kính VN (đo máy → thử kính/PD → thị lực/kết luận/ký), ẩn trường theo loại khám, bỏ đo chuyên sâu bệnh viện khỏi luồng chính, giữ split-view lịch sử + biểu đồ SE, sửa căn lệch checkbox/select.",
+      "rev": 1,
+      "sealed": false
     }
-  ]
+  ],
+  "promoted_at": "2026-11-24T19:24:49+07:00",
+  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d"
 }
