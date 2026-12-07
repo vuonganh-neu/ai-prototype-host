@@ -293,7 +293,7 @@
       if (!form.autoref.skip && hasEyeData(ar) && hasEyeData(e) && Math.abs(calcSE(toMinusCyl(e, conv)) - calcSE(toMinusCyl(ar, 'MINUS'))) >= 1) {
         add(2, 'warn', `Số thử kính ${side} lệch số máy từ 1.00 D trở lên.`, 'Kiểm tra lại: thử kính lại hoặc ghi chú lý do (khách điều tiết, tròng kính cũ).');
       }
-      if (showAdd() && (roundQuarter(e.add) < 0.75 || roundQuarter(e.add) > 3.5)) add(2, form.type === 'MULTI' ? 'block' : 'warn', `ADD ${side} thường trong khoảng +0.75 đến +3.50 D.`, 'Tham khảo theo tuổi: khoảng +1.00 (40–45), +1.75 (50), +2.50 (60+). Chỉ để gợi ý.');
+      if (showAdd() && isNum(e.sph) && (roundQuarter(e.add) < 0.75 || roundQuarter(e.add) > 3.5)) add(2, form.type === 'MULTI' ? 'block' : 'warn', `ADD ${side} thường trong khoảng +0.75 đến +3.50 D.`, 'Tham khảo theo tuổi: khoảng +1.00 (40–45), +1.75 (50), +2.50 (60+). Chỉ để gợi ý.');
     });
     const pdNeeded = form.type === 'MULTI' || (isNum(form.pdOd) && !isNum(form.pdOs));
     if (!isNum(form.pdOd) || !isNum(form.pdOs)) add(2, pdNeeded ? 'block' : 'warn', 'Chưa có PD từng mắt.', 'PD một mắt (mono) tính từ sống mũi đến tâm đồng tử, thường 28–35 mm. Bắt buộc với đa tròng.');
@@ -450,13 +450,14 @@
     return `<div class="block-card"><div class="block-head"><h3 class="block-title">Thị lực</h3>
         <details class="inline-more"><summary>Đổi thang thị lực</summary><select class="select" aria-label="Thang thị lực" data-k="vaScale" data-kind="scale" ${locked() ? 'disabled' : ''}>${Object.entries(VA_SCALES).map(([k, s]) => `<option value="${k}" ${form.vaScale === k ? 'selected' : ''}>${s.label}</option>`).join('')}</select></details></div>
       ${note('info', 'Đo bằng bảng thị lực ở 5 m, từng mắt rồi hai mắt. Ghi cả <strong>không kính</strong> và <strong>có kính thử cuối</strong>.')}
-      <div class="table-scroll"><div class="va-grid"><div class="va-col"><h4>Mắt phải (OD)</h4>${vaSelect('va.odU', 'Không kính')}${vaSelect('va.odB', 'Có kính')}${phField('odB', 'mắt phải')}</div>
-        <div class="va-col"><h4>Mắt trái (OS)</h4>${vaSelect('va.osU', 'Không kính')}${vaSelect('va.osB', 'Có kính')}${phField('osB', 'mắt trái')}</div>
-        <div class="va-col"><h4>Hai mắt</h4>${vaSelect('va.bino', 'Có kính')}</div></div></div></div>
+      <div class="va-grid"><h4>Mắt phải (OD)</h4><h4>Mắt trái (OS)</h4><h4>Hai mắt</h4>
+        ${vaSelect('va.odU', 'Không kính')}${vaSelect('va.osU', 'Không kính')}<div class="va-empty" aria-hidden="true"></div>
+        ${vaSelect('va.odB', 'Có kính')}${vaSelect('va.osB', 'Có kính')}${vaSelect('va.bino', 'Có kính')}
+        ${phField('odB', 'mắt phải') || '<div class="va-empty" aria-hidden="true"></div>'}${phField('osB', 'mắt trái') || '<div class="va-empty" aria-hidden="true"></div>'}<div class="va-empty" aria-hidden="true"></div></div></div>
 
       <div class="block-card"><h3 class="block-title">Kết luận tự tính (từ số thử kính)</h3>
         <div class="table-scroll"><table class="rx-table summary"><thead><tr><th>Mắt</th><th>Toa nhìn xa (trụ âm)</th><th>SE</th><th>Phân loại</th></tr></thead><tbody>
-        ${['od', 'os'].map((k, i) => `<tr><th scope="row"><span class="eye-tag">${k.toUpperCase()}</span></th><td>${eyeLine(m[i])}${showAdd() ? `<div class="muted-xs">Gần: ${fmtD(m[i].sph + form[k].add)} (ADD ${fmtD(form[k].add)})</div>` : ''}</td><td class="mono">${fmtD(cls[i].se)}</td><td>${cls[i].labels.map((l) => `<span class="badge ${l.cls}">${l.text}</span>`).join(' ')}</td></tr>`).join('')}
+        ${['od', 'os'].map((k, i) => `<tr><th scope="row"><span class="eye-tag">${k.toUpperCase()}</span></th><td>${eyeLine(m[i])}${showAdd() ? `<div class="muted-xs">Gần: ${fmtD(m[i].sph + form[k].add)} (ADD ${fmtD(form[k].add)})</div>` : ''}</td><td class="mono">${hasEyeData(form[k]) ? fmtD(cls[i].se) : '—'}</td><td>${hasEyeData(form[k]) ? cls[i].labels.map((l) => `<span class="badge ${l.cls}">${l.text}</span>`).join(' ') : '<span class="muted-xs">Chưa nhập số thử kính</span>'}</td></tr>`).join('')}
         </tbody></table></div>
         ${aniso ? note('warn', 'Hai mắt lệch khúc xạ từ 2.00 D: dễ chênh kích thước ảnh. Tư vấn tròng mỏng/nhẹ, báo khách thời gian làm quen.') : ''}</div>
 
