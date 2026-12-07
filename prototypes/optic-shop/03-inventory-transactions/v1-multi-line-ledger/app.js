@@ -80,7 +80,7 @@
   ]);
   const L = (id, slip, at, pid, oid, type, delta, after, ref, note, by) => ({ id, slip, at, pid, oid, type, delta, after, ref, note, by });
   const seedLedger = () => ([
-    L('GD-016', 'PK-2612-003', '2026-12-05 16:40', 'P01', 'V01a', 'SALE_OUT', -1, 3, 'ORD-2612-009', 'Bán qua POS', 'Hệ thống POS'),
+    L('GD-016', 'PK-2612-003', '2026-12-07 09:10', 'P01', 'V01a', 'SALE_OUT', -1, 3, 'ORD-2612-009', 'Bán qua POS', 'Hệ thống POS'),
     L('GD-015', 'PK-2612-002', '2026-12-05 09:20', 'P13', 'T13c', 'LAB_CONSUME', -1, 3, 'JOB-2612-004', 'Xuất phôi cho phiếu Lab', 'Lê Thị Hạnh (Lab)'),
     L('GD-014', 'PK-2612-002', '2026-12-05 09:20', 'P13', 'T13b', 'LAB_CONSUME', -1, 8, 'JOB-2612-003', 'Xuất phôi cho phiếu Lab', 'Lê Thị Hạnh (Lab)'),
     L('GD-013', 'PK-2612-001', '2026-12-03 14:05', 'P16', 'T16b', 'LAB_SPOILAGE', -1, 1, 'JOB-2612-001', 'Mài hỏng mắt phải — làm lại', 'Lê Thị Hạnh (Lab)'),
