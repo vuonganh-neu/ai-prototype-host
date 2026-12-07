@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T14:32:17+07:00",
+  "updated_at": "2026-12-07T17:24:42+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -817,6 +817,21 @@
               "phase": "P05",
               "stage": "phase",
               "notes": "Cổng khách (mobile-first) sau SĐT+OTP giả lập: danh sách đơn nhiều trạng thái (lọc/tải thêm), Sổ kính giữ bố cục cũ (biểu đồ độ cận, bộ kính, lịch sử đo/toa) tối ưu 375px/tablet; dữ liệu mẫu nhiều đơn, nhiều lần khám, danh sách dài, trạng thái rỗng; sửa căn lệch chip/checkbox/select.",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v2-split-screens",
+              "created_at": "2026-12-07T16:45:41+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "Bỏ thanh tab Đơn hàng/Sổ kính: mỗi mục menu (Tra cứu đơn / Lab, Sổ Kính cá nhân) là một màn hình riêng. Header giữ cố định vùng tài khoản: đăng xuất hiện nút Đăng nhập, Đặt lịch đo mắt không bị dịch chỗ.",
               "rev": 1,
               "sealed": false,
               "review": {

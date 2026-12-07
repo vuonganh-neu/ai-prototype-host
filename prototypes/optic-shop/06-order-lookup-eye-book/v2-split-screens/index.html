@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu đơn và Sổ kính — v2-split-screens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Thanh giả lập cổng vào: CHỈ có trong mockup. Bản thật = luồng SĐT + OTP (05-customer-login-otp). -->
+  <div class="mock-bar" data-testid="mock.gate">
+    <span class="mock-tag">MOCKUP</span>
+    <label for="gateSelect" class="mock-lbl">Cổng vào (giả lập)</label>
+    <select id="gateSelect" class="select select-sm" data-testid="mock.gate.select">
+      <option value="lan">Đã xác thực · Nguyễn Thị Lan (nhiều đơn, nhiều toa)</option>
+      <option value="khoa">Đã xác thực · Trần Minh Khoa (ít dữ liệu)</option>
+      <option value="nam">Đã xác thực · Lê Hoàng Nam (khách mới, rỗng)</option>
+      <option value="out">Chưa xác thực (placeholder OTP)</option>
+    </select>
+  </div>
+
+  <header class="pub-header" data-testid="portal-header">
+    <div class="pub-container">
+      <div class="pub-topbar">
+        <div class="pub-brand">
+          <div class="pub-logo-mark">M</div>
+          <div><span class="pub-brand-name">Kính Mắt Minh Quang</span><span class="pub-brand-sub">148 Xã Đàn, Đống Đa, Hà Nội</span></div>
+        </div>
+        <div class="pub-top-right">
+          <span class="pub-hotline">Hotline: 024 3888 9999</span>
+          <button class="btn btn-primary btn-sm" id="topBooking">Đặt lịch đo mắt</button>
+        </div>
+        <!-- Vùng tài khoản luôn có mặt, rộng cố định: đã đăng nhập = chip người dùng; đăng xuất = nút Đăng nhập -->
+        <div id="whoBox" class="who-box" data-testid="header.account"></div>
+      </div>
+      <nav class="pub-nav-strip" id="siteNav" aria-label="Điều hướng cổng khách hàng"></nav>
+    </div>
+  </header>
+
+  <main id="main" class="pub-main" data-testid="portal.main"></main>
+
+  <footer class="pub-footer" data-testid="portal-footer">
+    <div class="pub-container">
+      <div class="pub-footer-grid">
+        <div>
+          <div class="foot-brand">Kính Mắt Minh Quang</div>
+          <p class="foot-p">Địa chỉ: 148 Xã Đàn, Đống Đa, Hà Nội<br/>Điện thoại / Zalo: <span class="mono">024 3888 9999</span><br/>Giờ mở cửa: 08:30 – 20:30 (Tất cả các ngày)</p>
+        </div>
+        <div>
+          <div class="foot-h">Thông tin Chuyển khoản Chính thức</div>
+          <div class="mono foot-bank">Vietcombank · 0011004567890 · CTK: VUONG ANH VU</div>
+          <p class="foot-note">Hỗ trợ đặt giữ mẫu &amp; xác nhận cọc cắt mài Lab trực tiếp tại quầy thu ngân.</p>
+        </div>
+        <div>
+          <div class="foot-h">Chính sách &amp; Hỗ trợ</div>
+          <div class="foot-links">
+            <button class="pub-footer-link" data-foot>Giới thiệu phòng khúc xạ &amp; xưởng Lab</button>
+            <button class="pub-footer-link" data-foot>Chính sách Mua hàng, Đặt cọc &amp; Đổi trả</button>
+            <button class="pub-footer-link" data-foot>Chính sách Bảo hành &amp; Thích nghi 30 ngày</button>
+            <button class="pub-footer-link" data-foot>Chính sách Bảo mật dữ liệu khúc xạ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sheetBackdrop" class="sheet-backdrop hidden"></div>
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
