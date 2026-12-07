@@ -113,33 +113,36 @@
 
   <!-- ==================== SURFACE 2: PUBLIC WEBSITE & CUSTOMER PORTAL ==================== -->
   <div id="publicSurface" class="public-shell hidden" data-screen="web" data-testid="web.screen">
-    <header class="pub-header no-print">
-      <div class="pub-container pub-header-top">
-        <div class="pub-brand">
-          <div class="pub-logo-mark" id="pubLogoWrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3"/></svg>
+    <header class="pub-header no-print" data-testid="portal-header">
+      <div class="pub-container">
+        <div class="pub-topbar">
+          <div class="pub-brand">
+            <div class="pub-logo-mark" id="pubLogoWrap"><span id="pubBrandMark">M</span></div>
+            <div>
+              <span class="pub-brand-name" id="pubStoreName">Kính Mắt Minh Quang</span>
+              <span class="pub-brand-sub" id="pubStoreSub">148 Xã Đàn, Đống Đa, Hà Nội</span>
+            </div>
           </div>
-          <div>
-            <span class="pub-brand-name" id="pubStoreName">Minh Quang</span>
-            <span class="pub-brand-sub" id="pubStoreSub">OPTICAL STUDIO · 148 XÃ ĐÀN</span>
+          <div class="pub-top-right">
+            <!-- Ô chọn khách: chỉ để demo/kịch bản, bản thật không có -->
+            <div class="pub-customer-box">
+              <span class="pub-cust-label">Khách hàng:</span>
+              <select id="portalCustomerSelect" data-testid="web.customer" class="pub-cust-select" aria-label="Chọn khách hàng xem cổng"></select>
+            </div>
+            <span class="pub-hotline" id="pubHotline">Hotline: 024 3888 9999</span>
+            <button class="btn btn-primary btn-sm" id="pubTopBooking" data-pubview="booking" data-testid="web.top.booking">Đặt lịch đo mắt</button>
           </div>
         </div>
 
-        <div class="pub-customer-box">
-          <span class="pub-cust-label">Khách hàng:</span>
-          <select id="portalCustomerSelect" data-testid="web.customer" class="pub-cust-select" aria-label="Chọn khách hàng xem cổng"></select>
-        </div>
-      </div>
-
-      <div class="pub-nav-strip">
-        <div class="pub-container pub-nav-scroll">
-          <button class="pub-nav-pill active" data-pubview="storefront" data-testid="web.nav.storefront">Sản phẩm &amp; Bộ sưu tập</button>
-          <button class="pub-nav-pill" data-pubview="budget" data-testid="web.nav.budget">Lập kế hoạch ngân sách AI</button>
-          <button class="pub-nav-pill" data-pubview="tryon" data-testid="web.nav.tryon">Thử kính Online (Try-On)</button>
-          <button class="pub-nav-pill" data-pubview="booking" data-testid="web.nav.booking">Đặt lịch đo mắt</button>
-          <button class="pub-nav-pill" data-pubview="eyebook" data-testid="web.nav.eyebook">Sổ Kính &amp; Biểu đồ mắt</button>
+        <nav class="pub-nav-strip" aria-label="Điều hướng cổng khách hàng">
+          <button class="pub-nav-pill active" data-pubview="storefront" data-testid="web.nav.storefront">Sản phẩm</button>
+          <button class="pub-nav-pill" data-pubview="budget" data-testid="web.nav.budget">Tư vấn Ngân sách</button>
+          <button class="pub-nav-pill" data-pubview="tryon" data-testid="web.nav.tryon">Thử kính ảo</button>
+          <button class="pub-nav-pill" data-pubview="booking" data-testid="web.nav.booking">Đặt lịch &amp; Hỏi mua</button>
+          <button class="pub-nav-pill" data-pubview="eyebook" data-nav-track="1" data-testid="web.nav.track">Tra cứu đơn / Lab</button>
+          <button class="pub-nav-pill" data-pubview="eyebook" data-testid="web.nav.eyebook">Sổ Kính cá nhân (Đã đăng nhập)</button>
           <button class="pub-nav-pill" data-pubview="about" data-testid="web.nav.about">Giới thiệu &amp; Chính sách</button>
-        </div>
+        </nav>
       </div>
     </header>
 

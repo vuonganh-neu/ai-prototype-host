@@ -430,12 +430,14 @@ MK.init({ project: 'optic-shop', version: 'v4-guided-demo' }).then(() => {
     const s = state.storeSettings;
     document.getElementById('sidebarStoreName').textContent = s.shortName;
     document.getElementById('storeFooterLeft').textContent = `© 2026 ${s.name} · ${s.address} · Hotline: ${s.phone}`;
-    document.getElementById('pubStoreName').textContent = s.shortName;
-    document.getElementById('pubStoreSub').textContent = s.tagline;
+    document.getElementById('pubStoreName').textContent = s.name;
+    document.getElementById('pubStoreSub').textContent = s.tagline || s.address;
+    document.getElementById('pubHotline').textContent = `Hotline: ${s.phone}`;
     const defaultLogoSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3"/></svg>';
     const logoHtml = s.logoUrl ? `<img src="${s.logoUrl}" alt="Logo" />` : defaultLogoSvg;
     document.getElementById('sidebarLogoWrap').innerHTML = logoHtml;
-    document.getElementById('pubLogoWrap').innerHTML = logoHtml;
+    // Website khách (khớp frontend thật): có logo → ảnh; không có → ô chữ cái đầu của tên viết tắt
+    document.getElementById('pubLogoWrap').innerHTML = s.logoUrl ? logoHtml : `<span>${esc((s.shortName || s.name || 'M').slice(0, 1))}</span>`;
   }
 
   function renderSidebar() {
@@ -512,7 +514,7 @@ MK.init({ project: 'optic-shop', version: 'v4-guided-demo' }).then(() => {
       renderSidebar();
       renderStoreView();
     } else {
-      document.querySelectorAll('.pub-nav-pill').forEach((b) => b.classList.toggle('active', b.dataset.pubview === state.activePublicView));
+      document.querySelectorAll('.pub-nav-pill').forEach((b) => b.classList.toggle('active', !b.dataset.navTrack && b.dataset.pubview === state.activePublicView));
       renderPortalCustomerSelect();
       renderPublicFooter();
       renderPublicView();
@@ -1408,27 +1410,28 @@ MK.init({ project: 'optic-shop', version: 'v4-guided-demo' }).then(() => {
 
   function renderPublicFooter() {
     const s = state.storeSettings;
+    // Khớp frontend thật (optic-web-portal App.vue): 3 cột — thương hiệu / chuyển khoản chính thức / chính sách & hỗ trợ
     document.getElementById('pubFooter').innerHTML = `
       <div class="pub-container">
-        <div class="pub-footer-grid">
+        <div class="pub-footer-grid" data-testid="portal-footer">
           <div>
-            <div style="font-family:var(--font-display);font-size:22px;color:#FFF;margin-bottom:6px">${esc(s.name)}</div>
-            <div style="font-size:13px;opacity:0.85">${esc(s.address)}<br/>Hotline: ${esc(s.phone)} · ${esc(s.hours)}</div>
+            <div class="pub-foot-brand">${esc(s.name)}</div>
+            <p class="pub-foot-p">Địa chỉ: ${esc(s.address)}<br/>Điện thoại / Zalo: <span class="mono">${esc(s.phone)}</span><br/>${s.hours ? `Giờ mở cửa: ${esc(s.hours)}` : ''}</p>
           </div>
+          ${s.bankInfo ? `<div>
+            <div class="pub-foot-h">Thông tin Chuyển khoản Chính thức</div>
+            <div class="mono pub-foot-bank">${esc(s.bankInfo)}</div>
+            <p class="pub-foot-note">Hỗ trợ đặt giữ mẫu &amp; xác nhận cọc cắt mài Lab trực tiếp tại quầy thu ngân.</p>
+          </div>` : ''}
           <div>
-            <div style="font-weight:700;color:#FFF;margin-bottom:8px">Thông tin &amp; Chính sách</div>
-            ${state.cmsPages.map((p) => `<button class="pub-footer-link" data-footcms="${p.slug}">${esc(p.title)}</button>`).join('')}
+            <div class="pub-foot-h">Chính sách &amp; Hỗ trợ</div>
+            <div class="pub-foot-links">
+              <button class="pub-footer-link" data-footcms="about">Giới thiệu phòng khúc xạ &amp; xưởng Lab</button>
+              <button class="pub-footer-link" data-footcms="shipping_return">Chính sách Mua hàng, Đặt cọc &amp; Đổi trả</button>
+              <button class="pub-footer-link" data-footcms="warranty_policy">Chính sách Bảo hành &amp; Thích nghi 30 ngày</button>
+              <button class="pub-footer-link" data-footcms="privacy">Chính sách Bảo mật dữ liệu khúc xạ</button>
+            </div>
           </div>
-          <div>
-            <div style="font-weight:700;color:#FFF;margin-bottom:8px">Trải nghiệm Khách hàng</div>
-            <button class="pub-footer-link" data-footview="budget">Lập kế hoạch ngân sách AI</button>
-            <button class="pub-footer-link" data-footview="tryon">Thử kính Online (AI Try-On)</button>
-            <button class="pub-footer-link" data-footview="eyebook">Sổ Kính &amp; Biểu đồ độ cận</button>
-          </div>
-        </div>
-        <div style="padding-top:14px;font-size:12px;opacity:0.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
-          <span>© 2026 ${esc(s.name)} — All rights reserved.</span>
-          <span>Thanh toán tại cửa hàng: ${esc(s.bankInfo)}</span>
         </div>
       </div>
     `;
@@ -1697,7 +1700,7 @@ MK.init({ project: 'optic-shop', version: 'v4-guided-demo' }).then(() => {
 
   document.getElementById('sidebarCollapseBtn').onclick = () => { state.sidebarCollapsed = !state.sidebarCollapsed; saveState(); renderAll(); };
   document.querySelectorAll('.proto-switch-btn').forEach((b) => b.onclick = () => { state.activeSurface = b.dataset.surface; saveState(); renderAll(); });
-  document.querySelectorAll('.pub-nav-pill').forEach((b) => b.onclick = () => { state.activePublicView = b.dataset.pubview; saveState(); renderAll(); });
+  document.querySelectorAll('.pub-nav-pill, #pubTopBooking').forEach((b) => b.onclick = () => { state.activePublicView = b.dataset.pubview; saveState(); renderAll(); });
   document.getElementById('roleSelect').onchange = (e) => {
     state.role = e.target.value; state.activeCustomerDetailId = null;
     const roleHome = { OWNER_ADMIN: 'dashboard', SALES_CASHIER: 'pos', OPTOMETRIST: 'exam', LAB_TECHNICIAN: 'lab' };
