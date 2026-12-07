@@ -343,7 +343,8 @@
     switch (i.st) {
       case 'pick': return `<span class="m warn">${ic.warn}${i.k === 'tier' ? '<span><strong>Chọn dải độ SPH/CYL</strong> của tròng này — tồn được theo dõi riêng từng dải.</span>' : '<span><strong>Chọn màu / size</strong> của gọng này — tồn được theo dõi riêng từng biến thể.</span>'}</span>`;
       case 'setup': return `<span class="m err">${ic.warn}<span>Tròng này <strong>chưa khai báo dải độ</strong>, nên chưa nhập kho được. Mở <em>Sản phẩm</em> để thêm dải độ (hoặc nhập tồn đầu kỳ ở đó), rồi quay lại.</span></span>`;
-      case 'qty': return draft.showErr ? `<span class="m warn">${ic.warn}Nhập số lượng ${isCount() ? 'đếm được' : ''} (số nguyên).</span>` : '';
+      case 'qty': if (i.cur === 0 && (draft.mode === 'OUT' || (draft.mode === 'ADJ' && !isCount() && l.sign === -1))) return `<span class="m err">${ic.warn}Biến thể / dải này đang <strong>hết hàng (0 ${u})</strong> — không có gì để xuất. Chọn dải khác hoặc đổi sang phiếu Nhập.</span>`;
+        return draft.showErr ? `<span class="m warn">${ic.warn}Nhập số lượng ${isCount() ? 'đếm được' : ''} (số nguyên).</span>` : '';
       case 'qtybad': return `<span class="m err">${ic.warn}Số lượng phải là số nguyên ${isCount() ? 'từ 0' : 'lớn hơn 0'}.</span>`;
       case 'dup': return `<span class="m err">${ic.warn}Biến thể / dải này đã có ở dòng khác trong phiếu — gộp số lượng vào một dòng.</span>`;
       case 'over': return `<span class="m err">${ic.warn}<span>Kho chỉ còn <strong>${i.cur} ${u}</strong> — không thể ${draft.mode === 'OUT' ? 'xuất' : 'giảm'} ${i.q}.</span></span>${i.cur > 0 ? `<button class="lnk" data-fixmax="${l.id}">Xuất tối đa ${i.cur} ${u}</button>` : ''}`;
