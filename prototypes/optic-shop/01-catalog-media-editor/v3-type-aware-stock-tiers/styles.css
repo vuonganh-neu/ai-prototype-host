@@ -1219,3 +1219,8 @@ html, body {
 .ico-warn { background: #D97706; }
 .viz-issue-a, .viz-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .viz-suggest { padding-top: 8px; border-top: 1px dashed var(--border-subtle); }
+
+.sub-table .stock-cell { flex-wrap: nowrap; white-space: nowrap; }
+.tier-table th.num:nth-last-child(2) { min-width: 210px; }
+.tier-map-svg { max-height: 230px; }
+.viz-suggest .btn, .viz-issue-a .btn { white-space: normal; text-align: left; height: auto; min-height: 34px; max-width: 100%; line-height: 1.35; padding-top: 6px; padding-bottom: 6px; }

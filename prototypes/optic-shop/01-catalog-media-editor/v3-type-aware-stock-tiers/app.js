@@ -234,8 +234,13 @@
     if (!valid.length) {
       return [{ label: 'Dải đầu tiên: SPH −2.00 → 0.00 × CYL −2.00 → 0.00', tier: { sphFrom: -2, sphTo: 0, cylFrom: -2, cylTo: 0 } }];
     }
-    const base = num4(valid[valid.length - 1]);
-    const baseFull = valid[valid.length - 1];
+    // Đi tiếp từ mép ngoài cùng của vùng đang phủ (cùng dải CYL với dòng vừa nhập)
+    const last = valid[valid.length - 1];
+    const sameCyl = valid.filter((t) => Number(t.cylFrom) === Number(last.cylFrom) && Number(t.cylTo) === Number(last.cylTo));
+    const baseFull = Number(last.sphFrom) > 0
+      ? sameCyl.reduce((m, t) => (Number(t.sphTo) > Number(m.sphTo) ? t : m), sameCyl[0])
+      : sameCyl.reduce((m, t) => (Number(t.sphFrom) < Number(m.sphFrom) ? t : m), sameCyl[0]);
+    const base = num4(baseFull);
     const clash = (c) => valid.some((t) => rectsOverlap(c, num4(t)));
     const out = [];
     // 1) SPH kế tiếp, giữ nguyên CYL
@@ -707,7 +712,7 @@
 
   // v3: gọng có thể là "1 mẫu" (không biến thể) hoặc "có biến thể màu/size".
   function hasVariantsOf(p) {
-    return hasVariantsOf(p) && p.useVariants !== false;
+    return hasVariants(p.category) && p.useVariants !== false;
   }
 
   const TYPE_FAMILIES = {
@@ -2386,7 +2391,7 @@
     const tg = stockTarget(c);
     const cur = Number(tg.obj[tg.key]) || 0;
     const kind = STOCK_KINDS.find((k) => k.id === c.type);
-    const after = cur + kind.sign * (Number(c.qty) || 0);
+    const afterInit = cur + kind.sign * (Number(c.qty) || 0);
     document.getElementById('stockModalBody').innerHTML = `
       <div class="drawer-eyebrow">SỔ GIAO DỊCH KHO</div>
       <h3 class="confirm-title" id="stockTitle">Lập phiếu kho nhanh</h3>
@@ -2398,7 +2403,7 @@
         <div class="field"><label for="stockQty">Số lượng (${tg.unit})</label><input id="stockQty" type="number" min="1" class="input mono num-input" value="${c.qty}" /></div>
         <div class="field"><label for="stockPo">${c.type === 'IN' ? 'Số chứng từ / PO' : 'Lý do'}</label><input id="stockPo" class="input" value="${esc(c.po)}" placeholder="${c.type === 'IN' ? 'VD: PO-2026-119' : 'VD: kiểm kê cuối tháng'}" /></div>
       </div>
-      <div class="stock-after ${after < 0 ? 'bad' : ''}">Tồn sau phiếu: <strong class="mono">${fmtNum(after)}</strong> ${tg.unit}</div>
+      <div class="stock-after ${afterInit < 0 ? 'bad' : ''}">Tồn sau phiếu: <strong class="mono">${fmtNum(afterInit)}</strong> ${tg.unit}</div>
       ${c.error ? `<div class="field-error" role="alert">${esc(c.error)}</div>` : ''}
       <div class="confirm-actions" style="margin-top:14px">
         <button type="button" class="btn btn-secondary" id="stockCancelBtn">Hủy</button>
@@ -2413,6 +2418,7 @@
     document.getElementById('stockOkBtn').onclick = () => {
       const q = Number(c.qty);
       if (!Number.isInteger(q) || q < 1) { c.error = 'Số lượng phải là số nguyên từ 1 trở lên.'; renderStockDialog(); return; }
+      const after = cur + kind.sign * q;
       if (after < 0) { c.error = `Không thể xuất quá tồn: hiện chỉ còn ${fmtNum(cur)} ${tg.unit}.`; renderStockDialog(); return; }
       tg.obj[tg.key] = after;
       // đồng bộ vào bản đã lưu (phiếu kho có hiệu lực ngay, không phụ thuộc nút Lưu sản phẩm)
