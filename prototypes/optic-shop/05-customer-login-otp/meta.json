@@ -4,7 +4,7 @@
   "title": "Đăng nhập khách hàng (OTP)",
   "domain": "02-management-saas",
   "persona": "consumer-reader",
-  "approved_version": "",
+  "approved_version": "v1-phone-otp",
   "versions": [
     {
       "version": "v1-phone-otp",
@@ -15,5 +15,7 @@
       "rev": 1,
       "sealed": false
     }
-  ]
+  ],
+  "promoted_at": "2026-12-07T14:32:17+07:00",
+  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop"
 }

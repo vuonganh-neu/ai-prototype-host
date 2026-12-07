@@ -35,10 +35,10 @@
 
   <!-- ==================== SURFACE 1: STORE OPERATIONS & LAB ==================== -->
   <div id="storeSurface" class="app-layout" data-screen="store" data-testid="store.screen">
-    <aside class="sidebar no-print" id="storeSidebar">
+    <aside class="sidebar no-print" id="storeSidebar" aria-label="Điều hướng chính">
       <div class="sidebar-top">
         <div class="sidebar-brand">
-          <div class="sidebar-logo" id="sidebarLogoWrap">
+          <div class="sidebar-logo" id="sidebarLogoWrap" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3M2.5 13l1-5h2M21.5 13l-1-5h-2"/></svg>
           </div>
           <div class="sidebar-brand-text">
@@ -46,7 +46,7 @@
             <div class="sidebar-brand-sub">Quản lý cửa hàng kính</div>
           </div>
         </div>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Thu gọn / Mở rộng menu">
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Thu gọn hoặc mở rộng menu" title="Thu gọn / Mở rộng menu">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
       </div>

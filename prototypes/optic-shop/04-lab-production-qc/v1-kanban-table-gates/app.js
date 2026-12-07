@@ -60,7 +60,7 @@ MK.init().then(() => {
     catSearch: '', catType: 'ALL', catWebOnly: 'ALL', catPage: 1,
     custSearch: '', custTier: 'ALL', custPage: 1,
     examCustId: 'CUS-001', examUploadUrl: '',
-    labSearch: '', labTech: 'ALL', labView: 'kanban', labStatus: 'ALL', labSort: 'due', labOverdue: false, labDoneRange: 'ALL',
+    labSearch: '', labTech: 'ALL', labView: 'kanban', labStatus: 'ALL', labSort: 'due', labOverdue: false, labDoneRange: 'ALL', labTab: 'active',
     wrtSearch: '', wrtStatus: 'ALL',
     aptSearch: '', aptType: 'ALL',
     settingsTab: 'store',
@@ -1323,23 +1323,28 @@ MK.init().then(() => {
         <div class="kpi-card blue"><div class="kpi-label">Đang chờ QC</div><div class="kpi-val mono">${kpi.qc}</div><div class="kpi-sub">Cần tích đủ 4 tiêu chí</div></div>
         <div class="kpi-card slate"><div class="kpi-label">Sẵn sàng giao khách</div><div class="kpi-val mono">${kpi.ready}</div><div class="kpi-sub">Đã báo Zalo khi qua QC</div></div>
       </div>
+      <div class="lab-tabs" role="tablist" aria-label="Đơn Lab" data-testid="lab.tabs">
+        <button type="button" class="tab-btn ${ui.labTab === 'active' ? 'active' : ''}" role="tab" aria-selected="${ui.labTab === 'active'}" data-labtab="active" data-testid="lab.tab.active">Đang sản xuất <span class="tab-count" data-testid="lab.tab.active.count">${kpi.active}</span></button>
+        <button type="button" class="tab-btn ${ui.labTab === 'done' ? 'active' : ''}" role="tab" aria-selected="${ui.labTab === 'done'}" data-labtab="done" data-testid="lab.tab.done">Đã hoàn thành <span class="tab-count" data-testid="lab.tab.done.count">${all.length - active.length}</span></button>
+      </div>
       <div class="crud-toolbar lab-toolbar">
         <div class="search-box">${ICONS.search}<input id="labSearch" class="input" data-testid="lab.search" placeholder="Tìm mã JOB, mã đơn, tên khách, SĐT, gọng..." value="${esc(ui.labSearch)}" aria-label="Tìm phiếu Lab" /></div>
         <select id="labTech" class="select lab-tech-select" data-testid="lab.tech" aria-label="Lọc theo người phụ trách">${techOpts}</select>
-        <label class="chip-check ${ui.labOverdue ? 'on' : ''}"><input type="checkbox" id="labOverdue" ${ui.labOverdue ? 'checked' : ''} /><span>Chỉ phiếu trễ hạn</span></label>
-        <div class="view-toggle lab-view-toggle" role="tablist" aria-label="Chế độ xem"><button role="tab" data-labview="kanban" data-testid="lab.view.kanban" class="${ui.labView === 'kanban' ? 'active' : ''}">Kanban</button><button role="tab" data-labview="table" data-testid="lab.view.table" class="${ui.labView === 'table' ? 'active' : ''}">Bảng</button></div>
+        ${ui.labTab === 'done' ? '' : `<label class="chip-check ${ui.labOverdue ? 'on' : ''}"><input type="checkbox" id="labOverdue" ${ui.labOverdue ? 'checked' : ''} /><span>Chỉ phiếu trễ hạn</span></label>`}
+        ${ui.labTab === 'done' ? '' : `<div class="view-toggle lab-view-toggle" role="tablist" aria-label="Chế độ xem"><button role="tab" data-labview="kanban" data-testid="lab.view.kanban" class="${ui.labView === 'kanban' ? 'active' : ''}">Kanban</button><button role="tab" data-labview="table" data-testid="lab.view.table" class="${ui.labView === 'table' ? 'active' : ''}">Bảng</button></div>`}
       </div>
-      ${ui.labView === 'table' ? `<div class="crud-toolbar lab-status-bar"><span class="muted-xs lab-bar-label">Trạng thái:</span><div class="pill-group" id="labStatusPills">${['ALL', ...LAB_STAGES].map((s) => `<button class="pill ${ui.labStatus === s ? 'active' : ''}" data-labstatus="${s}">${s === 'ALL' ? 'Tất cả' : LAB_STAGE_SHORT[s]} <span class="pill-count" data-pillcount="${s}"></span></button>`).join('')}</div><select id="labSort" class="select lab-sort" aria-label="Sắp xếp"><option value="due" ${ui.labSort === 'due' ? 'selected' : ''}>Sắp xếp: Hạn giao gần nhất</option><option value="stage" ${ui.labSort === 'stage' ? 'selected' : ''}>Sắp xếp: Công đoạn</option><option value="id" ${ui.labSort === 'id' ? 'selected' : ''}>Sắp xếp: Mã JOB mới nhất</option></select></div>` : `<div class="lab-kb-hint muted-xs"><strong>Bàn phím / tablet:</strong> Tab chọn thẻ · Shift + ←/→ chuyển công đoạn · Enter mở phiếu · hoặc bấm nút ‹ › trên thẻ (kéo thả không cần thiết).</div>`}
-      <div id="labBody"></div>
-      <div class="card lab-done-card" data-testid="lab.done">
+      ${ui.labTab === 'active' && ui.labView === 'table' ? `<div class="crud-toolbar lab-status-bar"><span class="muted-xs lab-bar-label">Trạng thái:</span><div class="pill-group" id="labStatusPills">${['ALL', ...LAB_STAGES].map((s) => `<button class="pill ${ui.labStatus === s ? 'active' : ''}" data-labstatus="${s}">${s === 'ALL' ? 'Tất cả' : LAB_STAGE_SHORT[s]} <span class="pill-count" data-pillcount="${s}"></span></button>`).join('')}</div><select id="labSort" class="select lab-sort" aria-label="Sắp xếp"><option value="due" ${ui.labSort === 'due' ? 'selected' : ''}>Sắp xếp: Hạn giao gần nhất</option><option value="stage" ${ui.labSort === 'stage' ? 'selected' : ''}>Sắp xếp: Công đoạn</option><option value="id" ${ui.labSort === 'id' ? 'selected' : ''}>Sắp xếp: Mã JOB mới nhất</option></select></div>` : (ui.labTab === 'active' ? `<div class="lab-kb-hint muted-xs"><strong>Bàn phím / tablet:</strong> Tab chọn thẻ · Shift + ←/→ chuyển công đoạn · Enter mở phiếu · hoặc bấm nút ‹ › trên thẻ (kéo thả không cần thiết).</div>` : '')}
+      ${ui.labTab === 'active' ? '<div id="labBody"></div>' : ''}
+      ${ui.labTab === 'done' ? `<div class="card lab-done-card" data-testid="lab.done" role="tabpanel">
         <div class="card-head"><div><h2 class="card-title">Đơn Lab đã hoàn thành</h2><div class="muted-xs" id="labDoneSub"></div></div>
           <div class="pill-group">${[['ALL', 'Tất cả'], ['TODAY', 'Hôm nay'], ['7D', '7 ngày']].map(([k, l]) => `<button class="pill ${ui.labDoneRange === k ? 'active' : ''}" data-labdone="${k}">${l}</button>`).join('')}</div></div>
         <div id="labDoneBody"></div>
-      </div>
+      </div>` : ''}
     `;
+    container.querySelectorAll('[data-labtab]').forEach((b) => b.onclick = () => { ui.labTab = b.dataset.labtab; renderLabView(container); });
     document.getElementById('labSearch').oninput = (e) => { ui.labSearch = e.target.value; renderLabBody(container); };
     document.getElementById('labTech').onchange = (e) => { ui.labTech = e.target.value; renderLabBody(container); };
-    document.getElementById('labOverdue').onchange = (e) => { ui.labOverdue = e.target.checked; renderLabView(container); };
+    const ovd = document.getElementById('labOverdue'); if (ovd) ovd.onchange = (e) => { ui.labOverdue = e.target.checked; renderLabView(container); };
     container.querySelectorAll('[data-labview]').forEach((b) => b.onclick = () => { ui.labView = b.dataset.labview; renderLabView(container); });
     container.querySelectorAll('[data-labstatus]').forEach((b) => b.onclick = () => { ui.labStatus = b.dataset.labstatus; renderLabView(container); });
     container.querySelectorAll('[data-labdone]').forEach((b) => b.onclick = () => { ui.labDoneRange = b.dataset.labdone; renderLabView(container); });
@@ -1348,7 +1353,8 @@ MK.init().then(() => {
   }
 
   function renderLabBody(container) {
-    const body = document.getElementById('labBody'); if (!body) return;
+    const body = document.getElementById('labBody');
+    if (!body) { renderLabDone(); return; }
     const base = state.productionJobs.filter(isActiveJob).filter(labMatches).filter((j) => !ui.labOverdue || isOverdue(j));
     const pillCounts = {}; LAB_STAGES.forEach((s) => pillCounts[s] = base.filter((j) => j.stage === s).length); pillCounts.ALL = base.length;
     container.querySelectorAll('[data-pillcount]').forEach((el) => el.textContent = pillCounts[el.dataset.pillcount]);
@@ -1438,7 +1444,7 @@ MK.init().then(() => {
     if (ui.labDoneRange === 'TODAY') rows = rows.filter((j) => (parseDue(j.completedAt) || 0) >= day0);
     if (ui.labDoneRange === '7D') rows = rows.filter((j) => (parseDue(j.completedAt) || 0) >= day7);
     rows.sort((a, b) => String(b.completedAt || '').localeCompare(String(a.completedAt || '')));
-    document.getElementById('labDoneSub').textContent = `${rows.length} phiếu · dùng chung ô tìm kiếm và bộ lọc người phụ trách phía trên`;
+    document.getElementById('labDoneSub').textContent = `${rows.length} phiếu · dùng chung ô tìm kiếm và bộ lọc người phụ trách`;
     el.innerHTML = `<div class="lab-scroll lab-scroll-done"><table class="data-table lab-table" data-testid="lab.done.table"><thead><tr><th>Mã JOB / Đơn</th><th>Khách hàng</th><th>Bộ kính</th><th>Kết quả</th><th>Người phụ trách</th><th>Hoàn thành lúc</th><th class="num">Rework</th><th>QC</th></tr></thead><tbody>
       ${rows.length ? rows.map((j) => { const c = getCustomer(j.customerId); return `<tr class="clickable" data-donejob="${j.id}"><td><strong class="mono">${j.id}</strong><div class="muted-xs mono">${j.orderId}</div></td><td><strong>${esc(c ? c.name : '—')}</strong><div class="muted-xs mono">${esc(c ? c.phone : '')}</div></td><td class="lab-td-frame"><div>${esc(j.frameName)}</div><div class="muted-xs">${esc(j.lensConfigSummary)}</div></td><td>${stageBadge(j.stage)}</td><td>${esc(techOf(j) || '—')}</td><td class="mono">${fmtDue(j.completedAt)}</td><td class="num mono">${j.reworkCount}</td><td class="mono">${qcCount(j)}/4</td></tr>`; }).join('') : `<tr><td colspan="8" class="lab-empty">Chưa có phiếu hoàn thành trong phạm vi này.</td></tr>`}
     </tbody></table></div>`;
@@ -1548,7 +1554,7 @@ MK.init().then(() => {
     const c = getCustomer(job.customerId);
     openModal(`Bàn giao kính cho khách · ${job.id}`, `
       <div class="gate-modal"><div class="muted-xs">${esc(c ? c.name : '')} · ${esc(job.frameName)}</div>
-        <div class="gate-box ok">Phiếu đã đạt QC ${qcCount(job)}/4. Sau khi bàn giao, phiếu chuyển sang bảng «Đơn Lab đã hoàn thành» và không kéo lại được.</div>
+        <div class="gate-box ok">Phiếu đã đạt QC ${qcCount(job)}/4. Sau khi bàn giao, phiếu chuyển sang tab «Đã hoàn thành» và không kéo lại được.</div>
         <label class="check-row"><input type="checkbox" id="hPaid" /><span>Đơn đã thanh toán đủ</span></label>
         <label class="check-row"><input type="checkbox" id="hTry" /><span>Khách đã đeo thử, xác nhận nhìn rõ và vừa vặn</span></label>
         <div class="modal-actions"><button class="btn" id="hCancel">Huỷ</button><button class="btn btn-primary" id="hOk" disabled>Xác nhận bàn giao</button></div></div>`);
