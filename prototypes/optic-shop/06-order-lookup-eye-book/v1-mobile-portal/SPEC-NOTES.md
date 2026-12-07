@@ -3,7 +3,7 @@
 Persona `consumer-reader` · mobile-first (kiểm 375px, tablet 768px). Chỉ là bản nháp; chưa seal/promote.
 
 ## Phạm vi & nền tận dụng
-- Shell website khách (header Minh Quang + dải nav pill + footer) giữ như `00-full-mvp@v4`. Nav pill chỉ là khung, bấm mục khác chỉ báo "ngoài phạm vi".
+- Shell website khách (header Minh Quang + dải nav pill + footer) khớp `00-full-mvp@v4-guided-demo` (bản chốt) — xem mục "Hiệu chỉnh rev (shell)". Nav pill chỉ là khung, bấm mục khác chỉ báo "ngoài phạm vi".
 - **Sổ kính giữ bố cục cũ**: Biểu đồ độ cận + Bộ kính | Lịch sử đo mắt (bảng Rx OD/OS). Chỉ tối ưu mobile (1 cột, bảng Rx vừa 375px, chart đổi kích thước theo màn hình).
 - **Tra cứu đơn**: bản chốt `00-full-mvp` không có màn danh sách đơn riêng (chỉ có thẻ "Bộ kính & Tiến độ gia công" trong Sổ kính). Tab **Đơn hàng** là phần bổ sung, dựng theo ADR-004 §2.4/§2.6 (đơn, tiến độ `LabStage`, thanh toán, bảo hành). **Cần người xác nhận** đây đúng ý "màn hình tra cứu hiện có".
 
@@ -41,3 +41,12 @@ Nguyên nhân: checkbox mặc định `vertical-align: baseline` + chip không f
 3. Hiển thị "còn phải thanh toán" cho khách trên cổng (ADR có `paidVnd/remainingVnd`).
 4. Lịch hẹn của khách (ADR §2.6 có `appointments`) chưa đưa vào v1 để giữ phạm vi.
 5. Liên kết Zalo OA chỉ hiển thị trạng thái (gửi/nhận thật để P03).
+
+## Hiệu chỉnh rev (shell) — 2026-12-07
+Theo phản hồi người dùng: **nội dung (Tra cứu đơn, Sổ kính) chốt và giữ nguyên**; chỉ chỉnh menu/header/footer về đúng theme/khung đã chốt (`00-full-mvp@v4`, token theo `DESIGN-CONTEXT.md` §3). Không đổi khối, thứ tự, luồng, microcopy của phần nội dung.
+- **Menu (dải pill)**: nhãn mục 5 trả về đúng bản chốt "Sổ Kính & Biểu đồ mắt" (bản trước tự đổi thành "Sổ Kính & Đơn hàng" — vi phạm Shell Continuity). Giữ tên/thứ tự 6 mục như chốt. Mobile dùng đúng pattern pill cuộn ngang của bản chốt (không bottom-nav/drawer: bản chốt không có cho website khách); thích nghi: mục đang active tự cuộn vào giữa dải (trước đây ở 375px mục "Sổ Kính" bị khuất). Thêm trạng thái hover (viền/chữ teal) và focus-visible (viền teal 2px) cho pill.
+- **Header**: giữ logo-mark + wordmark Newsreader + mono sub như chốt; khối tài khoản là chip "tên + SĐT che + Đăng xuất" (thay ô chọn "Khách hàng:" của bản chốt vì đây là cổng khách đã xác thực, không phải bộ chọn demo). Thêm focus-visible cho "Đăng xuất". Mobile: chip xuống dòng riêng full-width như chốt.
+- **Footer**: viết lại đúng cấu trúc bản chốt: 3 cột (thương hiệu Newsreader 22px + địa chỉ/hotline/giờ mở cửa; "Thông tin & Chính sách" 4 trang CMS; "Trải nghiệm Khách hàng" 3 mục), đường kẻ + dòng © 2026. Padding 36/24, link 13px hover gạch chân + focus-visible. Gập 1 cột ≤1024px (như chốt). Các link chỉ báo "ngoài phạm vi" trừ "Sổ Kính & Biểu đồ độ cận" → chuyển sang tab Sổ kính. Không đưa số tài khoản ngân hàng của chốt vào footer.
+- Thanh "MOCKUP · Cổng vào (giả lập)" không đổi (không thuộc sản phẩm).
+- **Token**: giữ `--text-muted:#6B7C79` (đậm hơn `#768784` của chốt để đạt tương phản AA trên nền trắng). Đề xuất quy ước chung (cho 04/các màn khác): đưa shell website khách + token này thành một file dùng chung khi code thật.
+- Kiểm: Chrome headless 375px-class và 820px, không lỗi JS (`node --check`). Lưu ý: `proto revise` yêu cầu báo cáo review nên không chạy được; sửa tại chỗ theo chỉ đạo người dùng, version vẫn nháp, chưa review/khóa.

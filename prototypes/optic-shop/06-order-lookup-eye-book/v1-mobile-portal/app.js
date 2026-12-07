@@ -81,9 +81,11 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hidd
 
 /* ========== SHELL ========== */
 function renderShell(){
-  $('siteNav').innerHTML=['Sản phẩm & Bộ sưu tập','Lập kế hoạch ngân sách AI','Thử kính Online (Try-On)','Đặt lịch đo mắt','Sổ Kính & Đơn hàng','Giới thiệu & Chính sách']
+  $('siteNav').innerHTML=['Sản phẩm & Bộ sưu tập','Lập kế hoạch ngân sách AI','Thử kính Online (Try-On)','Đặt lịch đo mắt','Sổ Kính & Biểu đồ mắt','Giới thiệu & Chính sách']
    .map((t,i)=>`<button class="pub-nav-pill ${i===4?'active':''}" data-nav="${i}">${t}</button>`).join('');
   document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{if(b.dataset.nav!=='4')toast('Mục này nằm ngoài phạm vi màn hình đang thiết kế');});
+  document.querySelectorAll('[data-foot]').forEach(b=>b.onclick=()=>{if(b.dataset.foot==='eyebook'){S.tab='eyebook';render();window.scrollTo({top:0,behavior:'smooth'});}else toast('Mục này nằm ngoài phạm vi màn hình đang thiết kế');});
+  const act=document.querySelector('.pub-nav-pill.active');if(act&&act.scrollIntoView)requestAnimationFrame(()=>act.scrollIntoView({inline:'center',block:'nearest'}));
   const c=S.gate==='out'?null:cust();
   $('whoBox').innerHTML=c?`<span class="who-chip"><span class="avatar">${c.init}</span><span style="min-width:0"><span class="nm">${esc(c.name)}</span><span class="ph">${c.masked}</span></span><button class="who-out" id="logoutBtn">Đăng xuất</button></span>`:'';
   if(c)$('logoutBtn').onclick=()=>{S.gate='out';$('gateSelect').value='out';render();};
