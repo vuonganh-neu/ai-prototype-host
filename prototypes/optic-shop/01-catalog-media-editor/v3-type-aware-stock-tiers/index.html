@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kính Mắt Minh Quang — Sản phẩm (Web &amp; Ảnh) · Biến thể &amp; Ma trận Tròng (P01D v2)</title>
+  <title>Kính Mắt Minh Quang — Sản phẩm (Web &amp; Ảnh) · Thêm/sửa sản phẩm (P05 v3)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -112,6 +112,8 @@
           <div class="quick-demo-strip">
             <button type="button" class="btn btn-secondary btn-sm" id="quickDemoContactBtn">Xem mẫu Kính áp tròng</button>
             <button type="button" class="btn btn-secondary btn-sm" id="quickDemoRimlessBtn">Xem mẫu Gọng không viền</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="quickDemoNewLensBtn">Thêm tròng mới (nhập tồn đầu kỳ)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="quickDemoOverlapBtn">Xem mẫu dải độ chồng lấn</button>
           </div>
         </div>
 
@@ -251,6 +253,12 @@
       <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Tiếp tục sửa</button>
       <button type="button" class="btn btn-primary" id="confirmOkBtn">Xác nhận</button>
     </div>
+  </div>
+
+  <!-- Stock voucher quick dialog (v3) -->
+  <div id="stockBackdrop" class="backdrop confirm-backdrop hidden" aria-hidden="true"></div>
+  <div id="stockModal" class="confirm-modal stock-modal hidden" role="dialog" aria-modal="true" aria-labelledby="stockTitle">
+    <div id="stockModalBody"></div>
   </div>
 
   <!-- Toast with Optional Undo Action (C-06) -->

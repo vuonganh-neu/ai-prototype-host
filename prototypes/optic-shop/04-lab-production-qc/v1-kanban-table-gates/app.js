@@ -1492,6 +1492,7 @@ MK.init().then(() => {
         const n = QC_ITEMS.filter((q) => draft[q.key]).length;
         document.getElementById('gCount').textContent = `Đã đạt ${n}/4 tiêu chí` + (n < 4 ? ` · còn thiếu: ${QC_ITEMS.filter((q) => !draft[q.key]).map((q) => q.label.toLowerCase()).join('; ')}` : '');
         const reasonEl = document.getElementById('gReason');
+        const gb = document.querySelector('.gate-box.gate'); if (gb) gb.classList.toggle('pass', n === 4);
         qcOk = n === 4 || (reasonEl && reasonEl.value.trim().length >= 6);
       }
       ok.disabled = !(skipOk && qcOk);

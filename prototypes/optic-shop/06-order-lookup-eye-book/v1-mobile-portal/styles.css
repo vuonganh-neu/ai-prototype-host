@@ -150,9 +150,12 @@ button{font-family:inherit}
   .month{grid-column:1/-1}
   .sheet{bottom:auto;top:50%;transform:translateY(-50%);border-radius:16px;max-height:84vh}
   .sheet-grab{display:none}
-  .eb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .eb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 }
-@media (max-width:1024px){.split-2{grid-template-columns:1fr}}
+@media (max-width:1024px){.split-2{grid-template-columns:minmax(0,1fr)}}
+.card-head>*{min-width:0}
+.card-head .chip-row{max-width:100%;flex:1 1 100%}
+.split-2>*,.stack>*{min-width:0}
 @media (min-width:1025px){.order-list{grid-template-columns:1fr 1fr 1fr}.month{grid-column:1/-1}.sheet{bottom:auto;top:50%;transform:translateY(-50%);border-radius:16px}.sheet-grab{display:none}}
 /* ---- Mobile ---- */
 @media (max-width:640px){
@@ -166,3 +169,10 @@ button{font-family:inherit}
   .rx-table th,.rx-table td{padding:7px 3px}
 }
 @media (max-width:359px){.seg button{font-size:12.5px}.pub-brand-sub{display:none}}
+
+/* Chống tràn ngang: item của body flex không được phình theo nội dung cuộn ngang */
+body>*{min-width:0;max-width:100%}
+.pub-nav-strip,.pub-main{overflow-x:clip}
+.order-name,.unit-top strong{overflow-wrap:anywhere}
+.chip-row.wrap{flex-wrap:wrap;overflow:visible}
+@media (min-width:700px) and (max-width:1024px){.split-2.eb-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

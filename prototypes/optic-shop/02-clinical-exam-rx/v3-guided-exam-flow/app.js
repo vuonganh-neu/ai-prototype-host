@@ -184,7 +184,7 @@
   const DONE_ST = new Set(['SIGNED', 'LOCKED_FOR_LAB']);
   const TODAY = '2026-12-07';
 
-  const eyeBlank = () => ({ sph: 0, cyl: 0, axis: '', add: 0 });
+  const eyeBlank = () => ({ sph: '', cyl: 0, axis: '', add: 0 });
   function newForm(type, age) {
     return {
       type, source: type === 'EXTERNAL' ? 'EXTERNAL_RX' : 'IN_STORE', hospitalName: '', cylConvention: 'MINUS',
@@ -284,7 +284,7 @@
     const conv = form.cylConvention;
     ['od', 'os'].forEach((k) => {
       const e = form[k]; const side = k === 'od' ? 'mắt phải' : 'mắt trái';
-      if (!form.subjTouched && !isNum(e.sph)) add(2, 'block', `Chưa nhập số thử kính ${side}.`, 'Nhấn "Lấy số từ máy" rồi chỉnh theo kết quả thử kính.');
+      if (!isNum(e.sph)) add(2, 'block', `Chưa nhập số thử kính ${side}.`, 'Nhấn "Lấy số từ máy" rồi chỉnh theo kết quả thử kính.');
       const cyl = roundQuarter(e.cyl);
       if (cyl !== 0 && !isNum(e.axis)) add(2, 'block', `Có độ trụ ${side} thì cần nhập trục (1–180°).`, 'Trục là số nguyên từ 1 đến 180.');
       if (conv === 'MINUS' && cyl > 0) add(2, 'block', `Trụ ${side} đang dương nhưng quy ước là trụ âm.`, 'Bấm "Chuyển sang trụ âm" ở khung quy ước, không tự đổi dấu bằng tay.');
@@ -364,11 +364,11 @@
   }
 
   function renderStepper(is) {
-    return `<ol class="stepper" aria-label="Các bước khám">${STEPS.map((s) => {
+    return `<ol class="flow-steps" aria-label="Các bước khám">${STEPS.map((s) => {
       const st = stepState(s.id, is);
       const title = isExternal() && s.id === 1 ? 'Tiếp nhận toa ngoài' : s.title;
       const mark = st === 'done' ? '✓' : st === 'skip' ? '–' : s.id;
-      return `<li><button type="button" class="step ${step === s.id ? 'current' : ''} st-${st}" data-step="${s.id}" ${step === s.id ? 'aria-current="step"' : ''}>
+      return `<li><button type="button" class="flow-step ${step === s.id ? 'current' : ''} st-${st}" data-step="${s.id}" ${step === s.id ? 'aria-current="step"' : ''}>
         <span class="step-dot" aria-hidden="true">${mark}</span><span class="step-txt"><strong>${title}</strong><small>${st === 'skip' ? 'Đã bỏ qua' : s.sub}</small></span></button></li>`;
     }).join('')}</ol>`;
   }
@@ -416,7 +416,7 @@
       ${eyeTable('', { add: showAdd(), kind: 'rx' })}
       ${parallel}
       <div class="grid-2"><div class="field"><label for="f-purpose">Mục đích dùng kính</label><select class="select" id="f-purpose" data-k="purpose" data-kind="purpose" ${locked() ? 'disabled' : ''}>${purposeOpts.map((p) => `<option value="${p}" ${form.purpose === p ? 'selected' : ''}>${PURPOSES[p]}</option>`).join('')}</select><div class="hint">Lab và bước chọn tròng dùng mục này.</div></div>
-      ${showAdd() ? `<div class="field"><label>Độ nhìn gần thực tế (tự tính)</label><div class="calc-box mono">OD ${fmtD(form.od.sph + form.od.add)} · OS ${fmtD(form.os.sph + form.os.add)}</div><div class="hint">= SPH + ADD, chỉ đọc.</div></div>` : ''}</div></div>
+      ${showAdd() ? `<div class="field"><label>Độ nhìn gần thực tế (tự tính)</label><div class="calc-box mono">OD ${fmtD(Number(form.od.sph || 0) + Number(form.od.add || 0))} · OS ${fmtD(Number(form.os.sph || 0) + Number(form.os.add || 0))}</div><div class="hint">= SPH + ADD, chỉ đọc.</div></div>` : ''}</div></div>
 
       <div class="block-card"><h3 class="block-title">Khoảng cách đồng tử (PD)</h3>
         <div class="grid-3">${numInput('pdOd', 'PD mắt phải', { step: 0.5, unit: 'mm', min: 24, max: 40, ph: '31.5', hint: 'Thường 28–35 mm' })}${numInput('pdOs', 'PD mắt trái', { step: 0.5, unit: 'mm', min: 24, max: 40, ph: '31.0' })}
@@ -677,5 +677,10 @@
   });
 
   function renderAll() { renderCustomerSelector(); renderExamForm(); renderChartPanel(); renderHistoryPanel(); }
-  selectCustomer('CUS-01');
+  // Hỗ trợ xem nhanh trạng thái khi review: #case=CUS-02&step=3&type=MULTI
+  const hp = new URLSearchParams(location.hash.slice(1));
+  selectCustomer(hp.get('case') || 'CUS-01');
+  if (hp.get('type')) { applyType(hp.get('type')); }
+  if (hp.get('step')) { step = Number(hp.get('step')); showIssues = true; }
+  renderAll();
 })();

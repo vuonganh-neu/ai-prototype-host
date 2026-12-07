@@ -184,7 +184,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 function chart(exams,W){
   const s=[...exams].sort((a,b)=>a.date.localeCompare(b.date));
   if(!s.length)return '<div class="muted" style="padding:18px;text-align:center">Chưa có dữ liệu đo mắt để vẽ biểu đồ.</div>';
-  const H=190,pL=44,pR=14,pT=16,pB=32,fs=W<420?11.5:11;
+  const H=190,pL=44,pR=22,pT=16,pB=32,fs=W<420?11.5:11;
   const A=v=>Math.abs(parseFloat(v)||0);const mx=Math.max(4,Math.ceil(Math.max(...s.flatMap(e=>[A(e.od[0]),A(e.os[0])]))+.5));
   const x=i=>s.length===1?W/2:pL+i/(s.length-1)*(W-pL-pR),y=v=>pT+(mx-v)/mx*(H-pT-pB);
   const step=Math.ceil(s.length/(W<420?5:8));
@@ -199,7 +199,7 @@ function renderEyeBook(){
   const c=cust();
   if(!c.exams.length&&!c.units.length){$('pane').innerHTML=`<div class="empty" data-testid="eyebook.empty">${ICON.eye}<h3>Sổ kính của bạn còn trống</h3><p>Sau lần đo mắt đầu tiên tại Minh Quang, toa kính và biểu đồ độ cận sẽ được lưu ở đây.</p><button class="btn btn-primary" data-act="book">Đặt lịch đo mắt</button></div>`;
     $('pane').querySelector('[data-act=book]').onclick=()=>toast('Chuyển sang màn hình Đặt lịch (ngoài phạm vi)');return;}
-  const W=window.innerWidth<=640?340:460;
+  const W=window.innerWidth<=640?340:window.innerWidth<=1024?380:460;
   let ex=c.exams.slice();
   const cut=S.range==='ALL'?'':(S.range==='2Y'?'2024-12-07':'2025-12-07');
   const chartEx=cut?ex.filter(e=>e.date>=cut):ex;
@@ -216,7 +216,7 @@ function renderEyeBook(){
     <div class="card"><div class="card-head"><h2 class="card-title">Bộ kính của tôi (${c.units.length})</h2></div><div class="card-body stack" style="gap:10px">${units||'<div class="muted">Chưa có bộ kính nào.</div>'}</div></div>
    </div>
    <div class="card"><div class="card-head"><h2 class="card-title">Lịch sử đo mắt (${exL.length})</h2>
-     <div class="chip-row" style="padding:0"><label class="chip ${S.examSrc==='ALL'?'on':''}"><input type="radio" name="esrc" value="ALL" ${S.examSrc==='ALL'?'checked':''}/> Tất cả</label><label class="chip ${S.examSrc==='IN'?'on':''}"><input type="radio" name="esrc" value="IN" ${S.examSrc==='IN'?'checked':''}/> Tại Minh Quang</label><label class="chip ${S.examSrc==='EXT'?'on':''}"><input type="radio" name="esrc" value="EXT" ${S.examSrc==='EXT'?'checked':''}/> Toa ngoài</label></div></div>
+     <div class="chip-row wrap" style="padding:0"><label class="chip ${S.examSrc==='ALL'?'on':''}"><input type="radio" name="esrc" value="ALL" ${S.examSrc==='ALL'?'checked':''}/> Tất cả</label><label class="chip ${S.examSrc==='IN'?'on':''}"><input type="radio" name="esrc" value="IN" ${S.examSrc==='IN'?'checked':''}/> Tại Minh Quang</label><label class="chip ${S.examSrc==='EXT'?'on':''}"><input type="radio" name="esrc" value="EXT" ${S.examSrc==='EXT'?'checked':''}/> Toa ngoài</label></div></div>
     <div class="card-body stack" style="gap:12px">${vis.map(e=>`<div class="exam" data-testid="exam.card"><div class="exam-top"><strong class="mono">${dmy(e.date)}</strong>${delta(e)}<span class="badge b-neutral">${e.src==='IN'?'Minh Quang':esc(e.clinic)}</span></div>
      <table class="rx-table"><thead><tr><th>Mắt</th><th>SPH</th><th>CYL</th><th>AXIS</th><th>PD</th></tr></thead><tbody><tr><td><strong>OD</strong></td><td>${e.od[0]}</td><td>${e.od[1]}</td><td>${e.od[2]}°</td><td rowspan="2">${e.pd}mm</td></tr><tr><td><strong>OS</strong></td><td>${e.os[0]}</td><td>${e.os[1]}</td><td>${e.os[2]}°</td></tr></tbody></table>
      <div class="muted" style="margin-top:8px">${esc(e.note)}</div></div>`).join('')||'<div class="muted">Chưa có lần đo nào.</div>'}

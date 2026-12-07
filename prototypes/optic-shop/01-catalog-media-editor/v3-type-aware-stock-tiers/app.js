@@ -116,6 +116,8 @@
     const list = tiers || [];
     const rowErrors = list.map(() => []);
     const rowWarnings = list.map(() => []);
+    const overlaps = [];
+    const gaps = [];
     const validIdx = [];
 
     list.forEach((t, idx) => {
@@ -177,8 +179,16 @@
         const sphOverlap = Math.max(Number(a.sphFrom), Number(b.sphFrom)) <= Math.min(Number(a.sphTo), Number(b.sphTo)) + 1e-6;
         const cylOverlap = Math.max(Number(a.cylFrom), Number(b.cylFrom)) <= Math.min(Number(a.cylTo), Number(b.cylTo)) + 1e-6;
         if (sphOverlap && cylOverlap) {
-          rowErrors[ia].push(`Chồng lấn dải độ với dòng ${ib + 1}.`);
-          rowErrors[ib].push(`Chồng lấn dải độ với dòng ${ia + 1}.`);
+          const region = {
+            sphFrom: Math.max(Number(a.sphFrom), Number(b.sphFrom)),
+            sphTo: Math.min(Number(a.sphTo), Number(b.sphTo)),
+            cylFrom: Math.max(Number(a.cylFrom), Number(b.cylFrom)),
+            cylTo: Math.min(Number(a.cylTo), Number(b.cylTo))
+          };
+          overlaps.push({ a: ia, b: ib, region });
+          const txt = (other) => `Trùng với dòng ${other + 1} ở SPH ${fmtDiopter(region.sphFrom)} → ${fmtDiopter(region.sphTo)} × CYL ${fmtDiopter(region.cylFrom)} → ${fmtDiopter(region.cylTo)}.`;
+          rowErrors[ia].push(txt(ib));
+          rowErrors[ib].push(txt(ia));
         }
       }
     }
@@ -199,13 +209,138 @@
         const prevTo = Number(list[prevIdx].sphTo);
         const currFrom = Number(list[currIdx].sphFrom);
         if (currFrom - prevTo > 0.25 + 1e-6) {
-          rowWarnings[currIdx].push(`Hở dải SPH từ ${fmtDiopter(prevTo + 0.25)} đến ${fmtDiopter(currFrom - 0.25)} D so với dòng ${prevIdx + 1}.`);
+          rowWarnings[currIdx].push(`Chưa có dải cho SPH ${fmtDiopter(prevTo + 0.25)} → ${fmtDiopter(currFrom - 0.25)} (giữa dòng ${prevIdx + 1} và dòng ${currIdx + 1}).`);
+          gaps.push({ prev: prevIdx, next: currIdx, sphFrom: prevTo + 0.25, sphTo: currFrom - 0.25, cylFrom: Number(list[currIdx].cylFrom), cylTo: Number(list[currIdx].cylTo) });
         }
       }
     });
 
     const hasErrors = rowErrors.some((arr) => arr.length > 0);
-    return { rowErrors, rowWarnings, hasErrors };
+    return { rowErrors, rowWarnings, hasErrors, overlaps, gaps };
+  }
+
+  // ---------- v3: tiện ích dải độ (gợi ý kế tiếp, sửa nhanh, bản đồ phủ) ----------
+  const r2 = (n) => Math.round(n * 4) / 4;
+  function tierValid(t) {
+    return ['sphFrom', 'sphTo', 'cylFrom', 'cylTo'].every((k) => Number.isFinite(Number(t[k]))) && Number(t.sphFrom) <= Number(t.sphTo) && Number(t.cylFrom) <= Number(t.cylTo);
+  }
+  function rectsOverlap(a, b) {
+    return Math.max(a.sphFrom, b.sphFrom) <= Math.min(a.sphTo, b.sphTo) + 1e-6 && Math.max(a.cylFrom, b.cylFrom) <= Math.min(a.cylTo, b.cylTo) + 1e-6;
+  }
+  const num4 = (t) => ({ sphFrom: Number(t.sphFrom), sphTo: Number(t.sphTo), cylFrom: Number(t.cylFrom), cylTo: Number(t.cylTo) });
+
+  function nextTierSuggestions(tiers) {
+    const valid = tiers.filter(tierValid);
+    if (!valid.length) {
+      return [{ label: 'Dải đầu tiên: SPH −2.00 → 0.00 × CYL −2.00 → 0.00', tier: { sphFrom: -2, sphTo: 0, cylFrom: -2, cylTo: 0 } }];
+    }
+    const base = num4(valid[valid.length - 1]);
+    const baseFull = valid[valid.length - 1];
+    const clash = (c) => valid.some((t) => rectsOverlap(c, num4(t)));
+    const out = [];
+    // 1) SPH kế tiếp, giữ nguyên CYL
+    let cand = null;
+    for (let step = 0; step < 12 && !cand; step++) {
+      let c;
+      if (base.sphFrom <= 0) {
+        const to = r2(base.sphFrom - 0.25 - step * 2.25);
+        c = { sphFrom: r2(to - 2), sphTo: to, cylFrom: base.cylFrom, cylTo: base.cylTo };
+        if (c.sphFrom < -20) c.sphFrom = -20;
+        if (c.sphTo < -20) break;
+      } else {
+        const from = r2(base.sphTo + 0.25 + step * 2.25);
+        c = { sphFrom: from, sphTo: Math.min(20, r2(from + 2)), cylFrom: base.cylFrom, cylTo: base.cylTo };
+        if (c.sphFrom > 20) break;
+      }
+      if (!clash(c)) cand = c;
+    }
+    if (cand) out.push({ label: `Dải SPH kế tiếp: SPH ${fmtDiopter(cand.sphFrom)} → ${fmtDiopter(cand.sphTo)} × CYL ${fmtDiopter(cand.cylFrom)} → ${fmtDiopter(cand.cylTo)}`, tier: { ...cand, stockPairs: 0, price: baseFull.price } });
+    // 2) CYL (loạn) kế tiếp, giữ nguyên SPH
+    if (base.cylFrom > -8) {
+      const to = r2(base.cylFrom - 0.25);
+      const c = { sphFrom: base.sphFrom, sphTo: base.sphTo, cylFrom: Math.max(-8, r2(to - 1.75)), cylTo: to };
+      if (!clash(c)) out.push({ label: `Dải loạn kế tiếp: SPH ${fmtDiopter(c.sphFrom)} → ${fmtDiopter(c.sphTo)} × CYL ${fmtDiopter(c.cylFrom)} → ${fmtDiopter(c.cylTo)}`, tier: { ...c, stockPairs: 0, price: baseFull.price } });
+    }
+    return out;
+  }
+
+  // Các cách sửa nhanh cho một cặp dải chồng lấn
+  function overlapFixOptions(tiers, ia, ib) {
+    const A = tiers[ia];
+    const B = tiers[ib];
+    const [fi, si] = Number(A.sphFrom) <= Number(B.sphFrom) ? [ia, ib] : [ib, ia];
+    const [fc, sc] = Number(A.cylFrom) <= Number(B.cylFrom) ? [ia, ib] : [ib, ia];
+    const opts = [];
+    const tryOpt = (label, idx, key, val) => {
+      const clone = tiers.map((t) => ({ ...t }));
+      clone[idx][key] = val;
+      if (!tierValid(clone[idx])) return;
+      if (rectsOverlap(num4(clone[ia]), num4(clone[ib]))) return;
+      opts.push({ label, apply: () => { tiers[idx][key] = val; } });
+    };
+    tryOpt(`Dời dòng ${si + 1} bắt đầu từ SPH ${fmtDiopter(r2(Number(tiers[fi].sphTo) + 0.25))}`, si, 'sphFrom', r2(Number(tiers[fi].sphTo) + 0.25));
+    tryOpt(`Thu dòng ${fi + 1} kết thúc ở SPH ${fmtDiopter(r2(Number(tiers[si].sphFrom) - 0.25))}`, fi, 'sphTo', r2(Number(tiers[si].sphFrom) - 0.25));
+    tryOpt(`Dời dòng ${sc + 1} bắt đầu từ CYL ${fmtDiopter(r2(Number(tiers[fc].cylTo) + 0.25))}`, sc, 'cylFrom', r2(Number(tiers[fc].cylTo) + 0.25));
+    tryOpt(`Thu dòng ${fc + 1} kết thúc ở CYL ${fmtDiopter(r2(Number(tiers[sc].cylFrom) - 0.25))}`, fc, 'cylTo', r2(Number(tiers[sc].cylFrom) - 0.25));
+    return opts.slice(0, 3);
+  }
+
+  const TIER_COLORS = ['#0F766E', '#0369A1', '#6D28D9', '#B45309', '#0F5132', '#9D174D', '#1D4ED8', '#7C2D12'];
+
+  function renderTierMap(tiers, analysis) {
+    const idxs = tiers.map((t, i) => (tierValid(t) ? i : -1)).filter((i) => i >= 0);
+    if (!idxs.length) {
+      return `<div class="tier-map-empty">Chưa có dải nào hợp lệ. Bản đồ phủ sẽ hiện ở đây ngay khi bạn nhập SPH và CYL.</div>`;
+    }
+    const nums = idxs.map((i) => num4(tiers[i]));
+    let minX = Math.min(...nums.map((n) => n.sphFrom), 0) - 1;
+    let maxX = Math.max(...nums.map((n) => n.sphTo), 0) + 1.25;
+    minX = Math.max(-20, Math.floor(minX));
+    maxX = Math.min(20.25, Math.ceil(maxX));
+    const cylMin = Math.min(...nums.map((n) => n.cylFrom), -2);
+    const W = 640, H = 230, L = 46, T = 14, R = 12, B = 34;
+    const pw = W - L - R, ph = H - T - B;
+    const xr = maxX - minX;
+    const yr = -cylMin + 0.25;
+    const X = (v) => L + ((v - minX) / xr) * pw;
+    const Y = (v) => T + (v / yr) * ph;
+    const xTickStep = xr > 14 ? 4 : xr > 8 ? 2 : 1;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" class="tier-map-svg" role="img" aria-label="Bản đồ phủ dải độ: ${idxs.length} dải, ${analysis.overlaps.length} chỗ chồng lấn, ${analysis.gaps.length} khoảng hở. Xem bảng bên dưới để biết chi tiết.">`;
+    svg += `<defs><pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FEE2E2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="2.2"/></pattern>`
+      + `<pattern id="hatchGap" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#FFFBEB"/><line x1="0" y1="0" x2="0" y2="6" stroke="#D97706" stroke-width="1.4"/></pattern>`
+      + `<pattern id="dotNone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.7" fill="#CBD6D5"/></pattern></defs>`;
+    svg += `<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="url(#dotNone)" stroke="#E5EBEB"/>`;
+    // gridlines + ticks
+    for (let v = Math.ceil(minX / xTickStep) * xTickStep; v <= maxX; v += xTickStep) {
+      svg += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T + ph}" stroke="#E5EBEB"/><text x="${X(v)}" y="${H - 18}" class="tm-tick" text-anchor="middle">${v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0'}</text>`;
+    }
+    for (let v = 0; v >= cylMin; v -= 1) {
+      svg += `<line x1="${L}" y1="${Y(-v)}" x2="${L + pw}" y2="${Y(-v)}" stroke="#E5EBEB"/><text x="${L - 6}" y="${Y(-v) + 4}" class="tm-tick" text-anchor="end">${v === 0 ? '0' : '−' + Math.abs(v)}</text>`;
+    }
+    svg += `<text x="${L + pw / 2}" y="${H - 3}" class="tm-axis" text-anchor="middle">SPH — độ cầu (D) →  cận (−) · viễn (+)</text>`;
+    svg += `<text x="12" y="${T + ph / 2}" class="tm-axis" text-anchor="middle" transform="rotate(-90 12 ${T + ph / 2})">CYL — độ loạn (D)</text>`;
+    // gaps
+    analysis.gaps.forEach((g) => {
+      const x = X(g.sphFrom), w = X(g.sphTo + 0.25) - x, y = Y(-g.cylTo), h = Y(-g.cylFrom + 0.25) - y;
+      svg += `<rect x="${x}" y="${y}" width="${Math.max(w, 2)}" height="${h}" fill="url(#hatchGap)" stroke="#D97706" stroke-dasharray="4 3"><title>Khoảng hở: SPH ${fmtDiopter(g.sphFrom)} → ${fmtDiopter(g.sphTo)}</title></rect>`;
+    });
+    // tiers
+    idxs.forEach((i) => {
+      const n = nums[idxs.indexOf(i)];
+      const c = TIER_COLORS[i % TIER_COLORS.length];
+      const x = X(n.sphFrom), w = X(n.sphTo + 0.25) - x, y = Y(-n.cylTo), h = Y(-n.cylFrom + 0.25) - y;
+      svg += `<g class="tm-tier" data-focus-row="${i}" tabindex="0" role="button" aria-label="Dòng ${i + 1}: SPH ${fmtDiopter(n.sphFrom)} đến ${fmtDiopter(n.sphTo)}, CYL ${fmtDiopter(n.cylFrom)} đến ${fmtDiopter(n.cylTo)}. Bấm để tới dòng này trong bảng.">`
+        + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="1.6"/>`
+        + `<text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" class="tm-label" fill="${c}">${w > 22 && h > 14 ? i + 1 : ''}</text></g>`;
+    });
+    // overlaps (on top)
+    analysis.overlaps.forEach((o) => {
+      const r = o.region;
+      const x = X(r.sphFrom), w = X(r.sphTo + 0.25) - x, y = Y(-r.cylTo), h = Y(-r.cylFrom + 0.25) - y;
+      svg += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatchRed)" stroke="#B91C1C" stroke-width="2"><title>Chồng lấn giữa dòng ${o.a + 1} và dòng ${o.b + 1}</title></rect>`;
+    });
+    svg += `</svg>`;
+    return svg;
   }
 
   function makeSampleSvgDataUrl(shape, color, angle, label) {
@@ -244,6 +379,8 @@
         weightG: 14,
         maxSphLimit: 8.0,
         nosePad: 'Đệm mũi rời (Asian Fit)',
+        faceShapes: [],
+        features: [],
         uvNote: cat === 'SUNGLASSES' ? 'UV400 · Phân cực cấp lọc 3' : ''
       };
     }
@@ -568,6 +705,51 @@
     return cat === 'FRAME' || cat === 'SUNGLASSES';
   }
 
+  // v3: gọng có thể là "1 mẫu" (không biến thể) hoặc "có biến thể màu/size".
+  function hasVariantsOf(p) {
+    return hasVariantsOf(p) && p.useVariants !== false;
+  }
+
+  const TYPE_FAMILIES = {
+    LENS: { label: 'Tròng kính', hint: 'Giá & tồn theo dải độ SPH × CYL', cats: ['LENS_BLANK'] },
+    FRAME: { label: 'Gọng kính', hint: '1 mẫu, không chia màu/size', cats: ['FRAME', 'SUNGLASSES', 'READING_GLASSES'] },
+    FRAME_VAR: { label: 'Gọng có biến thể', hint: 'Nhiều màu/size, mỗi biến thể có tồn & ảnh riêng', cats: ['FRAME', 'SUNGLASSES'] },
+    OTHER: { label: 'Phụ kiện & khác', hint: 'Kính áp tròng, hộp, nước rửa, dịch vụ…', cats: ['CONTACT_LENS', 'ACCESSORY', 'CONSUMABLE', 'SERVICE'] }
+  };
+
+  function familyOf(d) {
+    if (d.category === 'LENS_BLANK') return 'LENS';
+    if (d.category === 'FRAME' || d.category === 'SUNGLASSES') return hasVariantsOf(d) ? 'FRAME_VAR' : 'FRAME';
+    if (d.category === 'READING_GLASSES') return 'FRAME';
+    return 'OTHER';
+  }
+
+  const FACE_SHAPES = [
+    { id: 'oval', label: 'Mặt trái xoan' },
+    { id: 'round', label: 'Mặt tròn' },
+    { id: 'square', label: 'Mặt vuông' },
+    { id: 'heart', label: 'Mặt trái tim' },
+    { id: 'diamond', label: 'Mặt kim cương' }
+  ];
+  const FRAME_FEATURES = [
+    { id: 'titanium', label: 'Titanium siêu bền' },
+    { id: 'ultra_light', label: 'Siêu nhẹ' },
+    { id: 'hypoallergenic', label: 'Ít gây dị ứng' },
+    { id: 'spring_hinge', label: 'Bản lề lò xo' }
+  ];
+  const SUN_FEATURES = [
+    { id: 'uv400', label: 'Chống tia UV400' },
+    { id: 'polarized', label: 'Phân cực chống lóa' }
+  ];
+
+  // Trường áp dụng theo loại (hiển thị ở dải "Trường áp dụng")
+  const FIELD_MATRIX = {
+    LENS: { on: ['Thiết kế & chiết suất', 'Váng phủ', 'Dải độ SPH × CYL', 'Tồn & giá theo dải', 'Phụ phí Lab'], off: ['Dáng gọng', 'Kích thước hiển thị', 'Dáng khuôn mặt', 'Biến thể màu/size'] },
+    FRAME: { on: ['Dáng gọng & kiểu viền', 'Kích thước A-DBL-Càng', 'Dáng khuôn mặt', 'Thẻ tính năng', 'Giá & tồn một mẫu'], off: ['Dải độ SPH × CYL', 'Váng phủ', 'Biến thể màu/size'] },
+    FRAME_VAR: { on: ['Dáng gọng & kiểu viền', 'Kích thước A-DBL-Càng', 'Dáng khuôn mặt', 'Thẻ tính năng', 'Biến thể màu/size (tồn riêng)'], off: ['Dải độ SPH × CYL', 'Váng phủ', 'Tồn một mẫu'] },
+    OTHER: { on: ['Quy cách / xuất xứ', 'Giá bán & giá vốn', 'Tồn kho'], off: ['Dáng gọng', 'Dải độ SPH × CYL', 'Biến thể màu/size', 'Dáng khuôn mặt'] }
+  };
+
   function calcRecommendedPd(specs) {
     const a = Number(specs.aMm) || 0;
     const dbl = Number(specs.dblMm) || 0;
@@ -581,7 +763,7 @@
       if (p.specs.stockMode === 'RX_ORDER') return null;
       return (p.specs.powerTiers || []).reduce((sum, t) => sum + (Number(t.stockPairs) || 0), 0);
     }
-    if (hasVariants(p.category) && p.variants && p.variants.length) {
+    if (hasVariantsOf(p) && p.variants && p.variants.length) {
       return p.variants.reduce((sum, v) => sum + (Number(v.stockQty) || 0), 0);
     }
     return Number(p.stockQty) || 0;
@@ -596,7 +778,7 @@
         return minP === maxP ? fmtVnd(minP) : `Từ ${fmtVnd(minP)}`;
       }
     }
-    if (hasVariants(p.category) && p.variants && p.variants.length) {
+    if (hasVariantsOf(p) && p.variants && p.variants.length) {
       const prices = p.variants.map((v) => Number(v.price) || 0).filter((x) => x > 0);
       if (prices.length) {
         const minP = Math.min(...prices);
@@ -608,7 +790,7 @@
   }
 
   function getPrimaryThumb(p) {
-    if (hasVariants(p.category) && p.variants && p.variants.length) {
+    if (hasVariantsOf(p) && p.variants && p.variants.length) {
       const firstWithImg = p.variants.find((v) => v.media && v.media.front);
       if (firstWithImg) return firstWithImg.media.front;
     }
@@ -617,7 +799,7 @@
 
   function countMediaSlots(p) {
     let count = 0;
-    if (hasVariants(p.category) && p.variants && p.variants.length) {
+    if (hasVariantsOf(p) && p.variants && p.variants.length) {
       p.variants.forEach((v) => {
         ANGLES.forEach((a) => { if (v.media && v.media[a.key]) count++; });
       });
@@ -839,6 +1021,8 @@
     };
 
     if (!String(draft.name || '').trim()) errors.name = 'Vui lòng nhập tên sản phẩm.';
+    if (draft.costPrice !== '' && draft.costPrice != null && (!Number.isFinite(Number(draft.costPrice)) || Number(draft.costPrice) < 0)) errors.costPrice = 'Giá vốn không được là số âm.';
+    if (!Number.isFinite(Number(draft.minStock ?? 0)) || Number(draft.minStock ?? 0) < 0) errors.minStock = 'Định mức tồn tối thiểu không được là số âm.';
 
     // Collect all SKUs from OTHER products (both main SKU and variant SKUs) for global uniqueness (B-03)
     const otherSkus = new Map();
@@ -857,7 +1041,7 @@
       errors.sku = `Mã SKU "${skuTrim}" đã trùng với "${otherSkus.get(skuTrim.toLowerCase())}".`;
     }
 
-    if (draft.category !== 'LENS_BLANK' && !hasVariants(draft.category)) {
+    if (draft.category !== 'LENS_BLANK' && !hasVariantsOf(draft)) {
       if (!Number.isFinite(Number(draft.salePrice)) || Number(draft.salePrice) < 0) {
         errors.salePrice = 'Giá bán không được là số âm.';
       }
@@ -890,7 +1074,7 @@
       checkRange('rdWeight', s.weightG, 4, 80, 'Trọng lượng', 'g');
     }
 
-    if (hasVariants(draft.category)) {
+    if (hasVariantsOf(draft)) {
       if (!draft.variants || !draft.variants.length) {
         errors.variants = 'Gọng kính / Kính mát cần ít nhất 1 biến thể màu/size.';
       } else {
@@ -922,7 +1106,7 @@
         const analysis = analyzePowerTiers(tiers);
         if (analysis.hasErrors) {
           const firstRow = analysis.rowErrors.findIndex((r) => r.length > 0);
-          errors.powerTiers = `Bảng dải độ có lỗi (dòng ${firstRow + 1}: ${analysis.rowErrors[firstRow][0]}). Vui lòng kiểm tra các dòng được đánh dấu đỏ.`;
+          errors.powerTiers = `Bảng dải độ chưa hợp lệ — dòng ${firstRow + 1}: ${analysis.rowErrors[firstRow][0]} Xem vùng gạch đỏ trên bản đồ phủ và bấm một gợi ý sửa nhanh.`;
         }
       }
     }
@@ -939,6 +1123,8 @@
     if (productId) {
       const found = products.find((p) => p.id === productId);
       editingDraft = deepClone(found);
+      if (editingDraft.minStock == null) editingDraft.minStock = 2;
+      if (editingDraft.costPrice == null) editingDraft.costPrice = 0;
       isNewProduct = false;
       document.getElementById('drawerEyebrow').textContent = `CHỈNH SỬA SẢN PHẨM · ${editingDraft.sku}`;
       document.getElementById('drawerTitle').textContent = editingDraft.name;
@@ -950,7 +1136,10 @@
         name: '',
         brand: '',
         category: 'FRAME',
+        useVariants: true,
         salePrice: 1200000,
+        costPrice: 0,
+        minStock: 2,
         stockQty: 5,
         showOnWeb: true,
         videoUrl: '',
@@ -1099,6 +1288,8 @@
           ` : ''}
         </div>
 
+        ${renderFrameTags(d)}
+        ${!hasVariantsOf(d) ? '' : `
         <div class="section-block">
           <div class="section-head">
             <div>
@@ -1118,7 +1309,7 @@
                   <th>Size (A-DBL-Càng)</th>
                   <th>SKU biến thể</th>
                   <th class="num">Giá bán (đ)</th>
-                  <th class="num">Tồn kho</th>
+                  <th class="num">${isNewProduct ? 'Tồn đầu kỳ' : 'Tồn hiện tại'}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -1130,14 +1321,16 @@
                     <td><input type="text" class="input mono" aria-label="Kích thước biến thể ${idx + 1}" data-var-idx="${idx}" data-var-field="sizeLabel" value="${esc(v.sizeLabel)}" /></td>
                     <td><input type="text" class="input mono" aria-label="SKU biến thể ${idx + 1}" data-var-idx="${idx}" data-var-field="sku" value="${esc(v.sku)}" /></td>
                     <td class="num"><input type="text" inputmode="numeric" class="input mono num-input" aria-label="Giá biến thể ${idx + 1}" data-var-idx="${idx}" data-var-field="price" data-fmt-price="1" value="${esc(fmtNum(v.price))}" /></td>
-                    <td class="num"><input type="number" class="input mono num-input" aria-label="Tồn kho biến thể ${idx + 1}" data-var-idx="${idx}" data-var-field="stockQty" value="${v.stockQty}" style="width:74px" /></td>
+                    <td class="num">${isNewProduct
+                      ? `<input type="number" min="0" class="input mono num-input" aria-label="Tồn đầu kỳ biến thể ${idx + 1}" data-var-idx="${idx}" data-var-field="stockQty" value="${v.stockQty}" style="width:84px" />`
+                      : `<div class="stock-cell"><span class="stock-ro mono">${fmtNum(v.stockQty)}</span><button type="button" class="btn btn-secondary btn-sm" data-stock-var="${idx}" aria-label="Lập phiếu kho cho biến thể ${idx + 1}">± Phiếu kho</button></div>`}</td>
                     <td><button type="button" class="btn btn-danger-ghost btn-sm" data-del-var="${idx}" aria-label="Xóa biến thể ${idx + 1}">Xóa</button></td>
                   </tr>
                 `).join('')}
               </tbody>
             </table>
           </div>
-        </div>
+        </div>`}
       `;
     } else if (d.category === 'LENS_BLANK') {
       dynamicHtml = `
@@ -1173,85 +1366,8 @@
           </div>
         </div>
 
-        <div class="section-block">
-          <div class="section-head">
-            <div>
-              <h3 class="section-title">Tồn kho &amp; Bảng giá theo Dải độ (SPH × CYL)</h3>
-              <div class="muted-xs">Nhập khoảng số từ–đến theo bước 0.25 D (Từ ≤ Đến). Hệ thống tự kiểm chồng lấn và cảnh báo hở dải ngay tại dòng.</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button type="button" class="btn btn-secondary btn-sm" id="sortTiersBtn">Sắp theo SPH</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="addTierBtn">+ Thêm dải độ</button>
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-bottom:12px">
-            <div class="field">
-              <label for="lensStockMode">Chế độ cung ứng phôi</label>
-              <select id="lensStockMode" class="select">
-                <option value="POWER_MATRIX" ${s.stockMode === 'POWER_MATRIX' ? 'selected' : ''}>Giữ tồn kho theo ma trận độ (SPH × CYL)</option>
-                <option value="RX_ORDER" ${s.stockMode === 'RX_ORDER' ? 'selected' : ''}>Không giữ tồn — Đặt hãng theo đơn (Rx Order)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="lensLeadTime">Thời gian đặt hãng (ngày làm việc)</label>
-              <input id="lensLeadTime" type="number" min="1" max="30" class="input mono num-input" aria-invalid="${fieldErrors.lensLeadTime ? 'true' : 'false'}" value="${s.leadTimeDays || 3}" />
-              ${errHtml('lensLeadTime')}
-            </div>
-          </div>
-
-          ${errHtml('powerTiers')}
-          ${(() => {
-            const tiers = s.powerTiers || [];
-            const analysis = analyzePowerTiers(tiers);
-            return `
-          <div class="scroll-hint">Vuốt ngang bảng để xem thêm cột CYL, giá bán và tồn kho →</div>
-          <div class="sub-table-wrap">
-            <table class="sub-table">
-              <thead>
-                <tr>
-                  <th>SPH Từ → Đến (D)</th>
-                  <th>CYL Từ → Đến (D)</th>
-                  <th class="num">Giá bán / đôi (đ)</th>
-                  <th class="num">${s.stockMode === 'RX_ORDER' ? 'Trạng thái' : 'Tồn kho (đôi)'}</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                ${tiers.map((t, idx) => {
-                  const errs = analysis.rowErrors[idx] || [];
-                  const warns = analysis.rowWarnings[idx] || [];
-                  const rowCls = errs.length ? 'tier-row-err' : (warns.length ? 'tier-row-warn' : '');
-                  return `
-                  <tr class="${rowCls}">
-                    <td>
-                      <div class="tier-range-pair">
-                        <input type="number" step="0.25" min="-20" max="20" class="input mono num-input" aria-label="SPH từ dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="sphFrom" value="${t.sphFrom}" />
-                        <span class="tier-range-sep">→</span>
-                        <input type="number" step="0.25" min="-20" max="20" class="input mono num-input" aria-label="SPH đến dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="sphTo" value="${t.sphTo}" />
-                      </div>
-                      ${errs.map((m) => `<div class="tier-msg tier-msg-err">${esc(m)}</div>`).join('')}
-                      ${warns.map((m) => `<div class="tier-msg tier-msg-warn">${esc(m)}</div>`).join('')}
-                    </td>
-                    <td>
-                      <div class="tier-range-pair">
-                        <input type="number" step="0.25" min="-8" max="0" class="input mono num-input" aria-label="CYL từ dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="cylFrom" value="${t.cylFrom}" />
-                        <span class="tier-range-sep">→</span>
-                        <input type="number" step="0.25" min="-8" max="0" class="input mono num-input" aria-label="CYL đến dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="cylTo" value="${t.cylTo}" />
-                      </div>
-                    </td>
-                    <td class="num"><input type="text" inputmode="numeric" class="input mono num-input" aria-label="Giá bán dải độ dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="price" data-fmt-price="1" value="${esc(fmtNum(t.price))}" /></td>
-                    <td class="num">${s.stockMode === 'RX_ORDER'
-                      ? '<span class="badge badge-info">Đặt hãng</span>'
-                      : `<input type="number" class="input mono num-input" aria-label="Tồn kho đôi dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="stockPairs" value="${t.stockPairs}" style="width:82px" />`}</td>
-                    <td><button type="button" class="btn btn-danger-ghost btn-sm" data-del-tier="${idx}" aria-label="Xóa dải độ dòng ${idx + 1}">Xóa</button></td>
-                  </tr>
-                `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>`;
-          })()}
+        <div class="section-block" id="tierSection">
+          ${renderLensTierSection(d)}
 
           <div class="field" style="margin-top:12px">
             <label>Phụ phí gia công Lab áp dụng</label>
@@ -1320,9 +1436,53 @@
       `;
     }
 
+    return renderTypeBar(d) + renderBasicInfo(d, errHtml) + dynamicHtml;
+  }
+
+  // ---------- v3: thanh loại sản phẩm + trường áp dụng ----------
+  function renderTypeBar(d) {
+    const fam = familyOf(d);
+    const icons = {
+      LENS: '<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>',
+      FRAME: '<circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3"/>',
+      FRAME_VAR: '<circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3M4 4h4M10 4h4M16 4h4"/>',
+      OTHER: '<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>'
+    };
+    const m = FIELD_MATRIX[fam];
+    return `
+      <div class="section-block type-block">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title" id="typeBarTitle">Loại sản phẩm</h3>
+            <div class="muted-xs">Chọn trước — form chỉ hiện các trường đúng với loại này.</div>
+          </div>
+        </div>
+        <div class="type-bar" role="radiogroup" aria-labelledby="typeBarTitle">
+          ${Object.entries(TYPE_FAMILIES).map(([k, f]) => `
+            <button type="button" class="type-card ${fam === k ? 'active' : ''}" role="radio" aria-checked="${fam === k}" data-type="${k}">
+              <span class="type-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">${icons[k]}</svg></span>
+              <span class="type-txt"><strong>${esc(f.label)}</strong><small>${esc(f.hint)}</small></span>
+            </button>`).join('')}
+        </div>
+        <div class="applies-strip" aria-label="Trường áp dụng cho loại này">
+          <span class="applies-lbl">Đang hiện:</span>
+          ${m.on.map((t) => `<span class="applies-chip on">${esc(t)}</span>`).join('')}
+          <span class="applies-lbl">Đã ẩn (không áp dụng):</span>
+          ${m.off.map((t) => `<span class="applies-chip off">${esc(t)}</span>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  function renderBasicInfo(d, errHtml) {
+    const fam = familyOf(d);
+    const fams = TYPE_FAMILIES[fam === 'FRAME_VAR' ? 'FRAME_VAR' : fam];
+    const cats = fams.cats;
+    const showCatSelect = cats.length > 1;
+    const priceBlock = (fam !== 'LENS' && fam !== 'FRAME_VAR');
+    const singleFrame = (fam === 'FRAME' && (d.category === 'FRAME' || d.category === 'SUNGLASSES'));
     return `
       <div class="section-block">
-        <div class="section-head"><h3 class="section-title">Thông tin cơ bản</h3></div>
+        <div class="section-head"><h3 class="section-title">Thông tin chung</h3><span class="muted-xs">Áp dụng cho mọi loại sản phẩm</span></div>
         <div class="grid-2">
           <div class="field">
             <label for="prodName">Tên sản phẩm <span class="req">*</span></label>
@@ -1335,36 +1495,264 @@
             ${errHtml('sku')}
           </div>
           <div class="field">
-            <label for="prodCat">Danh mục sản phẩm</label>
-            <select id="prodCat" class="select">
-              ${Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}" ${d.category === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
             <label for="prodBrand">Thương hiệu</label>
             <input id="prodBrand" class="input" value="${esc(d.brand)}" placeholder="Essilor, Sabae Craft, Silhouette..." />
           </div>
-          ${(!hasVariants(d.category) && d.category !== 'LENS_BLANK') ? `
-            <div class="field">
-              <label for="prodPrice">Giá bán (VNĐ) <span class="req">*</span></label>
-              <input id="prodPrice" type="text" inputmode="numeric" class="input mono num-input" data-fmt-price="1" aria-invalid="${fieldErrors.salePrice ? 'true' : 'false'}" value="${esc(fmtNum(d.salePrice))}" />
-              ${errHtml('salePrice')}
-            </div>
-            <div class="field">
-              <label for="prodStock">Tồn kho hiện tại</label>
-              <input id="prodStock" type="number" min="0" class="input mono num-input" aria-invalid="${fieldErrors.stockQty ? 'true' : 'false'}" value="${d.stockQty}" />
-              ${errHtml('stockQty')}
-            </div>
-          ` : ''}
+          ${showCatSelect ? `
+          <div class="field">
+            <label for="prodCat">Danh mục</label>
+            <select id="prodCat" class="select">
+              ${cats.map((k) => `<option value="${k}" ${d.category === k ? 'selected' : ''}>${esc(CATEGORIES[k])}</option>`).join('')}
+            </select>
+          </div>` : `
+          <div class="field">
+            <label>Danh mục</label>
+            <div class="static-val">${esc(CATEGORIES[d.category])}</div>
+          </div>`}
         </div>
-      </div>
-      ${dynamicHtml}
+        <div class="grid-3" style="margin-top:12px">
+          ${priceBlock ? `
+          <div class="field">
+            <label for="prodPrice">Giá bán (VNĐ) <span class="req">*</span></label>
+            <input id="prodPrice" type="text" inputmode="numeric" class="input mono num-input" data-fmt-price="1" aria-invalid="${fieldErrors.salePrice ? 'true' : 'false'}" value="${esc(fmtNum(d.salePrice))}" />
+            ${errHtml('salePrice')}
+          </div>` : ''}
+          <div class="field">
+            <label for="prodCost">${fam === 'LENS' ? 'Giá vốn TB / đôi (VNĐ)' : fam === 'FRAME_VAR' ? 'Giá vốn chung (VNĐ)' : 'Giá vốn (VNĐ)'}</label>
+            <input id="prodCost" type="text" inputmode="numeric" class="input mono num-input" aria-invalid="${fieldErrors.costPrice ? 'true' : 'false'}" value="${esc(fmtNum(d.costPrice ?? 0))}" />
+            ${errHtml('costPrice')}
+          </div>
+          <div class="field">
+            <label for="prodMin">${fam === 'LENS' ? 'Tồn tối thiểu / dải (đôi)' : fam === 'FRAME_VAR' ? 'Tồn tối thiểu / biến thể' : 'Định mức tồn tối thiểu'}</label>
+            <input id="prodMin" type="number" min="0" class="input mono num-input" aria-invalid="${fieldErrors.minStock ? 'true' : 'false'}" value="${d.minStock ?? 2}" />
+            ${errHtml('minStock')}
+          </div>
+          ${priceBlock ? `
+          <div class="field">
+            <label for="prodStock">${isNewProduct ? 'Tồn đầu kỳ' : 'Tồn hiện tại'}</label>
+            ${isNewProduct
+              ? `<input id="prodStock" type="number" min="0" class="input mono num-input" aria-invalid="${fieldErrors.stockQty ? 'true' : 'false'}" value="${d.stockQty}" />${errHtml('stockQty')}`
+              : `<div class="stock-cell"><span class="stock-ro mono">${fmtNum(d.stockQty)}</span><button type="button" class="btn btn-secondary btn-sm" data-stock-main="1">± Phiếu kho</button></div>`}
+          </div>` : ''}
+          ${singleFrame ? `
+          <div class="field">
+            <label for="prodColor">Màu gọng</label>
+            <input id="prodColor" class="input" value="${esc(d.singleColor || '')}" placeholder="Ví dụ: Đen nhám" />
+          </div>
+          <div class="field">
+            <label>Kích thước hiển thị</label>
+            <div class="static-val mono">${esc(`${d.specs.aMm || '–'}-${d.specs.dblMm || '–'}-${d.specs.templeMm || '–'}`)} <span class="muted-xs">(tự ghép từ A-DBL-Càng)</span></div>
+          </div>` : ''}
+        </div>
+        ${!isNewProduct ? `<div class="hint-line">Tồn kho chỉ đổi qua <strong>phiếu kho</strong> để có lịch sử đối chiếu. Bấm <em>± Phiếu kho</em> để nhập thêm hoặc điều chỉnh.</div>` : `<div class="hint-line">Tồn đầu kỳ sẽ được ghi thành phiếu <strong>Nhập đầu kỳ</strong> trong Sổ giao dịch kho khi bạn lưu sản phẩm.</div>`}
+      </div>`;
+  }
+
+  function renderFrameTags(d) {
+    const s = d.specs;
+    const feats = d.category === 'SUNGLASSES' ? FRAME_FEATURES.concat(SUN_FEATURES) : FRAME_FEATURES;
+    return `
+        <div class="section-block">
+          <div class="section-head"><h3 class="section-title">Hiển thị Website &amp; Thử kính (Try-On)</h3><span class="muted-xs">Chỉ dành cho gọng / kính mát</span></div>
+          <div class="field">
+            <label id="faceLbl">Dáng khuôn mặt phù hợp (dùng cho bộ lọc Website &amp; Try-On)</label>
+            <div class="chip-grid" role="group" aria-labelledby="faceLbl">
+              ${FACE_SHAPES.map((f) => { const c = (s.faceShapes || []).includes(f.id); return `<label class="chip-toggle ${c ? 'active' : ''}"><input type="checkbox" data-face="${f.id}" ${c ? 'checked' : ''} /><span>${esc(f.label)}</span></label>`; }).join('')}
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label id="featLbl">Thẻ tính năng nổi bật (Budget Planner &amp; Storefront)</label>
+            <div class="chip-grid" role="group" aria-labelledby="featLbl">
+              ${feats.map((f) => { const c = (s.features || []).includes(f.id); return `<label class="chip-toggle ${c ? 'active' : ''}"><input type="checkbox" data-feature="${f.id}" ${c ? 'checked' : ''} /><span>${esc(f.label)}</span></label>`; }).join('')}
+            </div>
+          </div>
+        </div>`;
+  }
+
+  // ---------- v3: khối dải độ (guide + bản đồ + bảng + tồn) ----------
+  let tierGuideOpen = true;
+
+  function renderLensTierSection(d) {
+    const s = d.specs;
+    const tiers = s.powerTiers || [];
+    const errHtml = (k) => fieldErrors[k] ? `<div class="field-error">${esc(fieldErrors[k])}</div>` : '';
+    const rx = s.stockMode === 'RX_ORDER';
+    return `
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Tồn kho &amp; Bảng giá theo Dải độ (SPH × CYL)</h3>
+              <div class="muted-xs">Mỗi dòng = một “ô” trên bản đồ SPH × CYL, có giá và tồn riêng.</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-sm" id="sortTiersBtn">Sắp theo SPH</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="addTierBtn">+ Thêm dải độ (gợi ý)</button>
+            </div>
+          </div>
+
+          <details class="tier-guide" id="tierGuide" ${tierGuideOpen ? 'open' : ''}>
+            <summary>Hướng dẫn nhập dải độ</summary>
+            <div class="tier-guide-body">
+              <ul>
+                <li><strong>SPH</strong> là độ cầu: số âm (−) cho cận, số dương (+) cho viễn. <strong>CYL</strong> là độ loạn, tiệm cận từ 0 đến −8.</li>
+                <li>Điền <strong>Từ → Đến</strong> theo bước <span class="mono">0.25</span>, số nhỏ hơn nhập ở “Từ”. Ví dụ SPH <span class="mono">−4.00 → −2.25</span>.</li>
+                <li>Hai dòng <strong>không được trùm lên nhau</strong>; nên nối tiếp (dòng sau bắt đầu ngay sau dòng trước 0.25) để khách nào cũng có dải để chọn.</li>
+                <li>Dải nào chưa kinh doanh có thể để trống — bản đồ sẽ chấm xám vùng đó.</li>
+              </ul>
+              <div class="tier-example">
+                <div class="tier-example-t">Ví dụ hợp lệ (nối tiếp, không trùng)</div>
+                <table class="mini-table"><thead><tr><th>#</th><th>SPH</th><th>CYL</th></tr></thead><tbody>
+                  <tr><td>1</td><td class="mono">−2.00 → 0.00</td><td class="mono">−2.00 → 0.00</td></tr>
+                  <tr><td>2</td><td class="mono">−4.00 → −2.25</td><td class="mono">−2.00 → 0.00</td></tr>
+                  <tr><td>3</td><td class="mono">−6.00 → −4.25</td><td class="mono">−2.00 → 0.00</td></tr>
+                </tbody></table>
+                ${tiers.length === 0 ? '<button type="button" class="btn btn-secondary btn-sm" id="useExampleTiersBtn">Dùng ví dụ này để bắt đầu</button>' : ''}
+              </div>
+            </div>
+          </details>
+
+          <div class="grid-2" style="margin:12px 0">
+            <div class="field">
+              <label for="lensStockMode">Chế độ cung ứng phôi</label>
+              <select id="lensStockMode" class="select">
+                <option value="POWER_MATRIX" ${s.stockMode === 'POWER_MATRIX' ? 'selected' : ''}>Giữ tồn kho theo ma trận độ (SPH × CYL)</option>
+                <option value="RX_ORDER" ${s.stockMode === 'RX_ORDER' ? 'selected' : ''}>Không giữ tồn — Đặt hãng theo đơn (Rx Order)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lensLeadTime">Thời gian đặt hãng (ngày làm việc)</label>
+              <input id="lensLeadTime" type="number" min="1" max="30" class="input mono num-input" aria-invalid="${fieldErrors.lensLeadTime ? 'true' : 'false'}" value="${s.leadTimeDays || 3}" />
+              ${errHtml('lensLeadTime')}
+            </div>
+          </div>
+
+          ${errHtml('powerTiers')}
+          <div id="tierViz">${renderTierViz(d)}</div>
+
+          ${!rx && isNewProduct ? `
+            <div class="bulk-stock">
+              <label for="bulkStockInput">Điền nhanh tồn đầu kỳ cho mọi dải:</label>
+              <input id="bulkStockInput" type="number" min="0" class="input mono num-input" value="0" style="width:84px" />
+              <span class="muted-xs">đôi / dải</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="bulkStockBtn">Áp dụng</button>
+            </div>` : ''}
+          <div class="scroll-hint">Vuốt ngang bảng để xem thêm cột giá bán và tồn kho →</div>
+          <div class="sub-table-wrap" id="tierTableWrap">${renderTierTable(d)}</div>
+          <div id="tierTotals">${renderTierTotals(d)}</div>
+          ${rx ? '<div class="hint-line">Đang ở chế độ <strong>đặt hãng theo đơn</strong>: không giữ tồn theo dải. Chuyển sang “Giữ tồn kho theo ma trận độ” nếu muốn nhập tồn từng dải.</div>' : ''}
     `;
+  }
+
+  function renderTierViz(d) {
+    const tiers = d.specs.powerTiers || [];
+    const analysis = analyzePowerTiers(tiers);
+    const issues = [];
+    analysis.overlaps.forEach((o, k) => {
+      const r = o.region;
+      const opts = overlapFixOptions(tiers, o.a, o.b);
+      issues.push(`<div class="viz-issue viz-issue-err">
+        <div class="viz-issue-t"><span class="ico-err" aria-hidden="true">✕</span> Dòng ${o.a + 1} và dòng ${o.b + 1} đang trùm lên nhau ở SPH ${fmtDiopter(r.sphFrom)} → ${fmtDiopter(r.sphTo)} × CYL ${fmtDiopter(r.cylFrom)} → ${fmtDiopter(r.cylTo)} (vùng gạch đỏ).</div>
+        <div class="viz-issue-a"><span class="muted-xs">Sửa nhanh:</span>
+          ${opts.map((op, oi) => `<button type="button" class="btn btn-secondary btn-sm" data-fix-overlap="${k}:${oi}">${esc(op.label)}</button>`).join('') || '<span class="muted-xs">Hãy chỉnh tay một trong hai dòng.</span>'}
+          <button type="button" class="btn btn-danger-ghost btn-sm" data-fix-del="${o.b}">Xóa dòng ${o.b + 1}</button>
+        </div></div>`);
+    });
+    analysis.gaps.forEach((g, k) => {
+      issues.push(`<div class="viz-issue viz-issue-warn">
+        <div class="viz-issue-t"><span class="ico-warn" aria-hidden="true">!</span> Chưa có dải cho SPH ${fmtDiopter(g.sphFrom)} → ${fmtDiopter(g.sphTo)} (CYL ${fmtDiopter(g.cylFrom)} → ${fmtDiopter(g.cylTo)}), nằm giữa dòng ${g.prev + 1} và dòng ${g.next + 1}. Khách có độ này sẽ không có hàng sẵn.</div>
+        <div class="viz-issue-a"><button type="button" class="btn btn-secondary btn-sm" data-fix-gap="${k}">Thêm dải lấp khoảng hở</button></div></div>`);
+    });
+    const sug = nextTierSuggestions(tiers);
+    const nOver = analysis.overlaps.length, nGap = analysis.gaps.length;
+    const status = nOver ? `<span class="badge badge-err">${nOver} chỗ chồng lấn</span>` : '';
+    const status2 = nGap ? `<span class="badge badge-warn">${nGap} khoảng hở</span>` : '';
+    const ok = (!nOver && !nGap && tiers.length) ? '<span class="badge badge-ok">Các dải nối tiếp, không trùng</span>' : '';
+    return `
+      <div class="tier-viz">
+        <div class="tier-viz-head"><strong>Bản đồ phủ dải độ</strong> ${status} ${status2} ${ok}</div>
+        ${renderTierMap(tiers, analysis)}
+        <div class="tier-legend" aria-hidden="true">
+          <span><i class="lg lg-tier"></i>Dải hợp lệ (số = dòng)</span>
+          <span><i class="lg lg-over"></i>Chồng lấn</span>
+          <span><i class="lg lg-gap"></i>Khoảng hở</span>
+          <span><i class="lg lg-none"></i>Chưa kinh doanh</span>
+        </div>
+        ${issues.join('')}
+        ${sug.length ? `<div class="viz-suggest"><span class="muted-xs">Gợi ý dải kế tiếp:</span>${sug.map((x, i) => `<button type="button" class="btn btn-secondary btn-sm" data-suggest="${i}">+ ${esc(x.label)}</button>`).join('')}</div>` : ''}
+      </div>`;
+  }
+
+  function renderTierTable(d) {
+    const s = d.specs;
+    const tiers = s.powerTiers || [];
+    const analysis = analyzePowerTiers(tiers);
+    const rx = s.stockMode === 'RX_ORDER';
+    const minStock = Number(d.minStock ?? 2);
+    return `
+            <table class="sub-table tier-table">
+              <thead>
+                <tr>
+                  <th class="col-idx">#</th>
+                  <th>SPH Từ → Đến (D)</th>
+                  <th>CYL Từ → Đến (D)</th>
+                  <th class="num">Giá bán / đôi (đ)</th>
+                  <th class="num">${rx ? 'Trạng thái' : (isNewProduct ? 'Tồn đầu kỳ (đôi)' : 'Tồn hiện tại (đôi)')}</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tiers.length ? tiers.map((t, idx) => {
+                  const errs = analysis.rowErrors[idx] || [];
+                  const warns = analysis.rowWarnings[idx] || [];
+                  const rowCls = errs.length ? 'tier-row-err' : (warns.length ? 'tier-row-warn' : '');
+                  const col = TIER_COLORS[idx % TIER_COLORS.length];
+                  const st = Number(t.stockPairs) || 0;
+                  const stBadge = rx ? '' : (st === 0 ? '<span class="badge badge-err">Hết</span>' : (st < minStock ? '<span class="badge badge-warn">Sắp hết</span>' : ''));
+                  return `
+                  <tr class="${rowCls}" id="tier-row-${idx}">
+                    <td class="col-idx"><span class="idx-dot" style="background:${col}" aria-label="Dòng ${idx + 1}">${idx + 1}</span></td>
+                    <td>
+                      <div class="tier-range-pair">
+                        <input type="number" step="0.25" min="-20" max="20" class="input mono num-input" aria-label="SPH từ dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="sphFrom" value="${t.sphFrom}" />
+                        <span class="tier-range-sep">→</span>
+                        <input type="number" step="0.25" min="-20" max="20" class="input mono num-input" aria-label="SPH đến dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="sphTo" value="${t.sphTo}" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="tier-range-pair">
+                        <input type="number" step="0.25" min="-8" max="0" class="input mono num-input" aria-label="CYL từ dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="cylFrom" value="${t.cylFrom}" />
+                        <span class="tier-range-sep">→</span>
+                        <input type="number" step="0.25" min="-8" max="0" class="input mono num-input" aria-label="CYL đến dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="cylTo" value="${t.cylTo}" />
+                      </div>
+                    </td>
+                    <td class="num"><input type="text" inputmode="numeric" class="input mono num-input" aria-label="Giá bán dải độ dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="price" data-fmt-price="1" value="${esc(fmtNum(t.price))}" /></td>
+                    <td class="num">${rx
+                      ? '<span class="badge badge-info">Đặt hãng</span>'
+                      : (isNewProduct
+                        ? `<input type="number" min="0" class="input mono num-input" aria-label="Tồn đầu kỳ đôi dòng ${idx + 1}" data-tier-idx="${idx}" data-tier-field="stockPairs" value="${t.stockPairs}" style="width:84px" />`
+                        : `<div class="stock-cell"><span class="stock-ro mono">${fmtNum(st)}</span>${stBadge}<button type="button" class="btn btn-secondary btn-sm" data-stock-tier="${idx}" aria-label="Lập phiếu kho cho dải dòng ${idx + 1}">± Phiếu kho</button></div>`)}</td>
+                    <td><button type="button" class="btn btn-danger-ghost btn-sm" data-del-tier="${idx}" aria-label="Xóa dải độ dòng ${idx + 1}">Xóa</button></td>
+                  </tr>
+                  ${(errs.length || warns.length) ? `<tr class="tier-msg-row ${rowCls}"><td></td><td colspan="5">
+                    ${errs.map((m) => `<div class="tier-msg tier-msg-err">${esc(m)}</div>`).join('')}
+                    ${warns.map((m) => `<div class="tier-msg tier-msg-warn">${esc(m)}</div>`).join('')}
+                  </td></tr>` : ''}`;
+                }).join('') : `<tr><td colspan="6"><div class="tier-empty">Chưa có dải độ nào. Bấm <strong>+ Thêm dải độ (gợi ý)</strong> hoặc “Dùng ví dụ này để bắt đầu” trong phần hướng dẫn.</div></td></tr>`}
+              </tbody>
+            </table>`;
+  }
+
+  function renderTierTotals(d) {
+    const tiers = d.specs.powerTiers || [];
+    if (d.specs.stockMode === 'RX_ORDER' || !tiers.length) return '';
+    const total = tiers.reduce((a, t) => a + (Number(t.stockPairs) || 0), 0);
+    const min = Number(d.minStock ?? 2);
+    const low = tiers.filter((t) => (Number(t.stockPairs) || 0) < min).length;
+    return `<div class="tier-totals">Tổng ${tiers.length} dải · <strong>${fmtNum(total)} đôi</strong> ${isNewProduct ? 'tồn đầu kỳ' : 'đang tồn'}${low ? ` · <span class="txt-warn">${low} dải dưới mức tối thiểu (${min} đôi)</span>` : ''}</div>`;
   }
 
   // ==================== TAB 2: VARIANT MEDIA & VIDEO 360° ====================
   function getActiveMediaHolder() {
-    if (hasVariants(editingDraft.category) && editingDraft.variants && editingDraft.variants.length) {
+    if (hasVariantsOf(editingDraft) && editingDraft.variants && editingDraft.variants.length) {
       let v = editingDraft.variants.find((x) => x.id === activeMediaVariantId);
       if (!v) {
         v = editingDraft.variants[0];
@@ -1378,7 +1766,7 @@
   function renderTabMedia() {
     const d = editingDraft;
     const active = getActiveMediaHolder();
-    const variantBar = hasVariants(d.category) && d.variants.length ? `
+    const variantBar = hasVariantsOf(d) && d.variants.length ? `
       <div class="variant-media-bar">
         <span style="font-size:12.5px;font-weight:700;color:#4B5B58">Đang quản lý ảnh cho biến thể:</span>
         ${d.variants.map((v) => `
@@ -1514,8 +1902,12 @@
     `;
   }
 
+  let lastRenderedTab = null;
   function renderDrawerBody() {
     const body = document.getElementById('drawerBody');
+    const keepTop = lastRenderedTab === activeTab ? body.scrollTop : 0;
+    lastRenderedTab = activeTab;
+    setTimeout(() => { body.scrollTop = keepTop; }, 0);
     if (activeTab === 'specs') {
       body.innerHTML = renderTabSpecs();
       bindTabSpecsEvents();
@@ -1553,28 +1945,13 @@
         const nextCat = catEl.value;
         const prevCat = d.category;
         if (nextCat === prevCat) return;
-        const applyCatChange = () => {
-          d.category = nextCat;
-          d.specs = defaultSpecsForCategory(d.category);
-          if (hasVariants(d.category) && (!d.variants || !d.variants.length)) {
-            d.variants = [{
-              id: 'VAR-' + Date.now(), colorName: 'Đen Nhám', colorHex: '#1E293B',
-              sizeLabel: '49-20-145', sku: (d.sku || 'FRM') + '-BLK', stockQty: 5, price: d.salePrice || 1200000,
-              media: { front: '', angle45: '', side: '', dims: '' }
-            }];
-            activeMediaVariantId = d.variants[0].id;
-          }
-          clearErrors();
-          markDirty();
-          renderDrawerBody();
-        };
         openConfirmDialog({
           title: 'Đổi danh mục sản phẩm?',
-          message: `Đổi từ "${CATEGORIES[prevCat]}" sang "${CATEGORIES[nextCat]}" sẽ xóa toàn bộ thông số kỹ thuật hiện tại (kể cả bảng dải độ nếu có). Bạn có chắc chắn muốn đổi?`,
+          message: `Đổi từ "${CATEGORIES[prevCat]}" sang "${CATEGORIES[nextCat]}" sẽ đặt lại các thông số kỹ thuật của danh mục cũ. Bạn có chắc chắn muốn đổi?`,
           confirmLabel: 'Đổi danh mục',
           cancelLabel: 'Giữ nguyên',
           danger: true,
-          onConfirm: applyCatChange,
+          onConfirm: () => applyTypeChange(nextCat, d.useVariants),
           onCancel: () => { catEl.value = prevCat; }
         });
       };
@@ -1699,10 +2076,8 @@
     const addTierBtn = document.getElementById('addTierBtn');
     if (addTierBtn) {
       addTierBtn.onclick = () => {
-        d.specs.powerTiers.push({ id: 'T' + Date.now(), sphFrom: -10.0, sphTo: -8.25, cylFrom: -2.0, cylTo: 0.0, stockPairs: 2, price: 1550000 });
-        sortPowerTiers(d.specs.powerTiers);
-        markDirty();
-        renderDrawerBody();
+        const sug = nextTierSuggestions(d.specs.powerTiers || [])[0];
+        addTierRow(sug ? sug.tier : { sphFrom: -2, sphTo: 0, cylFrom: -2, cylTo: 0 }, 'Đã thêm dải gợi ý — kiểm tra lại giá và khoảng độ.');
       };
     }
     document.querySelectorAll('[data-tier-idx]').forEach((inp) => {
@@ -1720,16 +2095,17 @@
         inp.onblur = () => {
           const val = d.specs.powerTiers[idx].price;
           if (Number.isFinite(val)) inp.value = fmtNum(val);
-          renderDrawerBody();
         };
       } else {
         inp.oninput = () => {
           const t = d.specs.powerTiers[idx];
           t[f] = inp.value === '' ? Number.NaN : Number(inp.value);
           markDirty();
+          refreshTierLive();
         };
         inp.onchange = () => {
-          renderDrawerBody();
+          if (f === 'stockPairs') { refreshTierLive(); return; }
+          setTimeout(rerenderKeepFocus, 0);
         };
       }
     });
@@ -1761,6 +2137,297 @@
     bindSpec('rdWeight', 'weightG', true);
     bindSpec('genSpec', 'unitSpec');
     bindSpec('genOrigin', 'origin');
+
+    // ===== v3 =====
+    bindVal('prodMin', (v) => { d.minStock = Number(v); refreshTierLive(); });
+    bindVal('prodColor', (v) => { d.singleColor = v; });
+    const costEl = document.getElementById('prodCost');
+    if (costEl) {
+      costEl.onfocus = () => { costEl.value = Number.isFinite(Number(d.costPrice)) ? String(Math.round(Number(d.costPrice))) : ''; };
+      costEl.oninput = () => { d.costPrice = parseNumInput(costEl.value); markDirty(); };
+      costEl.onblur = () => { if (Number.isFinite(d.costPrice)) costEl.value = fmtNum(d.costPrice); };
+    }
+    document.querySelectorAll('[data-type]').forEach((b) => { b.onclick = () => requestTypeChange(b.dataset.type); });
+    const bindChips = (attr, key) => {
+      document.querySelectorAll(`[data-${attr}]`).forEach((cb) => {
+        cb.onchange = () => {
+          const id = cb.dataset[attr];
+          const set = new Set(d.specs[key] || []);
+          if (cb.checked) set.add(id); else set.delete(id);
+          d.specs[key] = [...set];
+          cb.closest('.chip-toggle').classList.toggle('active', cb.checked);
+          markDirty();
+        };
+      });
+    };
+    bindChips('face', 'faceShapes');
+    bindChips('feature', 'features');
+
+    const guide = document.getElementById('tierGuide');
+    if (guide) guide.ontoggle = () => { tierGuideOpen = guide.open; };
+    const exBtn = document.getElementById('useExampleTiersBtn');
+    if (exBtn) {
+      exBtn.onclick = () => {
+        d.specs.powerTiers = [
+          { id: 'T' + Date.now() + 'a', sphFrom: -2.0, sphTo: 0.0, cylFrom: -2.0, cylTo: 0.0, stockPairs: 0, price: 650000 },
+          { id: 'T' + Date.now() + 'b', sphFrom: -4.0, sphTo: -2.25, cylFrom: -2.0, cylTo: 0.0, stockPairs: 0, price: 890000 },
+          { id: 'T' + Date.now() + 'c', sphFrom: -6.0, sphTo: -4.25, cylFrom: -2.0, cylTo: 0.0, stockPairs: 0, price: 1150000 }
+        ];
+        markDirty();
+        renderDrawerBody();
+        showToast('Đã điền 3 dải mẫu nối tiếp. Sửa số và giá cho đúng hàng của bạn.');
+      };
+    }
+    const bulkBtn = document.getElementById('bulkStockBtn');
+    if (bulkBtn) {
+      bulkBtn.onclick = () => {
+        const v = Number(document.getElementById('bulkStockInput').value);
+        if (!Number.isFinite(v) || v < 0) { showToast('Tồn đầu kỳ phải là số từ 0 trở lên.'); return; }
+        (d.specs.powerTiers || []).forEach((t) => { t.stockPairs = v; });
+        markDirty();
+        renderDrawerBody();
+        showToast(`Đã đặt tồn đầu kỳ ${v} đôi cho mọi dải.`);
+      };
+    }
+    bindTierVizEvents();
+    document.querySelectorAll('[data-stock-tier]').forEach((b) => { b.onclick = () => openStockDialog('tier', Number(b.dataset.stockTier)); });
+    document.querySelectorAll('[data-stock-var]').forEach((b) => { b.onclick = () => openStockDialog('var', Number(b.dataset.stockVar)); });
+    document.querySelectorAll('[data-stock-main]').forEach((b) => { b.onclick = () => openStockDialog('main', 0); });
+  }
+
+  // ==================== v3 HELPERS ====================
+  function addTierRow(tier, msg) {
+    const d = editingDraft;
+    const row = { id: 'T' + Date.now(), stockPairs: 0, price: 0, ...tier };
+    d.specs.powerTiers.push(row);
+    sortPowerTiers(d.specs.powerTiers);
+    markDirty();
+    renderDrawerBody();
+    const idx = d.specs.powerTiers.findIndex((t) => t.id === row.id);
+    focusTierRow(idx);
+    if (msg) showToast(msg);
+  }
+
+  function focusTierRow(i) {
+    const tr = document.getElementById('tier-row-' + i);
+    if (!tr) return;
+    tr.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    tr.classList.add('tier-row-flash');
+    setTimeout(() => tr.classList.remove('tier-row-flash'), 1400);
+    const first = tr.querySelector('input');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function rerenderKeepFocus() {
+    const ae = document.activeElement;
+    let sel = null;
+    if (ae && ae.getAttribute && document.getElementById('drawerBody').contains(ae)) {
+      const al = ae.getAttribute('aria-label');
+      if (ae.id) sel = '#' + ae.id;
+      else if (al) sel = `[aria-label="${al}"]`;
+    }
+    renderDrawerBody();
+    if (sel) {
+      const n = document.querySelector(sel);
+      if (n) n.focus({ preventScroll: true });
+    }
+  }
+
+  function refreshTierLive() {
+    const d = editingDraft;
+    if (!d || d.category !== 'LENS_BLANK') return;
+    const viz = document.getElementById('tierViz');
+    if (viz) { viz.innerHTML = renderTierViz(d); bindTierVizEvents(); }
+    const tot = document.getElementById('tierTotals');
+    if (tot) tot.innerHTML = renderTierTotals(d);
+  }
+
+  function bindTierVizEvents() {
+    const d = editingDraft;
+    const viz = document.getElementById('tierViz');
+    if (!viz) return;
+    const tiers = d.specs.powerTiers;
+    viz.querySelectorAll('[data-fix-overlap]').forEach((b) => {
+      b.onclick = () => {
+        const [k, oi] = b.dataset.fixOverlap.split(':').map(Number);
+        const an = analyzePowerTiers(tiers);
+        const o = an.overlaps[k];
+        if (!o) return;
+        const opts = overlapFixOptions(tiers, o.a, o.b);
+        if (!opts[oi]) return;
+        const label = opts[oi].label;
+        opts[oi].apply();
+        markDirty();
+        renderDrawerBody();
+        showToast(`Đã sửa: ${label}.`);
+      };
+    });
+    viz.querySelectorAll('[data-fix-del]').forEach((b) => {
+      b.onclick = () => {
+        const idx = Number(b.dataset.fixDel);
+        const removed = tiers.splice(idx, 1)[0];
+        markDirty();
+        renderDrawerBody();
+        showToast(`Đã xóa dòng ${idx + 1}.`, () => { tiers.splice(idx, 0, removed); renderDrawerBody(); });
+      };
+    });
+    viz.querySelectorAll('[data-fix-gap]').forEach((b) => {
+      b.onclick = () => {
+        const an = analyzePowerTiers(tiers);
+        const g = an.gaps[Number(b.dataset.fixGap)];
+        if (!g) return;
+        const pp = Number(tiers[g.prev].price) || 0, np = Number(tiers[g.next].price) || 0;
+        addTierRow({ sphFrom: g.sphFrom, sphTo: g.sphTo, cylFrom: g.cylFrom, cylTo: g.cylTo, price: Math.round((pp + np) / 2 / 10000) * 10000 }, 'Đã thêm dải lấp khoảng hở — giá lấy trung bình hai dải liền kề, hãy kiểm tra lại.');
+      };
+    });
+    viz.querySelectorAll('[data-suggest]').forEach((b) => {
+      b.onclick = () => {
+        const sug = nextTierSuggestions(tiers)[Number(b.dataset.suggest)];
+        if (sug) addTierRow(sug.tier, 'Đã thêm dải gợi ý — kiểm tra lại giá và khoảng độ.');
+      };
+    });
+    viz.querySelectorAll('[data-focus-row]').forEach((g) => {
+      const go = () => focusTierRow(Number(g.dataset.focusRow));
+      g.onclick = go;
+      g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    });
+  }
+
+  function applyTypeChange(nextCat, useVariants) {
+    const d = editingDraft;
+    const prevCat = d.category;
+    const wasVar = hasVariantsOf(d);
+    d.category = nextCat;
+    d.useVariants = useVariants !== false;
+    const nowVar = hasVariantsOf(d);
+    const sameFrameFamily = hasVariants(prevCat) && hasVariants(nextCat);
+    if (!sameFrameFamily || prevCat !== nextCat) {
+      if (!(sameFrameFamily && prevCat === nextCat)) d.specs = defaultSpecsForCategory(nextCat);
+    }
+    if (nowVar && (!d.variants || !d.variants.length)) {
+      d.variants = [{
+        id: 'VAR-' + Date.now(), colorName: d.singleColor || 'Đen Nhám', colorHex: '#1E293B',
+        sizeLabel: `${d.specs.aMm || 49}-${d.specs.dblMm || 20}-${d.specs.templeMm || 145}`, sku: (d.sku || 'FRM') + '-BLK',
+        stockQty: Number(d.stockQty) || 0, price: d.salePrice || 1200000,
+        media: { front: '', angle45: '', side: '', dims: '' }
+      }];
+    }
+    if (wasVar && !nowVar && d.variants && d.variants.length) {
+      const v0 = d.variants[0];
+      d.salePrice = v0.price;
+      d.stockQty = d.variants.reduce((a, v) => a + (Number(v.stockQty) || 0), 0);
+      d.singleColor = v0.colorName;
+    }
+    activeMediaVariantId = (nowVar && d.variants[0]) ? d.variants[0].id : null;
+    clearErrors();
+    markDirty();
+    renderDrawerBody();
+  }
+
+  function requestTypeChange(famKey) {
+    const d = editingDraft;
+    const cur = familyOf(d);
+    if (famKey === cur) return;
+    const target = { LENS: ['LENS_BLANK', false], FRAME: [(d.category === 'SUNGLASSES' || d.category === 'READING_GLASSES') ? d.category : 'FRAME', false], FRAME_VAR: [d.category === 'SUNGLASSES' ? 'SUNGLASSES' : 'FRAME', true], OTHER: ['ACCESSORY', false] }[famKey];
+    const frameSwitch = (cur === 'FRAME' && famKey === 'FRAME_VAR') || (cur === 'FRAME_VAR' && famKey === 'FRAME');
+    if (frameSwitch && d.category === target[0]) {
+      if (famKey === 'FRAME' && d.variants && d.variants.length > 1) {
+        openConfirmDialog({
+          title: 'Chuyển sang gọng 1 mẫu?',
+          message: `Gọng này đang có ${d.variants.length} biến thể. Khi chuyển sang “Gọng kính” (1 mẫu), hệ thống chỉ giữ giá và màu của biến thể đầu tiên, tồn kho được cộng gộp. Bạn có chắc chắn?`,
+          confirmLabel: 'Chuyển sang 1 mẫu', cancelLabel: 'Giữ biến thể', danger: true,
+          onConfirm: () => applyTypeChange(target[0], false)
+        });
+      } else {
+        applyTypeChange(target[0], target[1]);
+      }
+      return;
+    }
+    openConfirmDialog({
+      title: `Đổi sang loại “${TYPE_FAMILIES[famKey].label}”?`,
+      message: `Các trường của loại hiện tại (${TYPE_FAMILIES[cur].label}) sẽ bị ẩn và thông số kỹ thuật được đặt lại về mặc định của loại mới. Bạn có chắc chắn?`,
+      confirmLabel: 'Đổi loại', cancelLabel: 'Giữ nguyên', danger: true,
+      onConfirm: () => applyTypeChange(target[0], target[1])
+    });
+  }
+
+  // ---------- Hộp thoại phiếu kho nhanh (thống nhất với màn Kho hàng & Giao dịch) ----------
+  let stockCtx = null;
+  const STOCK_KINDS = [
+    { id: 'IN', label: 'Nhập kho từ nhà cung cấp (+)', sign: 1 },
+    { id: 'ADJ_UP', label: 'Điều chỉnh tăng — kiểm kê dư (+)', sign: 1 },
+    { id: 'ADJ_DOWN', label: 'Điều chỉnh giảm — kiểm kê hụt (−)', sign: -1 },
+    { id: 'SCRAP', label: 'Xuất hủy / hỏng vỡ (−)', sign: -1 }
+  ];
+
+  function stockTarget(ctx) {
+    const d = editingDraft;
+    if (ctx.kind === 'tier') { const t = d.specs.powerTiers[ctx.idx]; return { obj: t, key: 'stockPairs', name: `${d.name || 'Tròng kính'} · SPH ${fmtDiopter(t.sphFrom)} → ${fmtDiopter(t.sphTo)} × CYL ${fmtDiopter(t.cylFrom)} → ${fmtDiopter(t.cylTo)}`, unit: 'đôi' }; }
+    if (ctx.kind === 'var') { const v = d.variants[ctx.idx]; return { obj: v, key: 'stockQty', name: `${d.name || 'Gọng'} · ${v.colorName} · ${v.sizeLabel}`, unit: 'cái' }; }
+    return { obj: d, key: 'stockQty', name: d.name || 'Sản phẩm', unit: 'cái' };
+  }
+
+  function openStockDialog(kind, idx) {
+    stockCtx = { kind, idx, type: 'IN', qty: 1, note: '', po: '', error: '' };
+    renderStockDialog();
+    document.getElementById('stockBackdrop').classList.remove('hidden');
+    document.getElementById('stockModal').classList.remove('hidden');
+    setTimeout(() => { const q = document.getElementById('stockQty'); if (q) q.focus(); }, 30);
+  }
+
+  function closeStockDialog() {
+    stockCtx = null;
+    document.getElementById('stockBackdrop').classList.add('hidden');
+    document.getElementById('stockModal').classList.add('hidden');
+  }
+
+  function renderStockDialog() {
+    const c = stockCtx;
+    const tg = stockTarget(c);
+    const cur = Number(tg.obj[tg.key]) || 0;
+    const kind = STOCK_KINDS.find((k) => k.id === c.type);
+    const after = cur + kind.sign * (Number(c.qty) || 0);
+    document.getElementById('stockModalBody').innerHTML = `
+      <div class="drawer-eyebrow">SỔ GIAO DỊCH KHO</div>
+      <h3 class="confirm-title" id="stockTitle">Lập phiếu kho nhanh</h3>
+      <div class="stock-subject">${esc(tg.name)}</div>
+      <div class="stock-now">Tồn hiện tại: <strong class="mono">${fmtNum(cur)}</strong> ${tg.unit}</div>
+      <div class="field" style="margin-top:12px"><label for="stockType">Loại phiếu</label>
+        <select id="stockType" class="select">${STOCK_KINDS.map((k) => `<option value="${k.id}" ${k.id === c.type ? 'selected' : ''}>${esc(k.label)}</option>`).join('')}</select></div>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="field"><label for="stockQty">Số lượng (${tg.unit})</label><input id="stockQty" type="number" min="1" class="input mono num-input" value="${c.qty}" /></div>
+        <div class="field"><label for="stockPo">${c.type === 'IN' ? 'Số chứng từ / PO' : 'Lý do'}</label><input id="stockPo" class="input" value="${esc(c.po)}" placeholder="${c.type === 'IN' ? 'VD: PO-2026-119' : 'VD: kiểm kê cuối tháng'}" /></div>
+      </div>
+      <div class="stock-after ${after < 0 ? 'bad' : ''}">Tồn sau phiếu: <strong class="mono">${fmtNum(after)}</strong> ${tg.unit}</div>
+      ${c.error ? `<div class="field-error" role="alert">${esc(c.error)}</div>` : ''}
+      <div class="confirm-actions" style="margin-top:14px">
+        <button type="button" class="btn btn-secondary" id="stockCancelBtn">Hủy</button>
+        <button type="button" class="btn btn-primary" id="stockOkBtn">Ghi sổ kho</button>
+      </div>
+      <button type="button" class="link-btn" id="stockMultiBtn">Cần nhập nhiều dòng một phiếu? Mở màn Kho hàng &amp; Giao dịch →</button>`;
+    document.getElementById('stockType').onchange = (e) => { c.type = e.target.value; c.error = ''; renderStockDialog(); document.getElementById('stockType').focus(); };
+    document.getElementById('stockQty').oninput = (e) => { c.qty = e.target.value; c.error = ''; const aEl = document.querySelector('.stock-after'); const k = STOCK_KINDS.find((x) => x.id === c.type); const nv = cur + k.sign * (Number(c.qty) || 0); aEl.innerHTML = `Tồn sau phiếu: <strong class="mono">${fmtNum(nv)}</strong> ${tg.unit}`; aEl.classList.toggle('bad', nv < 0); };
+    document.getElementById('stockPo').oninput = (e) => { c.po = e.target.value; };
+    document.getElementById('stockCancelBtn').onclick = closeStockDialog;
+    document.getElementById('stockMultiBtn').onclick = () => { closeStockDialog(); showToast('Mở màn “Kho hàng & Giao dịch” để lập phiếu nhiều dòng (thiết kế ở màn hình khác).'); };
+    document.getElementById('stockOkBtn').onclick = () => {
+      const q = Number(c.qty);
+      if (!Number.isInteger(q) || q < 1) { c.error = 'Số lượng phải là số nguyên từ 1 trở lên.'; renderStockDialog(); return; }
+      if (after < 0) { c.error = `Không thể xuất quá tồn: hiện chỉ còn ${fmtNum(cur)} ${tg.unit}.`; renderStockDialog(); return; }
+      tg.obj[tg.key] = after;
+      // đồng bộ vào bản đã lưu (phiếu kho có hiệu lực ngay, không phụ thuộc nút Lưu sản phẩm)
+      const saved = products.find((p) => p.id === editingDraft.id);
+      if (saved) {
+        if (c.kind === 'tier') { const st = (saved.specs.powerTiers || []).find((t) => t.id === tg.obj.id); if (st) st.stockPairs = after; }
+        else if (c.kind === 'var') { const sv = (saved.variants || []).find((v) => v.id === tg.obj.id); if (sv) sv.stockQty = after; }
+        else saved.stockQty = after;
+      }
+      const code = (kind.sign > 0 ? 'NK-' : 'XK-') + String(Date.now()).slice(-6);
+      closeStockDialog();
+      renderDrawerBody();
+      renderTable();
+      showToast(`Đã ghi phiếu ${code}: ${kind.sign > 0 ? '+' : '−'}${q} ${tg.unit}. Tồn mới ${fmtNum(after)}.`);
+    };
   }
 
   function bindTabMediaEvents() {
@@ -1981,7 +2648,7 @@
 
   function renderWebPreview() {
     const p = editingDraft;
-    const hasVar = hasVariants(p.category) && p.variants && p.variants.length > 0;
+    const hasVar = hasVariantsOf(p) && p.variants && p.variants.length > 0;
     const currentVar = hasVar ? (p.variants[previewVariantIdx] || p.variants[0]) : null;
     const mediaHolder = currentVar ? currentVar.media : p.media;
     const safeMediaUrl = previewMediaKey === 'video' ? '' : sanitizeImageUrl(mediaHolder[previewMediaKey]);
@@ -2100,6 +2767,10 @@
       e.preventDefault();
       openCmdk();
     } else if (e.key === 'Escape') {
+      if (!document.getElementById('stockModal').classList.contains('hidden')) {
+        closeStockDialog();
+        return;
+      }
       if (!document.getElementById('confirmModal').classList.contains('hidden')) {
         closeConfirmDialog(false);
         return;
@@ -2128,6 +2799,30 @@
   document.getElementById('quickDemoLensBtn').onclick = () => openDrawer('PRD-02');
   document.getElementById('quickDemoContactBtn').onclick = () => openDrawer('PRD-04');
   document.getElementById('quickDemoRimlessBtn').onclick = () => openDrawer('PRD-03');
+  document.getElementById('quickDemoNewLensBtn').onclick = () => {
+    openDrawer(null);
+    const d = editingDraft;
+    d.category = 'LENS_BLANK';
+    d.specs = defaultSpecsForCategory('LENS_BLANK');
+    d.specs.powerTiers = [];
+    d.variants = [];
+    d.name = 'Tròng Chemi 1.60 Aspheric';
+    d.sku = 'LNS-CHM-160';
+    activeMediaVariantId = null;
+    document.getElementById('drawerTitle').textContent = d.name;
+    renderDrawerBody();
+  };
+  document.getElementById('quickDemoOverlapBtn').onclick = () => {
+    openDrawer('PRD-02');
+    const d = editingDraft;
+    d.specs.powerTiers = [
+      { id: 'D1', sphFrom: -6.0, sphTo: -3.75, cylFrom: -2.0, cylTo: 0.0, stockPairs: 0, price: 150000 },
+      { id: 'D2', sphFrom: -4.0, sphTo: 0.0, cylFrom: -2.0, cylTo: 0.0, stockPairs: 10, price: 150000 },
+      { id: 'D3', sphFrom: -10.0, sphTo: -8.0, cylFrom: -2.0, cylTo: 0.0, stockPairs: 2, price: 1550000 }
+    ];
+    markDirty();
+    renderDrawerBody();
+  };
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.onclick = () => {
