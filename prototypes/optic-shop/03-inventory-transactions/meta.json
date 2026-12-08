@@ -4,7 +4,7 @@
   "title": "Kho hàng và giao dịch kho",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "",
+  "approved_version": "v2-drawer-print-pager",
   "versions": [
     {
       "version": "v1-multi-line-ledger",
@@ -14,6 +14,28 @@
       "notes": "Lập phiếu kho nhiều dòng: chọn sản phẩm → bắt buộc chọn biến thể (màu/size) hoặc dải độ SPH/CYL có tồn hiện tại; Nhập/Xuất/Điều chỉnh; PO; cảnh báo xuất quá tồn; xác nhận trước khi ghi; sổ giao dịch lọc được. Sửa căn lệch chip/checkbox/select.",
       "rev": 1,
       "sealed": false
+    },
+    {
+      "version": "v2-drawer-print-pager",
+      "created_at": "2026-12-08T10:32:24+07:00",
+      "phase": "P05",
+      "stage": "phase",
+      "notes": "Từ v1: (1) phân trang bảng Tồn kho hiện tại; (2) popup lập/xác nhận phiếu chuyển thành drawer căn phải như màn 01; (3) thêm xem/in phiếu kho (chi tiết phiếu từ sổ + sau khi ghi sổ).",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "sealed_at": "2026-12-08T10:54:24+07:00",
+      "sealed_by": "Vương Anh Vũ (chủ dự án)",
+      "human_approval": {
+        "by": "Vương Anh Vũ (chủ dự án)",
+        "at": "2026-12-08T10:54:24+07:00",
+        "rev": 1,
+        "result": "Người dùng đã xem v2 (drawer căn phải, phân trang tồn kho, xem/in phiếu kho) và xác nhận chốt trực tiếp ngày 2026-12-08.",
+        "ui_hash": "29eee859321a30e7"
+      },
+      "promoted_at": "2026-12-08T10:54:25+07:00"
     }
-  ]
+  ],
+  "promoted_at": "2026-12-08T10:54:25+07:00",
+  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop"
 }
