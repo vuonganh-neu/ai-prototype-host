@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T10:00:20+07:00",
+  "updated_at": "2026-12-08T10:05:06+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -523,7 +523,7 @@
           "title": "Thêm/sửa sản phẩm",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v2-variants-lens-matrix",
+          "approved_version": "v4-locked-type-frontend-parity",
           "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d",
           "phases": [
             "P01D",
@@ -617,12 +617,12 @@
             },
             {
               "version": "v4-locked-type-frontend-parity",
-              "created_at": "",
-              "phase": "",
-              "stage": "",
-              "notes": "",
+              "created_at": "2026-12-08T09:59:57+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "Màn 01 Phase 05: đồng bộ header, phân trang và thao tác danh sách với frontend; khóa Loại sản phẩm và Danh mục khi sửa sản phẩm đã tạo.",
               "rev": 1,
-              "sealed": false,
+              "sealed": true,
               "review": {
                 "core": null,
                 "business": null,
