@@ -34,13 +34,47 @@ class ReviewFlowTest(unittest.TestCase):
             subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
 
     def proto(self, command, *args, succeeds=True, version="v1"):
+        return self.run_proto(command, "demo", "01-login", version, *args, succeeds=succeeds)
+
+    def run_proto(self, *args, succeeds=True):
         result = subprocess.run(
-            [sys.executable, "bin/proto", command, "demo", "01-login", version, *args],
+            [sys.executable, "bin/proto", *args],
             cwd=self.root, env=self.env, capture_output=True, text=True,
         )
         output = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0 if succeeds else 1, output)
         return output
+
+    def test_phase_handoff_reports_and_rejects_wrong_checkout(self):
+        branch = "phase/demo-p05-mockups"
+        target = self.project / ".worktrees" / "phase-demo-p05-mockups"
+        (self.mockups / "handoff.json").write_text(json.dumps({"P05": branch}), encoding="utf-8")
+        for args in (("init", "-q"), ("-c", "user.name=Test", "-c", "user.email=test@example.com",
+                                       "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-qm", "Base"),
+                     ("worktree", "add", "-qb", branch, str(target))):
+            subprocess.run(["git", *args], cwd=self.project, check=True, capture_output=True)
+
+        self.proto("new", "--phase", "P05")
+        self.proto("seal", "--by", "PO", "--human-review", "Đã duyệt")
+        status = ("status", "--project", "demo", "--phase", "P05")
+        self.assertIn("chưa bàn giao", self.run_proto(*status))
+        next_step = self.proto("next", "--project-path", str(self.project))
+        self.assertIn(f"--to {target.resolve()}", next_step)
+        self.assertIn("sai đích", self.proto("promote", "--to", str(self.project), "--skip-review", succeeds=False))
+        delivered = target / "docs" / "02-mockups" / "01-login"
+        self.assertFalse(delivered.exists())
+        self.assertFalse((self.mockups / "01-login").exists())
+
+        self.proto("promote", "--to", str(target))
+        self.assertIn("đã xác minh bàn giao", self.run_proto(*status))
+        (delivered / "index.html").write_text("<p>Khác bản đã duyệt</p>", encoding="utf-8")
+        self.assertIn("tệp bàn giao không khớp", self.run_proto(*status, "--brief"))
+        self.assertIn("tệp bàn giao không khớp", self.proto("next"))
+
+        meta = self.read_meta()
+        meta["promoted_to"] = str(self.project)
+        self.meta.write_text(json.dumps(meta), encoding="utf-8")
+        self.assertIn("bàn giao sai đích", self.run_proto(*status))
 
     def report(self, filename, content="verdict: PASS\n"):
         path = self.ops / "reviews" / "demo" / "01-login" / "v1" / filename
