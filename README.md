@@ -87,9 +87,9 @@ Hướng dẫn thao tác có ▶ tự chạy, Tiếp/Lùi, thuyết minh, chế 
 ./bin/proto promote …                                                            # chép bản chốt về repo dự án
 ```
 
-Mỗi lần `proto new` mở phiên bản mới, CLI tạo một `design.json` cạnh `index.html`. File ghi dự án, mã màn hình (feature slug), tên, phiên bản, cấu hình Tầng 2 và kết quả chốt. CLI cập nhật cùng file khi khóa hoặc promote.
+Mỗi màn hình dùng một `meta.json`. File đã có dự án, mã màn hình (feature slug), tên và danh sách phiên bản. Khi mở phiên bản mới, `proto new` thêm một mục vào `versions`. Cấu hình Tầng 2, trạng thái khóa và xác nhận chốt được ghi vào mục của phiên bản tương ứng. `approved_version` trỏ đến bản chốt hiện hành.
 
-- `--business-review auto` (mặc định) yêu cầu Tầng 2 nếu dự án có `BUSINESS-REVIEW.md`. Bản cũ chưa có `design.json` cũng dùng quy tắc này.
+- `--business-review auto` (mặc định) yêu cầu Tầng 2 nếu dự án có `BUSINESS-REVIEW.md`. Bản cũ chưa có cấu hình riêng cũng dùng quy tắc này.
 - `--business-review off` miễn Tầng 2 cho màn hình chung như đăng nhập hoặc nội dung. Luồng review máy vẫn yêu cầu Tầng 1.
 - `--business-review required` luôn yêu cầu Tầng 2 trong luồng review máy.
 
