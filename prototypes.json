@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T09:32:21+07:00",
+  "updated_at": "2026-12-08T09:59:57+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -606,6 +606,21 @@
               "phase": "P05",
               "stage": "phase",
               "notes": "v3: form đổi theo loại sản phẩm (tròng/gọng/gọng có biến thể/phụ kiện), nhập tồn theo dải độ SPH×CYL, guide + biểu đồ dải độ chống chồng lấn/khoảng hở, sửa căn lệch checkbox/select",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v4-locked-type-frontend-parity",
+              "created_at": "",
+              "phase": "",
+              "stage": "",
+              "notes": "",
               "rev": 1,
               "sealed": false,
               "review": {
