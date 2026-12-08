@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T11:28:41+07:00",
+  "updated_at": "2026-12-08T12:12:42+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -637,8 +637,8 @@
           "title": "Đo mắt và Toa kính",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v2-clinical-rx-sheet",
-          "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d",
+          "approved_version": "v5-header-parity-customer-combobox",
+          "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop",
           "phases": [
             "P01D",
             "P05"

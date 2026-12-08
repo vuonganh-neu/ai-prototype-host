@@ -4,7 +4,7 @@
   "title": "Đo mắt và Toa kính",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "v2-clinical-rx-sheet",
+  "approved_version": "v5-header-parity-customer-combobox",
   "versions": [
     {
       "version": "v1-clinical-refraction",
@@ -99,9 +99,10 @@
         "rev": 1,
         "result": "Người dùng đã xem v5 (header đồng bộ màn 01/03, ô chọn khách dạng combobox, thanh MOCKUP chứa khách mẫu) và xác nhận chốt trực tiếp.",
         "ui_hash": "fa9755cb73f447bf"
-      }
+      },
+      "promoted_at": "2026-12-08T11:32:53+07:00"
     }
   ],
-  "promoted_at": "2026-11-24T19:24:49+07:00",
-  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d"
+  "promoted_at": "2026-12-08T11:32:53+07:00",
+  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop"
 }
