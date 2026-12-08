@@ -81,10 +81,24 @@ Hướng dẫn thao tác có ▶ tự chạy, Tiếp/Lùi, thuyết minh, chế 
 ## Review độc lập 3 tầng (xem [skill/REVIEW.md](skill/REVIEW.md))
 ```bash
 ./bin/proto review-prep optic-shop 02-clinical-exam-rx v1-clinical-refraction   # Tầng 0: lint + packet + prompt
-# → mở phiên MỚI chạy skill ui-ux-review (Tầng 1), rồi business-review (Tầng 2); kết quả ở .ops/
+# → mở phiên MỚI chạy các bộ review được liệt kê trong packet; báo cáo ở .ops/
 ./bin/proto review-status --project optic-shop                                    # xem tiến độ T0–T3
 ./bin/proto brief optic-shop 02-clinical-exam-rx v1-clinical-refraction --human "Nút lưu khó thấy"   # → briefs/…
-./bin/proto promote … [--skip-review]                                             # chặn nếu chưa review / còn BLOCKER
+./bin/proto promote …                                                            # chép bản chốt về repo dự án
+```
+
+Mỗi lần `proto new` mở phiên bản mới, CLI tạo một `design.json` cạnh `index.html`. File ghi dự án, mã màn hình (feature slug), tên, phiên bản, cấu hình Tầng 2 và kết quả chốt. CLI cập nhật cùng file khi khóa hoặc promote.
+
+- `--business-review auto` (mặc định) yêu cầu Tầng 2 nếu dự án có `BUSINESS-REVIEW.md`. Bản cũ chưa có `design.json` cũng dùng quy tắc này.
+- `--business-review off` miễn Tầng 2 cho màn hình chung như đăng nhập hoặc nội dung. Luồng review máy vẫn yêu cầu Tầng 1.
+- `--business-review required` luôn yêu cầu Tầng 2 trong luồng review máy.
+
+Khi người duyệt đã xem phiên bản hiện tại và xác nhận chốt, ghi kết luận bằng `proto seal` rồi chạy `promote` bình thường. Xác nhận này đủ để chốt dù thiếu báo cáo Tầng 1/2. Kết luận trong metadata có thể xuất hiện trên Pages, nên chỉ ghi tóm tắt công khai.
+
+```bash
+./bin/proto new optic-shop 05-login v2-otp --title "Đăng nhập" --business-review off
+./bin/proto seal optic-shop 05-login v2-otp --by "PO" --human-review "Đã duyệt luồng OTP và xác nhận chốt"
+./bin/proto promote optic-shop 05-login v2-otp --to /path/to/optic-shop
 ```
 
 ## 2. Các Lệnh CLI Thường Dùng (`./bin/proto`)

@@ -25,7 +25,7 @@
   design v(N+1) đọc next-brief làm ĐẦU VÀO BẮT BUỘC  ──► (lặp) … ──► promote
 ```
 
-Tầng 1 rẻ, chạy mọi version. Tầng 2 tốn thời gian (tra cứu web), chạy khi version đụng tới màn hình có nghiệp vụ chuyên ngành, hoặc trước khi trình người thật.
+Trong luồng review máy, Tầng 1 chạy mọi version. Tầng 2 tra cứu nguồn ngoài theo cấu hình nghiệp vụ của phiên bản. Người đã xem bản hiện tại và xác nhận chốt có thể dùng luồng duyệt trực tiếp ở §9.4.
 Tầng 3 luôn là người cuối — AI không thay được.
 **Version có hai trạng thái: Nháp (chưa tới tay người — sửa tại chỗ theo finding, §9) và Đã khóa (bất biến — mọi thay đổi là version mới).**
 
@@ -84,11 +84,11 @@ mockup/
 **Khi dự án khác cùng lĩnh vực**: kho mockup không chép kiến thức. `proto init-project … --field "<lĩnh vực>" --ref <dự-án-trước>` chỉ ghi tên dự án tham khảo vào bảng README; kiến thức thật vẫn ở repo dự án trước (chủ dự án quyết định chia sẻ gì sang `BUSINESS-REVIEW.md` của dự án mới).
 
 ## 6. Cổng (gate)
-- `proto promote` **chặn** khi bản chốt: chưa có báo cáo Tầng 1 (và Tầng 2 nếu dự án có `BUSINESS-REVIEW.md`); báo cáo đã lỗi thời so với bản hiện tại (đã `revise` sau lần review cuối); còn BLOCKER/MAJOR chưa sửa hoặc chưa được người cho qua; hoặc version chưa qua cổng người (`proto seal`) — version cũ trước khi có quy trình rev được miễn điều kiện cuối. Bỏ qua có chủ đích bằng `--skip-review` (ghi lý do vào `--notes`). Các giả định chờ chuyên gia được chép sang `SPEC-NOTES.md` dưới dạng “chốt tạm”.
+- `proto promote` chấp nhận xác nhận chốt trực tiếp theo §9.4. Luồng review máy yêu cầu báo cáo Tầng 1 và Tầng 2 nếu cấu hình phiên bản yêu cầu, báo cáo còn hiệu lực, BLOCKER/MAJOR được xử lý hoặc chấp nhận và phiên bản đã `seal`. Phiên bản cũ trước quy trình rev được miễn điều kiện `seal` trong luồng máy. Các giả định chờ chuyên gia được chép sang `SPEC-NOTES.md` dưới dạng “chốt tạm”.
 - `proto seal` **chặn** khi thiếu báo cáo, báo cáo lỗi thời, hoặc còn BLOCKER/MAJOR mà người chưa `--accept`/`--assume` kèm `--reason`. Thiếu/lỗi thời review không cho qua bằng cờ nào.
 - `proto revise` **chặn** khi version đã khóa, chưa có báo cáo review, không có `--fixes`, hoặc vượt rev (§9.2).
 - `proto new` cảnh báo khi version trước đã review mà chưa có brief, và in đường dẫn brief để đọc trước khi design.
-- Tầng 2 có thể **bỏ qua** cho màn hình không có nghiệp vụ chuyên ngành (ví dụ trang đăng nhập) — ghi `business: N/A — <lý do>` đầu `packet.md`.
+- Chọn `proto new … --business-review off` ngay đầu phiên cho màn hình chung như đăng nhập. `design.json` là nguồn cấu hình của `review-prep`, `seal` và `promote`. `required` bắt buộc Tầng 2 trong luồng máy, `auto` áp dụng khi dự án có `BUSINESS-REVIEW.md`. Phiên bản cũ mặc định theo `auto`.
 
 ## 7. Học từ thực hành của designer chuyên nghiệp (đã nhúng vào rubric)
 | Thực hành | Áp dụng ở đâu |
@@ -151,7 +151,8 @@ proto review-prep <p> <f> <v> [--tier core|business]   # phiên reviewer MỚI (
 
 ### 9.4 Cổng người — `proto seal`
 - Chạy bởi **người** (hoặc agent *khi và chỉ khi* người ra lệnh trong chat, kèm tên ở `--by`). Máy không bao giờ tự khóa.
-- Điều kiện máy: có báo cáo Tầng 1 (+ Tầng 2 nếu dự án có gói nghiệp vụ), không lỗi thời so với rev hiện tại. **Không có cờ nào bỏ qua điều này.**
+- Nếu người duyệt đã review phiên bản hiện tại và xác nhận chốt, dùng `proto seal <p> <f> <v> --by "<tên hoặc vai trò>" --human-review "<kết luận công khai>"`. CLI lưu kết luận, người duyệt, thời điểm, revision và dấu của giao diện. `promote` chấp nhận xác nhận này cho đúng bản đã duyệt mà không yêu cầu báo cáo máy. `proto brief --human` ghi phản hồi phục vụ phiên sau. Lệnh xác nhận chốt vẫn áp dụng cho bản đã khóa.
+- Luồng máy yêu cầu báo cáo Tầng 1 và Tầng 2 theo cấu hình của phiên bản, còn hiệu lực đối với revision hiện hành.
 - BLOCKER/MAJOR còn mở **không qua được** trừ khi người nêu từng ID và lý do:
   - `--accept ID,…` — chấp nhận có chủ đích (biết rủi ro, đi tiếp).
   - `--assume ID,…` — cần chuyên gia nhưng chưa có; chọn mặc định theo khuyến nghị để đi tiếp (§9.5).

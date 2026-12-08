@@ -62,9 +62,11 @@ Hệ thống này là kho mockup dùng chung (đường dẫn ổn định `~/.c
     --domain "<domain-id>" \
     --persona "<persona-id>" \
     --notes "<Tóm tắt hướng tiếp cận của phiên bản này>" \
+    --business-review auto \
     --phase "<Pxx>"            # phase mà UI này là đầu vào thiết kế (khớp docs/03-phases của dự án)
     # --stage mvp              # chỉ cho prototype tổng thể giai đoạn MVP
   ```
+- Chọn `--business-review off` cho màn hình chung như đăng nhập, tạo tài khoản hoặc nội dung khi brief không có quy tắc nghiệp vụ chuyên ngành. Chọn `required` khi màn hình cần Tầng 2. `auto` dựa vào gói nghiệp vụ của dự án. CLI tạo `design.json` một lần ở đầu phiên bản và cập nhật trạng thái trong cùng file.
 - **Màn hình là đơn vị sống lâu, phase là thời điểm**: phase sau tinh chỉnh màn hình cũ → tạo phiên bản mới của **cùng** `<feature-slug>` với `--phase` mới, không tạo màn hình mới. Bản nền MVP (nhiều màn hình trong 1 prototype) dùng `--stage mvp`; phase chi tiết design theo từng màn hình.
 - Phiên bản cũ chưa gắn phase: `proto set-phase <project> <feature> <version…> --phase <Pxx>`.
 - Ở vòng đầu tiên của một tính năng quan trọng, khuyến khích tạo 2 phương án có cá tính rõ rệt (ví dụ `v1-floating` và `v2-docked`) hoặc tách theo đối tượng sử dụng (`01-reader-home/v1` và `02-publisher-cms/v1`).
@@ -83,14 +85,14 @@ Hệ thống này là kho mockup dùng chung (đường dẫn ổn định `~/.c
 
 ### Bước 4b: Review độc lập — TRƯỚC khi người dùng thật xem
 Reviewer là **phiên khác** (không phải phiên vừa vẽ), nên đừng tự review ở đây.
-1. Chạy `~/.config/mockup/root/bin/proto review-prep <project> <feature> <version>` → lint tĩnh + `packet.md` + prompt có sẵn để dán vào phiên reviewer mới (Tầng 1 `ui-ux-review`, Tầng 2 `business-review` nếu dự án có `BUSINESS-REVIEW.md`).
+1. Chạy `~/.config/mockup/root/bin/proto review-prep <project> <feature> <version>` → lint tĩnh + `packet.md` + prompt để dán vào phiên reviewer mới. Packet lấy yêu cầu Tầng 2 từ `design.json` và gói nghiệp vụ dự án.
 2. Còn BLOCKER/MAJOR → **hiệu chỉnh tại chỗ** (version chưa khóa): `proto revise <project> <feature> <version> --fixes <ID,…>` → sửa đúng các finding đó → review lại ở phiên reviewer mới (r2, r3…). Chỉ sửa theo finding; đụng shell/bố cục/luồng/cấu trúc dữ liệu → version mới. Tối đa rev3 tự động, rev4 khi người xác nhận. **Giai đoạn thủ công: mỗi bước do người ra lệnh, không tự nối sang bước kế** (REVIEW.md §9.6). Vai Fixer có skill riêng `mockup-fix`; Designer/Reviewer/Fixer là *vai*, agent nào (Antigravity, Cursor, Claude…) cũng đảm nhận được và đổi cho nhau theo REVIEW.md §9.7. Xem bước kế: `proto next <project> <feature> <version>`.
 3. Sạch BLOCKER/MAJOR (hoặc người cho qua có chủ đích) → người chạy `proto seal <project> <feature> <version> --by <tên> [--accept|--assume ID --reason "…"]` → mới gửi link Hub cho người trong dự án / chuyên gia.
 4. Sau phản hồi: `proto brief <project> <feature> <version> [--human "…"]` → brief cho version kế tiếp (Bước 1, mục 0); version đã khóa muốn đổi thì tạo `proto new`.
 - Kết quả review ở `.ops/` (không commit); tri thức chuyên ngành thuộc repo dự án; brief ở `briefs/`. Cần tra cứu quy trình chi tiết mới đọc `REVIEW.md`.
 
 ### Bước 5: Chốt Phương án (Promote) & Tích luỹ Tri thức (Learn)
-1. **Khi người dùng duyệt bản chốt** (`promote` chặn nếu chưa qua review Tầng 1/2 hoặc còn BLOCKER; bỏ qua có chủ đích bằng `--skip-review` + lý do trong `--notes`):
+1. **Khi người dùng đã xem phiên bản hiện tại và xác nhận chốt**, chạy `proto seal <project> <feature> <version> --by "<người duyệt>" --human-review "<kết luận công khai>"` để ghi xác nhận. Sau đó chạy `promote` bình thường, kể cả khi chưa có kết quả Tầng 1/2. Với luồng review máy, dùng `seal` ở Bước 4b trước khi promote.
    ```bash
    ~/.config/mockup/root/bin/proto promote \
      "<project-slug>" "<feature-slug>" "<version-slug>" \
