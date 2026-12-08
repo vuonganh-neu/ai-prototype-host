@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T10:54:31+07:00",
+  "updated_at": "2026-12-08T10:58:06+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -720,6 +720,21 @@
               "phase": "P05",
               "stage": "phase",
               "notes": "v3 (P05): luồng khám dạng stepper theo quy trình cửa hàng kính VN (đo máy → thử kính/PD → thị lực/kết luận/ký), ẩn trường theo loại khám, bỏ đo chuyên sâu bệnh viện khỏi luồng chính, giữ split-view lịch sử + biểu đồ SE, sửa căn lệch checkbox/select.",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v4-drawer-print-sheet",
+              "created_at": "2026-12-08T10:55:15+07:00",
+              "phase": "P05",
+              "stage": "phase",
+              "notes": "Từ v3: (1) bản in chuyển từ popup giữa màn thành drawer căn phải như màn 01/03; (2) bản in là phiếu chỉ-đọc dựng lại từ màn nhập liệu: chỉ giá trị đã chọn, không nút/ô nhập, 3 bước gom thành các khối thông tin; (3) khối Thị lực bản in hiển thị đủ OD/OS/Hai mắt × không kính/có kính.",
               "rev": 1,
               "sealed": false,
               "review": {
