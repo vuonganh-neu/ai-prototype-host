@@ -66,7 +66,23 @@ class ReviewFlowTest(unittest.TestCase):
         self.assertFalse((self.mockups / "01-login").exists())
 
         self.proto("promote", "--to", str(target))
+        self.assertEqual(self.read_version()["promoted_to"], branch)
+        self.assertNotIn("promoted_to", self.read_meta())
+        manifest = json.loads((self.root / "prototypes.json").read_text(encoding="utf-8"))
+        self.assertNotIn("promoted_to", manifest["projects"][0]["features"][0])
         self.assertIn("đã xác minh bàn giao", self.run_proto(*status))
+
+        # Bản chốt theo luồng cũ có thể đã bàn giao dù chưa có dấu khóa.
+        approved = self.read_meta()
+        unlocked = self.read_meta()
+        unlocked["versions"][0]["sealed"] = False
+        unlocked["versions"][0].pop("human_approval")
+        self.meta.write_text(json.dumps(unlocked), encoding="utf-8")
+        next_step = self.proto("next", "--project-path", str(self.project))
+        self.assertIn("đã chốt (chưa khóa)", next_step)
+        self.assertIn("đã xác minh bàn giao", next_step)
+        self.assertNotIn("proto promote", next_step)
+        self.meta.write_text(json.dumps(approved), encoding="utf-8")
         (delivered / "index.html").write_text("<p>Khác bản đã duyệt</p>", encoding="utf-8")
         self.assertIn("tệp bàn giao không khớp", self.run_proto(*status, "--brief"))
         self.assertIn("tệp bàn giao không khớp", self.proto("next"))

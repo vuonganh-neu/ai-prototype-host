@@ -134,7 +134,6 @@ def build_manifest_data() -> dict:
                 "domain": meta.get("domain", ""),
                 "persona": meta.get("persona", ""),
                 "approved_version": meta.get("approved_version", ""),
-                "promoted_to": meta.get("promoted_to", ""),
                 "phases": sorted({v["phase"] for v in versions if v["phase"]}, key=phase_sort_key),
                 "versions": versions,
             }
@@ -289,7 +288,8 @@ def cmd_promote(args: argparse.Namespace) -> None:
 
     entry = version_entry(feature_meta(proj_slug, feat_slug), ver_slug) or {}
     handoff = handoff_routes(target_project_dir) or handoff_routes(project_dir_for(proj_slug, required=False))
-    if route := handoff.get(entry.get("phase")):
+    route = handoff.get(entry.get("phase"))
+    if route:
         branch, worktree = route
         if worktree is None:
             fail(f"Chưa có worktree bàn giao cho branch {branch}.")
@@ -357,11 +357,15 @@ def cmd_promote(args: argparse.Namespace) -> None:
 
     meta["approved_version"] = ver_slug
     meta["promoted_at"] = now_iso()
-    meta["promoted_to"] = str(target_project_dir)
+    meta.pop("promoted_to", None)
     if entry is not None:
         for key, value in legacy.items():
             entry.setdefault(key, value)
         entry["promoted_at"] = meta["promoted_at"]
+        if route:
+            entry["promoted_to"] = route[0]
+        else:
+            entry.pop("promoted_to", None)
     save_feature_meta(proj_slug, feat_slug, meta)
     build_manifest()
 
@@ -1078,11 +1082,20 @@ def handoff_routes(pd: Path) -> dict[str, tuple[str, Path | None]]:
     """Đọc branch bàn giao do dự án khai báo và tìm checkout thực tế trong Git."""
     if not pd.is_dir():
         return {}
-    result = run_cmd(["git", "worktree", "list", "--porcelain", "-z"], cwd=pd, check=False)
-    worktrees = [dict(field.split(" ", 1) for field in record.split("\0") if " " in field)
-                 for record in result.stdout.split("\0\0") if record]
-    primary = Path(worktrees[0]["worktree"]) if worktrees else pd
     config_path = Path("docs/02-mockups/handoff.json")
+    command = ["git", "worktree", "list", "--porcelain"]
+    result = run_cmd([*command, "-z"], cwd=pd, check=False)
+    separator = "\0"
+    if result.returncode:
+        result = run_cmd(command, cwd=pd, check=False)
+        if result.returncode:
+            if "not a git repository" in result.stderr and not (pd / config_path).is_file():
+                return {}
+            fail(f"Không đọc được danh sách Git worktree tại {pd}: {result.stderr.strip()}")
+        separator = "\n"
+    worktrees = [dict(field.split(" ", 1) for field in record.split(separator) if " " in field)
+                 for record in result.stdout.split(separator * 2) if record]
+    primary = Path(worktrees[0]["worktree"]) if worktrees else pd
     config = pd / config_path
     if not config.is_file():
         config = primary / config_path
@@ -1118,10 +1131,16 @@ def handoff_status(project: str, feature: str, version: str, route: tuple[str, P
             return f"đã xác minh bàn giao tại {worktree}", True
     meta = feature_meta(project, feature)
     entry = version_entry(meta, version) or {}
-    if entry.get("promoted_at") and meta.get("approved_version") == version and meta.get("promoted_to"):
-        recorded = Path(meta["promoted_to"]).resolve()
-        if recorded != worktree:
-            return f"bàn giao sai đích ({recorded}); cần {worktree}", False
+    # Đọc metadata cũ để chẩn đoán những checkout chưa chuyển đổi.
+    if meta.get("approved_version") == version and (legacy_path := meta.get("promoted_to")):
+        if Path(legacy_path).expanduser().resolve() != worktree:
+            return f"bàn giao sai đích ({legacy_path}); cần {worktree}", False
+        return f"tệp bàn giao không khớp tại {worktree}", False
+    if recorded_branch := entry.get("promoted_to"):
+        if recorded_branch != branch:
+            return f"bàn giao sai branch ({recorded_branch}); cần {branch}", False
+        return f"tệp bàn giao không khớp tại {worktree}", False
+    if notes.is_file() or entry.get("promoted_at"):
         return f"tệp bàn giao không khớp tại {worktree}", False
     return f"chưa bàn giao phiên bản này vào {worktree}", False
 
@@ -1861,14 +1880,16 @@ def cmd_next(args: argparse.Namespace) -> None:
     last = (entry.get("revisions") or [{}])[-1] if st["rev"] > 1 else {}
     pp = f" --project-path {args.project_path}" if args.project_path else ""
     base = f"{proj} {feat} {ver}"
-    print(f"{base} · rev{st['rev']} · {'🔒 ĐÃ KHÓA' if st['sealed'] else 'nháp (chưa khóa)'}")
+    approved = meta.get("approved_version") == ver
+    lock_status = "🔒 ĐÃ KHÓA" if st["sealed"] else ("đã chốt (chưa khóa)" if approved else "nháp (chưa khóa)")
+    print(f"{base} · rev{st['rev']} · {lock_status}")
     print(f"  T1 {fmt_tier(st['core'])} · T2 {fmt_tier(st['business']) if (st['needs_business'] or st['business']) else 'n/a'}")
     steps: list[tuple[str, str, str]] = []  # (vai, mô tả, lệnh)
     route = handoff_routes(pd).get(entry.get("phase"))
-    if route and st["sealed"] and not review_gate_warnings(proj, feat, ver, pd):
+    if route and (approved or st["sealed"]):
         detail, delivered = handoff_status(proj, feat, ver, route)
         print(f"  Bàn giao: {detail}")
-        if not delivered and route[1] is not None:
+        if not delivered and route[1] is not None and st["sealed"] and not review_gate_warnings(proj, feat, ver, pd):
             steps.append(("Bàn giao", "Bàn giao bản đã duyệt vào worktree khai báo:",
                           f"proto promote {base} --to {shlex.quote(str(route[1]))}"))
     if st["sealed"] and not steps and (not route or route[1] is not None):

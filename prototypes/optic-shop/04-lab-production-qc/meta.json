@@ -13,9 +13,18 @@
       "stage": "phase",
       "notes": "Kanban + chế độ Bảng (tìm kiếm, lọc trạng thái/KTV), kéo thả có cổng QC và xác nhận nhảy bước, thay thế bằng nút/bàn phím cho tablet, bảng đơn Lab đã hoàn thành cuộn được, sửa căn lệch chip/checkbox/select.",
       "rev": 1,
-      "sealed": false
+      "sealed": true,
+      "promoted_to": "phase/optic-p05-mockups",
+      "sealed_at": "2026-12-08T14:58:09+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-08T14:58:09+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã duyệt trực tiếp bản v1-kanban-table-gates của màn Sản xuất Lab và QC cho P05, theo ghi nhận bàn giao của phase.",
+        "ui_hash": "0c4b51a398ec9d2a"
+      }
     }
   ],
-  "promoted_at": "2026-12-08T08:43:05+07:00",
-  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p05-mockups"
+  "promoted_at": "2026-12-08T08:43:05+07:00"
 }

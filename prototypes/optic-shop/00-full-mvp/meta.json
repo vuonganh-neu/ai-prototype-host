@@ -35,6 +35,5 @@
       "notes": "Giữ nguyên UI/UX của v3-complete-platform; thêm lớp demo có hướng dẫn: 4 kịch bản tự chạy (POS bán gọng + tròng cọc 50%, POS chuyển khoản chưa xác nhận, Website đặt lịch → cửa hàng xác nhận, Website bỏ trống SĐT), teleport tới từng bước, thuyết minh giọng tiếng Việt (chọn giọng + từ điển phát âm), tiếng click và nhạc nền bật/tắt riêng. Chỉ giả lập: không latency/mạng, phân quyền là đổi vai trò trên header, SĐT chỉ kiểm bắt buộc nhập (không kiểm định dạng), Zalo chỉ ghi outbox."
     }
   ],
-  "promoted_at": "2026-11-20T17:51:35+07:00",
-  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop"
+  "promoted_at": "2026-11-20T17:51:35+07:00"
 }

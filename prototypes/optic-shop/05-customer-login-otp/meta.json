@@ -13,9 +13,17 @@
       "stage": "phase",
       "notes": "Mobile-first: nhập SĐT -> OTP 6 số -> chọn hồ sơ -> vào tra cứu. Sinh/kiểm OTP mô phỏng, không gửi thật (P03). Kênh/giới hạn là placeholder chờ DEC-030.",
       "rev": 1,
-      "sealed": false
+      "sealed": true,
+      "sealed_at": "2026-12-08T14:58:09+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-08T14:58:09+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã duyệt trực tiếp bản v1-phone-otp của màn Đăng nhập khách hàng cho P05, theo ghi nhận bàn giao của phase.",
+        "ui_hash": "019be0a9c505c63c"
+      }
     }
   ],
-  "promoted_at": "2026-12-07T14:32:17+07:00",
-  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop"
+  "promoted_at": "2026-12-07T14:32:17+07:00"
 }

@@ -108,9 +108,10 @@
         "rev": 1,
         "result": "Chủ dự án đã xem và duyệt trực tiếp trên UI, xác nhận chốt màn 01 Thêm/sửa sản phẩm cho Phase 05.",
         "ui_hash": "2129220eaf028ff1"
-      }
+      },
+      "promoted_at": "2026-12-08T14:16:02+07:00",
+      "promoted_to": "phase/optic-p05-mockups"
     }
   ],
-  "promoted_at": "2026-11-24T19:24:49+07:00",
-  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p01d"
+  "promoted_at": "2026-12-08T14:16:02+07:00"
 }
