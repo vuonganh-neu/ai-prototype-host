@@ -1,6 +1,6 @@
 # SPEC-NOTES (NHÁP) — Thêm/sửa sản phẩm · `v4-locked-type-frontend-parity`
 
-> Bản nháp, chưa review/khóa. Tạo từ `v3-type-aware-stock-tiers` theo phản hồi của người dùng (mục 0). Nền: `v2-variants-lens-matrix` (shell, PRJ-001..004 giữ nguyên). Phase: P05. Persona `operator-admin`, domain `02-management-saas`.
+> UI đã được chủ dự án xem và chốt ngày 2026-12-08 cho Màn 01 Phase 05. Tạo từ `v3-type-aware-stock-tiers` theo phản hồi của người dùng (mục 0). Nền: `v2-variants-lens-matrix` (shell, PRJ-001..004 giữ nguyên). Persona `operator-admin`, domain `02-management-saas`.
 > Mọi giá trị số / quy tắc nghiệp vụ dưới đây là **giả định thiết kế**, cần KTV / chủ cửa hàng xác nhận (xem mục 6).
 
 ## 0. Thay đổi so với v3 (phản hồi người dùng, 2026-12-08)

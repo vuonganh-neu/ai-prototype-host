@@ -4,7 +4,7 @@
   "title": "Thêm/sửa sản phẩm",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "v2-variants-lens-matrix",
+  "approved_version": "v4-locked-type-frontend-parity",
   "versions": [
     {
       "version": "v1-dynamic-studio",
@@ -91,6 +91,24 @@
       "notes": "v3: form đổi theo loại sản phẩm (tròng/gọng/gọng có biến thể/phụ kiện), nhập tồn theo dải độ SPH×CYL, guide + biểu đồ dải độ chống chồng lấn/khoảng hở, sửa căn lệch checkbox/select",
       "rev": 1,
       "sealed": false
+    },
+    {
+      "version": "v4-locked-type-frontend-parity",
+      "created_at": "2026-12-08T09:59:57+07:00",
+      "notes": "Màn 01 Phase 05: đồng bộ header, phân trang và thao tác danh sách với frontend; khóa Loại sản phẩm và Danh mục khi sửa sản phẩm đã tạo.",
+      "phase": "P05",
+      "stage": "phase",
+      "rev": 1,
+      "sealed": true,
+      "sealed_at": "2026-12-08T10:04:56+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-08T10:04:56+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã xem và duyệt trực tiếp trên UI, xác nhận chốt màn 01 Thêm/sửa sản phẩm cho Phase 05.",
+        "ui_hash": "2129220eaf028ff1"
+      }
     }
   ],
   "promoted_at": "2026-11-24T19:24:49+07:00",
