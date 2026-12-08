@@ -100,6 +100,7 @@ Reviewer là **phiên khác** (không phải phiên vừa vẽ), nên đừng t�
      --notes "<Ghi chú lý do chọn và lưu ý khi code thật>"
    ```
    Lệnh này sẽ đánh dấu `approved` trên Hub và chép bản sạch sẽ vào `<project>/docs/02-mockups/<feature-slug>/`.
+   Nếu dự án khai báo `docs/02-mockups/handoff.json` ánh xạ mã phase sang tên branch Git, `--to` phải là worktree của branch đó. Ví dụ `{"P05": "phase/demo-p05-mockups"}`. `proto status --project <project> --phase <Pxx>` đối chiếu bản đã duyệt với tệp bàn giao. `proto next` báo đích sai hoặc bước bàn giao còn thiếu và in lệnh với `--to` đúng. Với dự án nằm ngoài thư mục cha của kho mockup, truyền đường dẫn checkout qua `--project-path` khi gọi `status` hoặc `next`.
 2. **Khi rút ra bài học UI/UX mới từ phản hồi của người dùng** — chọn **đúng MỘT phạm vi** (chỉ bài học UI/UX *tổng quát*; kiến thức nghiệp vụ chuyên ngành → `BUSINESS-REVIEW.md` của dự án, không vào kho này):
    | Bài học đúng cho… | Phạm vi | Lệnh |
    | :--- | :--- | :--- |

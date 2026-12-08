@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -285,6 +286,15 @@ def cmd_promote(args: argparse.Namespace) -> None:
     if not ver_dir.is_dir() or not (ver_dir / "index.html").is_file():
         print(f"[LỖI] Không tìm thấy phiên bản '{proj_slug}/{feat_slug}/{ver_slug}' trong kho mockup.", file=sys.stderr)
         sys.exit(1)
+
+    entry = version_entry(feature_meta(proj_slug, feat_slug), ver_slug) or {}
+    handoff = handoff_routes(target_project_dir) or handoff_routes(project_dir_for(proj_slug, required=False))
+    if route := handoff.get(entry.get("phase")):
+        branch, worktree = route
+        if worktree is None:
+            fail(f"Chưa có worktree bàn giao cho branch {branch}.")
+        if target_project_dir != worktree:
+            fail(f"Promote sai đích: {target_project_dir}. Dùng --to {worktree} (branch {branch}).")
 
     warns = review_gate_warnings(proj_slug, feat_slug, ver_slug, target_project_dir)
     if warns and not args.skip_review:
@@ -745,12 +755,21 @@ def cmd_status(args: argparse.Namespace) -> None:
     phase = normalize_phase(args.phase)
     feats = load_feature_meta(slug)
     base = get_pages_base_url()
+    routes = handoff_routes(project_dir_for(slug, args.project_path, required=False))
 
     rows = []
     for f in feats:
         st = feature_status(f, phase)
         if st:
             rows.append((f, st))
+    handoffs = {}
+    for f, st in rows:
+        latest = st["latest"]
+        version = latest if latest.get("sealed") else next(
+            (v for v in f["versions"] if v["version"] == st["approved"] and (not phase or v["phase"] == phase)), None)
+        if version and (route := routes.get(version.get("phase"))):
+            detail, delivered = handoff_status(slug, f["slug"], version["version"], route)
+            handoffs[f["slug"]] = (version["version"], detail, delivered)
     pending = [f["slug"] for f, st in rows if st["pending"]]
     approved = [f["slug"] for f, st in rows if st["approved"] and not st["pending"]]
     all_phases = sorted({ph for f in feats for ph in f.get("phases", [])}, key=phase_sort_key)
@@ -764,6 +783,9 @@ def cmd_status(args: argparse.Namespace) -> None:
         msg = f"[mockup] {slug} ({scope}): {len(approved)} đã chốt · {len(pending)} chờ review"
         if pending:
             msg += f" ({', '.join(pending[:4])}{'…' if len(pending) > 4 else ''})"
+        issues = [f"{feature}: {detail}" for feature, (_, detail, delivered) in handoffs.items() if not delivered]
+        if issues:
+            msg += " · Bàn giao: " + " | ".join(issues)
         print(msg + (f" · Hub: {hub}" if hub else ""))
         return
 
@@ -778,6 +800,9 @@ def cmd_status(args: argparse.Namespace) -> None:
             f"  {f['slug']:<28} {state:<14} mới nhất: {latest.get('version','-')} "
             f"[{latest.get('phase') or '∅'}] · bản chốt: {st['approved'] or '—'} · {st['count']} phiên bản"
         )
+        if f["slug"] in handoffs:
+            version, detail, _ = handoffs[f["slug"]]
+            print(f"  {'':28} Bàn giao {version}: {detail}")
     if hub:
         print(f"Hub: {hub}")
 
@@ -1047,6 +1072,58 @@ def project_dir_for(slug: str, path: str | None = None, required: bool = True) -
     if required and not pd.is_dir():
         fail(f"Không thấy thư mục dự án: {pd} (dùng --project-path nếu dự án không nằm cạnh kho mockup)")
     return pd
+
+
+def handoff_routes(pd: Path) -> dict[str, tuple[str, Path | None]]:
+    """Đọc branch bàn giao do dự án khai báo và tìm checkout thực tế trong Git."""
+    if not pd.is_dir():
+        return {}
+    result = run_cmd(["git", "worktree", "list", "--porcelain", "-z"], cwd=pd, check=False)
+    worktrees = [dict(field.split(" ", 1) for field in record.split("\0") if " " in field)
+                 for record in result.stdout.split("\0\0") if record]
+    primary = Path(worktrees[0]["worktree"]) if worktrees else pd
+    config_path = Path("docs/02-mockups/handoff.json")
+    config = pd / config_path
+    if not config.is_file():
+        config = primary / config_path
+    if not config.is_file():
+        return {}
+    try:
+        branches = json.loads(config.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        fail(f"Không đọc được cấu hình bàn giao {config}: {exc}")
+    if not isinstance(branches, dict) or not all(
+        re.fullmatch(r"[A-Z]+\d+[A-Z]*", phase) and isinstance(branch, str) and branch.strip() == branch and branch
+        for phase, branch in branches.items()
+    ):
+        fail(f"Cấu hình bàn giao phải ánh xạ mã phase sang tên branch: {config}")
+    paths = {w["branch"]: Path(w["worktree"]).resolve() for w in worktrees
+             if "branch" in w and Path(w["worktree"]).is_dir()}
+    return {phase: (branch, paths.get(f"refs/heads/{branch}")) for phase, branch in branches.items()}
+
+
+def handoff_status(project: str, feature: str, version: str, route: tuple[str, Path | None]) -> tuple[str, bool]:
+    branch, worktree = route
+    if worktree is None:
+        return f"chưa có worktree cho branch {branch}", False
+    dest = worktree / "docs" / "02-mockups" / feature
+    notes = dest / "SPEC-NOTES.md"
+    source = PROTOTYPES_DIR / project / feature / version
+    if notes.is_file() and any(
+        "Phiên bản được chốt" in line and f"`{version}`" in line for line in notes.read_text(encoding="utf-8").splitlines()
+    ):
+        files = version_ui_files(source)
+        if files and all((copied := dest / f.relative_to(source)).is_file() and copied.read_bytes() == f.read_bytes()
+                         for f in files):
+            return f"đã xác minh bàn giao tại {worktree}", True
+    meta = feature_meta(project, feature)
+    entry = version_entry(meta, version) or {}
+    if entry.get("promoted_at") and meta.get("approved_version") == version and meta.get("promoted_to"):
+        recorded = Path(meta["promoted_to"]).resolve()
+        if recorded != worktree:
+            return f"bàn giao sai đích ({recorded}); cần {worktree}", False
+        return f"tệp bàn giao không khớp tại {worktree}", False
+    return f"chưa bàn giao phiên bản này vào {worktree}", False
 
 
 def business_pack_path(pd: Path) -> Path:
@@ -1787,10 +1864,17 @@ def cmd_next(args: argparse.Namespace) -> None:
     print(f"{base} · rev{st['rev']} · {'🔒 ĐÃ KHÓA' if st['sealed'] else 'nháp (chưa khóa)'}")
     print(f"  T1 {fmt_tier(st['core'])} · T2 {fmt_tier(st['business']) if (st['needs_business'] or st['business']) else 'n/a'}")
     steps: list[tuple[str, str, str]] = []  # (vai, mô tả, lệnh)
-    if st["sealed"]:
+    route = handoff_routes(pd).get(entry.get("phase"))
+    if route and st["sealed"] and not review_gate_warnings(proj, feat, ver, pd):
+        detail, delivered = handoff_status(proj, feat, ver, route)
+        print(f"  Bàn giao: {detail}")
+        if not delivered and route[1] is not None:
+            steps.append(("Bàn giao", "Bàn giao bản đã duyệt vào worktree khai báo:",
+                          f"proto promote {base} --to {shlex.quote(str(route[1]))}"))
+    if st["sealed"] and not steps and (not route or route[1] is not None):
         steps.append(("Người", "Gửi link cho người trong dự án / chuyên gia; sau phản hồi:",
                       f"proto brief {base} --human \"…\"  →  rồi `proto new` version mới"))
-    else:
+    elif not st["sealed"]:
         for t, label in (("core", "Tầng 1"), ("business", "Tầng 2")):
             if not st[t] and (t == "core" or st["needs_business"]):
                 steps.append(("Reviewer", f"{label} chưa có báo cáo — mở phiên MỚI:", f"proto review-prep {base} --tier {t}{pp} [--agent <tên>]"))
@@ -1907,11 +1991,15 @@ def guide_dir_for(proj: str, feat: str, ver: str) -> Path:
     return PROTOTYPES_DIR / proj / feat / "guide" / ver
 
 
+def version_ui_files(ver_dir: Path) -> list[Path]:
+    return sorted(f for f in ver_dir.rglob("*") if f.is_file()
+                  and f.suffix.lower() in GUIDE_HASH_SUFFIX and f != ver_dir / LEGACY_DESIGN_FILE)
+
+
 def version_ui_hash(ver_dir: Path) -> str:
     """Băm phần giao diện của version (html/css/js/json/ảnh/font); bỏ *.md (REVISIONS.md…) để ghi chú không làm guide 'lỗi thời'."""
     h = hashlib.sha256()
-    for f in sorted(x for x in ver_dir.rglob("*") if x.is_file()
-                    and x.suffix.lower() in GUIDE_HASH_SUFFIX and x != ver_dir / LEGACY_DESIGN_FILE):
+    for f in version_ui_files(ver_dir):
         h.update(str(f.relative_to(ver_dir)).encode("utf-8") + b"\0" + f.read_bytes() + b"\0")
     return h.hexdigest()[:16]
 
@@ -2201,7 +2289,7 @@ def main() -> None:
     p_promote.add_argument("project", help="Slug dự án")
     p_promote.add_argument("feature", help="Slug tính năng/màn hình")
     p_promote.add_argument("version", help="Phiên bản được duyệt")
-    p_promote.add_argument("--to", required=True, help="Đường dẫn tới thư mục gốc của dự án thực tế")
+    p_promote.add_argument("--to", required=True, help="Đường dẫn checkout dự án, phải khớp worktree nếu phase khai báo branch bàn giao")
     p_promote.add_argument("--notes", help="Ghi chú lý do chọn & lưu ý khi code")
     p_promote.add_argument("--skip-review", action="store_true", help="Bỏ qua cổng review 3 tầng (nêu lý do trong --notes)")
     p_promote.set_defaults(func=cmd_promote)
