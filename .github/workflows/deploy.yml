@@ -3,20 +3,34 @@ name: Deploy Prototype Hub to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -34,6 +48,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: "."
+          name: ${{ env.PAGES_ARTIFACT }}
 
       # Artifact vừa upload đôi khi chưa hiện trong API ngay (eventual consistency)
       # → deploy-pages báo "No artifacts named github-pages were found".
@@ -43,17 +58,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 1 12); do
-            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
-              --jq '[.artifacts[] | select(.name=="github-pages" and (.expired|not))] | length')
-            echo "Lần $i: thấy $n artifact github-pages"
-            if [ "$n" -ge 1 ]; then exit 0; fi
+            if count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              -f name="$PAGES_ARTIFACT" --jq '[.artifacts[] | select(.expired|not)] | length') && [ "$count" -eq 1 ]; then
+              exit 0
+            fi
+            echo "Lần $i: đang chờ artifact $PAGES_ARTIFACT"
             sleep 5
           done
-          echo "Artifact chưa hiện sau 60s, vẫn thử deploy."
+          echo "::error::Artifact $PAGES_ARTIFACT chưa hiện sau 60 giây."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
 
       - name: Send Telegram Notification
         if: always() && steps.deployment.outcome == 'success'

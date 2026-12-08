@@ -199,7 +199,6 @@ def cmd_new(args: argparse.Namespace) -> None:
                 print(f"[CẢNH BÁO] {prev_ver} đã được review nhưng chưa có brief — chạy "
                       f"`proto brief {proj_slug} {feat_slug} {prev_ver}` để gom kết quả làm đầu vào.", file=sys.stderr)
 
-    ver_dir.mkdir(parents=True, exist_ok=True)
     meta_path = feat_dir / "meta.json"
     meta = {
         "project": proj_slug,
@@ -230,18 +229,38 @@ def cmd_new(args: argparse.Namespace) -> None:
         print("[CẢNH BÁO] Chưa gắn --phase: phiên bản sẽ nằm ở mục 'Chưa gắn phase' trên Hub.", file=sys.stderr)
     warn_unknown_phase(proj_slug, phase)
 
-    versions = [v for v in meta.get("versions", []) if v.get("version") != ver_slug]
-    versions.append({
+    existing_entry = version_entry(meta, ver_slug)
+    design = load_design(ver_dir)
+    if design is not None and existing_entry and existing_entry.get("sealed"):
+        fail(f"{ver_slug} đã khóa. Hãy tạo version mới.")
+    created_at = now_iso()
+    entry = {
         "version": ver_slug,
-        "created_at": now_iso(),
+        "created_at": created_at,
         "phase": phase,
         "stage": stage,
         "notes": args.notes or "",
         "rev": 1,
         "sealed": False,
-    })
-    meta["versions"] = versions
-    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    }
+    ver_dir.mkdir(parents=True, exist_ok=True)
+    if design is None and existing_entry is None:
+        with (ver_dir / DESIGN_FILE).open("x", encoding="utf-8") as fh:
+            json.dump({
+                "project": proj_slug,
+                "screen_code": feat_slug,
+                "title": meta["title"],
+                "version": ver_slug,
+                "created_at": created_at,
+                "business_review": args.business_review,
+                "status": "draft",
+                "human_approval": None,
+            }, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+    if design is None or existing_entry is None:
+        versions = [v for v in meta.get("versions", []) if v.get("version") != ver_slug]
+        meta["versions"] = versions + [entry]
+    save_feature_meta(proj_slug, feat_slug, meta)
 
     index_file = ver_dir / "index.html"
     if not index_file.exists():
@@ -296,12 +315,6 @@ def cmd_promote(args: argparse.Namespace) -> None:
     if meta_path.is_file():
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
-    meta["approved_version"] = ver_slug
-    meta["promoted_at"] = now_iso()
-    meta["promoted_to"] = str(target_project_dir)
-    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    build_manifest()
-
     # Copy sang <project>/docs/02-mockups/<feature-slug>/
     dest_mockups_root = target_project_dir / "docs" / "02-mockups"
     dest_feat_dir = dest_mockups_root / feat_slug
@@ -342,6 +355,15 @@ def cmd_promote(args: argparse.Namespace) -> None:
         .replace("{{NOTES}}", ver_notes)
     )
     (dest_feat_dir / "SPEC-NOTES.md").write_text(spec_content, encoding="utf-8")
+
+    meta["approved_version"] = ver_slug
+    meta["promoted_at"] = now_iso()
+    meta["promoted_to"] = str(target_project_dir)
+    save_feature_meta(proj_slug, feat_slug, meta)
+    update_design(ver_dir, status="promoted", promoted_at=meta["promoted_at"])
+    if (ver_dir / DESIGN_FILE).is_file():
+        shutil.copy2(ver_dir / DESIGN_FILE, dest_feat_dir / DESIGN_FILE)
+    build_manifest()
 
     # Cập nhật README.md tại <project>/docs/02-mockups/README.md
     update_project_mockups_readme(dest_mockups_root, proj_slug, base_url)
@@ -1041,6 +1063,38 @@ def business_pack_path(pd: Path) -> Path:
     return pd / "docs" / "02-mockups" / "BUSINESS-REVIEW.md"
 
 
+DESIGN_FILE = "design.json"
+
+
+def load_design(ver_dir: Path) -> dict | None:
+    path = ver_dir / DESIGN_FILE
+    if not path.is_file():
+        return None
+    try:
+        design = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(design, dict) and design.get("business_review") in ("auto", "required", "off"):
+            return design
+    except (ValueError, UnicodeError):
+        pass
+    fail(f"Metadata thiết kế không hợp lệ: {path}")
+
+
+def update_design(ver_dir: Path, **fields) -> None:
+    design = load_design(ver_dir)
+    if design is not None:
+        design.update(fields)
+        (ver_dir / DESIGN_FILE).write_text(json.dumps(design, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def business_review_policy(design: dict | None, pd: Path) -> tuple[bool, str]:
+    mode = (design or {}).get("business_review", "auto")
+    if mode == "off":
+        return False, "màn hình không cần review nghiệp vụ (design.json)"
+    if mode == "required" or business_pack_path(pd).is_file():
+        return True, "màn hình cần review nghiệp vụ"
+    return False, "dự án chưa có BUSINESS-REVIEW.md"
+
+
 OPS_DIR = Path(os.environ.get("MOCKUP_OPS_DIR", str(ROOT_DIR / ".ops"))).expanduser()
 BRIEFS_DIR = ROOT_DIR / "briefs"
 
@@ -1284,22 +1338,26 @@ def cmd_review_prep(args: argparse.Namespace) -> None:
         fail(f"Không thấy phiên bản {proj}/{feat}/{ver} trong kho mockup.")
     meta = feature_meta(proj, feat)
     vinfo = next((v for v in meta.get("versions", []) if v.get("version") == ver), {})
+    pd = project_dir_for(proj, args.project_path, required=False)
+    biz_pack = business_pack_path(pd)
+    needs_business, business_note = business_review_policy(load_design(ver_dir), pd)
+    tiers = ["core", "business"] if args.tier == "both" else [args.tier]
+    if "business" in tiers:
+        if not needs_business or not biz_pack.is_file():
+            message = f"Tầng 2: {business_note}." if not needs_business else f"Tầng 2 cần gói nghiệp vụ: {biz_pack}."
+            if args.tier == "business":
+                fail(message)
+            tiers.remove("business")
+            print(f"[INFO] {message}", file=sys.stderr)
     prev = previous_version(meta, ver)
     if vinfo and "rev" not in vinfo:  # version cũ (trước khi có quy trình rev) → đưa vào quy trình mới: rev1, chưa khóa
         vinfo["rev"], vinfo["sealed"] = 1, False
         save_feature_meta(proj, feat, meta)
     rev, sealed = version_rev(vinfo), bool(vinfo.get("sealed"))
-    pd = project_dir_for(proj, args.project_path, required=False)
     rdir = reviews_dir_for(proj, feat, ver)
     rdir.mkdir(parents=True, exist_ok=True)
-    tiers = ["core", "business"] if args.tier == "both" else [args.tier]
     if sealed:
         print(f"[CẢNH BÁO] {ver} đã KHÓA (đã tới tay người) — review thêm được nhưng không sửa tại chỗ; muốn đổi → `proto new` + brief.", file=sys.stderr)
-
-    biz_pack = business_pack_path(pd)
-    if "business" in tiers and not biz_pack.is_file():
-        print(f"[CẢNH BÁO] Dự án chưa có {biz_pack} — Tầng 2 chưa chạy được. "
-              f"Tạo từ templates/BUSINESS-REVIEW.template.md (hoặc `proto init-project`), hoặc ghi 'business: N/A — lý do' vào packet.", file=sys.stderr)
 
     lint = static_lint(ver_dir)
     order = {"MAJOR": 0, "WARN": 1, "INFO": 2}
@@ -1387,7 +1445,7 @@ def cmd_review_prep(args: argparse.Namespace) -> None:
 - **Persona**: `{persona or '∅'}` · **Domain**: `{domain or '∅'}` · **Bản chốt hiện hành**: `{meta.get('approved_version') or '—'}` · **Bản trước**: `{prev or '—'}`
 - **Ghi chú version**: {vinfo.get('notes') or '(không có)'}
 - **Xem**: {(base + f'/viewer.html?project={proj}&feature={feat}&version={ver}') if base else '(chưa có URL Pages)'} · local: `{ver_dir / 'index.html'}`
-- **Gói nghiệp vụ (Tầng 2)**: {biz_pack if biz_pack.is_file() else '❌ chưa có — ghi `business: N/A — <lý do>` tại đây nếu màn hình không có nghiệp vụ chuyên ngành'}
+- **Tầng 2**: {business_note}{f' · gói: {biz_pack}' if needs_business else ''}
 
 ## Tầng 0 — Lint tĩnh ({counts['MAJOR']} MAJOR · {counts['WARN']} WARN · {counts['INFO']} INFO)
 > Chỉ bắt lỗi cơ học. Reviewer phải tự xác nhận trên bản render; không chép nguyên vào báo cáo nếu không tái hiện được.
@@ -1421,12 +1479,18 @@ def cmd_review_prep(args: argparse.Namespace) -> None:
 def review_state(proj: str, pd: Path, feat: str, ver: str) -> dict:
     rdir = reviews_dir_for(proj, feat, ver)
     entry = version_entry(feature_meta(proj, feat), ver) or {}
+    ver_dir = PROTOTYPES_DIR / proj / feat / ver
+    design = load_design(ver_dir)
+    needs_business, business_note = business_review_policy(design, pd)
     st: dict = {"packet": (rdir / "packet.md").is_file(), "human": (rdir / "human.md").is_file(),
                 "brief": brief_path_for(proj, feat, ver).is_file(), "core": None, "business": None,
                 "rev": version_rev(entry), "sealed": bool(entry.get("sealed")), "legacy": "rev" not in entry,
-                "accepted": {a.get("id"): a for a in entry.get("accepted", [])}}
+                "accepted": {a.get("id"): a for a in entry.get("accepted", [])},
+                "needs_business": needs_business, "business_note": business_note}
     open_items = []
     for t in ("core", "business"):
+        if t == "business" and (design or {}).get("business_review") == "off":
+            continue
         lr = latest_report(rdir, t)
         if lr:
             rep = parse_report(lr[1])
@@ -1434,13 +1498,14 @@ def review_state(proj: str, pd: Path, feat: str, ver: str) -> dict:
             open_items += [{"id": f["id"], "sev": f["sev"], "tier": t} for f in rep["findings"]
                            if f["sev"] in ("BLOCKER", "MAJOR") and f["id"] not in st["accepted"]]
     st["open"] = open_items
-    st["stale"] = stale_tiers(entry, rdir)
-    st["needs_business"] = business_pack_path(pd).is_file()
+    st["stale"] = [t for t in stale_tiers(entry, rdir) if st[t]]
     t1, t2 = st["core"], st["business"]
     blocked = any(i["sev"] == "BLOCKER" for i in open_items) or \
         any(x and x["verdict"] == "BLOCKER" and x["counts"]["BLOCKER"] == 0 for x in (t1, t2))
     st["blocked"] = blocked
-    st["ready_for_human"] = bool(t1) and (bool(t2) or not st["needs_business"]) and not open_items and not st["stale"]
+    st["human_approved"] = human_approval_current(entry, design, ver_dir)
+    st["ready_for_human"] = st["human_approved"] or (
+        bool(t1) and (bool(t2) or not needs_business) and not blocked and not open_items and not st["stale"])
     return st
 
 
@@ -1481,7 +1546,7 @@ def cmd_review_status(args: argparse.Namespace) -> None:
             rows.append((f["slug"], v["version"], review_state(args.project, pd, f["slug"], v["version"])))
     if args.brief:
         pend = [f"{s}@{v}" for s, v, st in rows if not st["ready_for_human"]]
-        blocked = [f"{s}@{v}" for s, v, st in rows if st["blocked"]]
+        blocked = [f"{s}@{v}" for s, v, st in rows if st["blocked"] and not st["human_approved"]]
         msg = f"[review] {args.project}: {len(rows) - len(pend)}/{len(rows)} bản mới nhất sẵn sàng cho người dùng thật"
         if blocked:
             msg += f" · BLOCKER: {', '.join(blocked[:3])}"
@@ -1494,8 +1559,10 @@ def cmd_review_status(args: argparse.Namespace) -> None:
         return
     print(f"Review — {args.project}   (T0 packet · T1 ui-ux · T2 nghiệp vụ · T3 người dùng · brief)")
     for s, v, st in rows:
-        t2 = fmt_tier(st["business"]) if (st["needs_business"] or st["business"]) else "n/a (chưa có BUSINESS-REVIEW.md)"
-        if st["sealed"]:
+        t2 = fmt_tier(st["business"]) if (st["needs_business"] or st["business"]) else f"n/a ({st['business_note']})"
+        if st["human_approved"]:
+            flag = "✅ người duyệt đã xác nhận chốt"
+        elif st["sealed"]:
             flag = "🔒 đã khóa (đã tới tay người)"
         elif st["blocked"]:
             flag = "⛔ còn BLOCKER chưa xử lý/chấp nhận"
@@ -1508,7 +1575,7 @@ def cmd_review_status(args: argparse.Namespace) -> None:
         else:
             flag = "⏳ chờ review AI"
         print(f"  {s}/{v}  [rev{st['rev']}]\n    T0 {'✓' if st['packet'] else '—'} · T1 {fmt_tier(st['core'])} · T2 {t2} · "
-              f"T3 {'✓' if st['human'] else '—'} · brief {'✓' if st['brief'] else '—'}   {flag}")
+              f"T3 {'✓' if st['human'] or st['human_approved'] else '—'} · brief {'✓' if st['brief'] else '—'}   {flag}")
 
 
 def cmd_brief(args: argparse.Namespace) -> None:
@@ -1590,12 +1657,19 @@ def cmd_brief(args: argparse.Namespace) -> None:
 
 
 def review_gate_warnings(proj: str, feat: str, ver: str, pd: Path) -> list[str]:
+    ver_dir = PROTOTYPES_DIR / proj / feat / ver
+    entry = version_entry(feature_meta(proj, feat), ver) or {}
+    design = load_design(ver_dir)
+    if (design if design is not None else entry).get("human_approval"):
+        if human_approval_current(entry, design, ver_dir):
+            return []
+        return ["bản hiện tại đã đổi kể từ khi người duyệt xác nhận chốt"]
     st = review_state(proj, pd, feat, ver)
     msgs = []
     if not st["core"]:
         msgs.append("chưa có báo cáo Tầng 1 (ui-ux-review)")
     if st["needs_business"] and not st["business"]:
-        msgs.append("chưa có báo cáo Tầng 2 (business-review) dù dự án có BUSINESS-REVIEW.md")
+        msgs.append("chưa có báo cáo Tầng 2 (business-review) cho màn hình này")
     if st["stale"]:
         msgs.append(f"bản đã đổi sau lần review cuối — cần review lại tầng: {', '.join(st['stale'])}")
     if st["blocked"]:
@@ -1751,6 +1825,9 @@ def cmd_next(args: argparse.Namespace) -> None:
                               f"proto seal {base} --by <tên> --accept|--assume {ids} --reason \"…\"{pp}"))
         elif st["ready_for_human"]:
             steps.append(("Người", "Qua cổng máy — khóa rồi gửi link:", f"proto seal {base} --by <tên>{pp}"))
+    if not st["human_approved"]:
+        steps.append(("Người", "Nếu người duyệt đã xem bản hiện tại và xác nhận chốt:",
+                      f'proto seal {base} --by <tên> --human-review "<kết luận>"'))
     print("Bước kế tiếp (người chọn MỘT; mỗi bước một phiên agent mới, agent không tự nối bước sau):")
     for i, (role, desc, cmd) in enumerate(steps, 1):
         print(f"  {i}. [{role}] {desc}\n       {cmd}")
@@ -1845,9 +1922,18 @@ def guide_dir_for(proj: str, feat: str, ver: str) -> Path:
 def version_ui_hash(ver_dir: Path) -> str:
     """Băm phần giao diện của version (html/css/js/json/ảnh/font); bỏ *.md (REVISIONS.md…) để ghi chú không làm guide 'lỗi thời'."""
     h = hashlib.sha256()
-    for f in sorted(x for x in ver_dir.rglob("*") if x.is_file() and x.suffix.lower() in GUIDE_HASH_SUFFIX):
+    for f in sorted(x for x in ver_dir.rglob("*") if x.is_file()
+                    and x.suffix.lower() in GUIDE_HASH_SUFFIX and x != ver_dir / DESIGN_FILE):
         h.update(str(f.relative_to(ver_dir)).encode("utf-8") + b"\0" + f.read_bytes() + b"\0")
     return h.hexdigest()[:16]
+
+
+def human_approval_current(entry: dict, design: dict | None, ver_dir: Path) -> bool:
+    approval = (design if design is not None else entry).get("human_approval")
+    return bool(entry.get("sealed") and isinstance(approval, dict)
+                and approval.get("by") and approval.get("result") and approval.get("at")
+                and approval.get("rev") == version_rev(entry)
+                and approval.get("ui_hash") == version_ui_hash(ver_dir))
 
 
 def read_guide_json(gdir: Path) -> dict:
@@ -2010,16 +2096,40 @@ def cmd_guide(args: argparse.Namespace) -> None:
 def cmd_seal(args: argparse.Namespace) -> None:
     """Cổng của NGƯỜI: version chuyển từ nháp sang bất biến (từ đây chỉ tạo version mới)."""
     proj, feat, ver = args.project.strip(), args.feature.strip(), args.version.strip()
-    if not (PROTOTYPES_DIR / proj / feat / ver / "index.html").is_file():
+    ver_dir = PROTOTYPES_DIR / proj / feat / ver
+    if not (ver_dir / "index.html").is_file():
         fail(f"Không thấy phiên bản {proj}/{feat}/{ver} trong kho mockup.")
     meta = feature_meta(proj, feat)
     entry = version_entry(meta, ver)
     if entry is None:
         fail(f"{ver} chưa có trong meta.json của {feat}.")
-    if entry.get("sealed"):
+    human_result = (args.human_review or "").strip()
+    if args.human_review is not None and not human_result:
+        fail("Cần kết luận đã duyệt để xác nhận chốt qua --human-review.")
+    if entry.get("sealed") and not human_result:
         fail(f"{ver} đã khóa lúc {entry.get('sealed_at', '?')}.")
     if not args.by.strip():
         fail("Cần --by <tên người cho qua> — máy không tự khóa.")
+    if human_result:
+        if args.accept or args.assume:
+            fail("Dùng --human-review để xác nhận chốt trực tiếp. Dùng --accept/--assume trong luồng review máy.")
+        design = load_design(ver_dir)
+        rev = version_rev(entry)
+        now = now_iso()
+        approval = {"by": args.by.strip(), "at": now, "rev": rev,
+                    "result": human_result, "ui_hash": version_ui_hash(ver_dir)}
+        if not entry.get("sealed"):
+            tag = snapshot_rev(proj, feat, ver, rev)
+            entry.update(rev=rev, sealed=True, sealed_at=now, sealed_by=args.by.strip())
+            append_revisions(ver_dir, proj, feat, ver, f"## 🔒 Khóa rev{rev} — {today_str()} — bởi {args.by.strip()}\n- Snapshot: git tag `{tag}`\n")
+        if design is None:
+            entry["human_approval"] = approval
+        save_feature_meta(proj, feat, meta)
+        update_design(ver_dir, status="promoted" if meta.get("approved_version") == ver else "sealed",
+                      human_approval=approval)
+        build_manifest()
+        print(f"[OK] Đã ghi xác nhận chốt {proj}/{feat}/{ver} rev{rev} của {args.by.strip()}. Có thể chạy `proto promote`.")
+        return
     pd = project_dir_for(proj, args.project_path, required=False)
     st = review_state(proj, pd, feat, ver)
 
@@ -2027,11 +2137,13 @@ def cmd_seal(args: argparse.Namespace) -> None:
     if not st["core"]:
         hard.append("chưa có báo cáo Tầng 1")
     if st["needs_business"] and not st["business"]:
-        hard.append("chưa có báo cáo Tầng 2 dù dự án có BUSINESS-REVIEW.md")
+        hard.append("chưa có báo cáo Tầng 2 cho màn hình này")
     if st["stale"]:
         hard.append(f"bản đã đổi sau lần review cuối — review lại tầng: {', '.join(st['stale'])}")
     if hard:
         fail(f"Chưa qua cổng máy: {'; '.join(hard)}. (Thiếu/lỗi thời review không thể cho qua bằng --accept.)")
+    if st["blocked"] and not any(i["sev"] == "BLOCKER" for i in st["open"]):
+        fail("Báo cáo có verdict BLOCKER. Kiểm tra lại báo cáo hoặc ghi xác nhận chốt của người duyệt.")
 
     open_ids = {i["id"]: i for i in st["open"] if i["id"]}
     noid = [i for i in st["open"] if not i["id"]]
@@ -2063,6 +2175,7 @@ def cmd_seal(args: argparse.Namespace) -> None:
             entry.setdefault("accepted", []).append({"id": i, "sev": open_ids[i]["sev"], "kind": kind,
                                                      "reason": args.reason.strip(), "at": now})
     save_feature_meta(proj, feat, meta)
+    update_design(ver_dir, status="sealed")
     lines = [f"## 🔒 Khóa rev{rev} — {today_str()} — bởi {args.by.strip()}", f"- Snapshot: git tag `{tag}`"]
     if accept:
         lines.append(f"- Chấp nhận có chủ đích: {', '.join(accept)}")
@@ -2094,6 +2207,8 @@ def main() -> None:
     p_new.add_argument("--notes", help="Ghi chú điểm chính của phiên bản này")
     p_new.add_argument("--phase", help="Phase đang design (vd: P00A, P03) — khớp docs/03-phases của dự án")
     p_new.add_argument("--stage", choices=["mvp", "phase"], help="Giai đoạn: mvp (bản nền tổng thể) | phase (mặc định khi có --phase)")
+    p_new.add_argument("--business-review", choices=["auto", "required", "off"], default="auto",
+                       help="Tầng 2: theo gói nghiệp vụ dự án (auto), bắt buộc cho màn này (required), hoặc miễn (off)")
     p_new.add_argument("--force", action="store_true", help="Cho phép ghi đè nếu thực sự cần")
     p_new.set_defaults(func=cmd_new)
 
@@ -2237,6 +2352,7 @@ def main() -> None:
     p_sl.add_argument("feature")
     p_sl.add_argument("version")
     p_sl.add_argument("--by", required=True, help="Người cho qua (vai trò/bí danh; sẽ được publish)")
+    p_sl.add_argument("--human-review", help="Kết luận công khai của người đã review phiên bản hiện tại và xác nhận chốt trực tiếp")
     p_sl.add_argument("--accept", help="ID BLOCKER/MAJOR chấp nhận có chủ đích, cách nhau dấu phẩy")
     p_sl.add_argument("--assume", help="ID BLOCKER/MAJOR cần chuyên gia nhưng chọn mặc định theo khuyến nghị để đi tiếp (Sổ giả định)")
     p_sl.add_argument("--reason", help="Lý do cho qua (bắt buộc khi có --accept/--assume)")
