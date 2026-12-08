@@ -4,7 +4,7 @@
   "title": "Tra cứu đơn và Sổ kính",
   "domain": "02-management-saas",
   "persona": "consumer-reader",
-  "approved_version": "",
+  "approved_version": "v2-split-screens",
   "versions": [
     {
       "version": "v1-mobile-portal",
@@ -22,7 +22,19 @@
       "stage": "phase",
       "notes": "Bỏ thanh tab Đơn hàng/Sổ kính: mỗi mục menu (Tra cứu đơn / Lab, Sổ Kính cá nhân) là một màn hình riêng. Header giữ cố định vùng tài khoản: đăng xuất hiện nút Đăng nhập, Đặt lịch đo mắt không bị dịch chỗ.",
       "rev": 1,
-      "sealed": false
+      "sealed": true,
+      "sealed_at": "2026-12-08T09:24:40+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-08T09:24:40+07:00",
+        "rev": 1,
+        "result": "Chủ dự án xác nhận chốt màn 06 Tra cứu đơn và Sổ kính trong phiên làm việc ngày 2026-12-08.",
+        "ui_hash": "780a85c82aa5e9c0"
+      },
+      "promoted_at": "2026-12-08T09:24:54+07:00"
     }
-  ]
+  ],
+  "promoted_at": "2026-12-08T09:24:54+07:00",
+  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p05-mockups"
 }

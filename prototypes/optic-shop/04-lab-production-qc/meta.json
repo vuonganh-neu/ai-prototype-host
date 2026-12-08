@@ -4,7 +4,7 @@
   "title": "Sản xuất Lab và QC",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "",
+  "approved_version": "v1-kanban-table-gates",
   "versions": [
     {
       "version": "v1-kanban-table-gates",
@@ -15,5 +15,7 @@
       "rev": 1,
       "sealed": false
     }
-  ]
+  ],
+  "promoted_at": "2026-12-08T08:43:05+07:00",
+  "promoted_to": "/Users/vuonganhvu/Desktop/workspace/optic-shop/.worktrees/phase-optic-p05-mockups"
 }
