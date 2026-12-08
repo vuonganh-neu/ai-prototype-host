@@ -196,7 +196,7 @@
       prism: { on: false, od: 0, os: 0, base: 'BI', justification: '' },
       fitting: { frameId: '', bvd: 12, panto: 9, wrap: 5, segHeight: '', ocHeight: '' },
       vaScale: 'DECIMAL_VN',
-      va: { odU: '', osU: '', odB: '', osB: '', odPh: '', osPh: '', bino: '' },
+      va: { odU: '', osU: '', odB: '', osB: '', odPh: '', osPh: '', binoU: '', bino: '' },
       validityMonths: age < 18 ? 6 : 12,
       referralFlag: false, referralReason: '', note: '',
       status: 'DRAFT', revisionOf: null, revisionReason: ''
@@ -232,7 +232,7 @@
         hospitalName: 'Bệnh viện Mắt Trung ương', cylConvention: 'PLUS',
         od: E(-5.5, 1.5, 85), os: E(-2.25, 0.75, 95), subjTouched: true, pdOd: 31.0, pdOs: 31.0,
         prism: { on: true, od: 1.5, os: 0, base: 'BI', justification: 'Theo toa BV: lác ẩn ngoài khi nhìn gần, khách mỏi mắt và song thị nhẹ khi đọc lâu.' },
-        va: { odU: '1/10', osU: '3/10', odB: '6/10', osB: '10/10', odPh: '8/10', osPh: '', bino: '8/10' },
+        va: { odU: '1/10', osU: '3/10', odB: '6/10', osB: '10/10', odPh: '8/10', osPh: '', binoU: '3/10', bino: '8/10' },
         referralFlag: true, referralReason: 'BCVA mắt phải 6/10 (dưới 7/10), hai mắt lệch khúc xạ ≥ 2.00 D: khuyến nghị tái khám bác sĩ nhãn khoa.'
       }, [
         h('RX-2025-204', '2025-07-02', '2026-07-02', E(-3.75, -1.5, 175), E(-1.5, -0.75, 5), { source: 'EXTERNAL_RX', pdOd: 31.0, pdOs: 31.0, binocularVa: '8/10', referralFlag: true, signer: 'BS CK1 Lê Hải Yến (CCHN 001934/BYT-NH)' })
@@ -451,7 +451,7 @@
         <details class="inline-more"><summary>Đổi thang thị lực</summary><select class="select" aria-label="Thang thị lực" data-k="vaScale" data-kind="scale" ${locked() ? 'disabled' : ''}>${Object.entries(VA_SCALES).map(([k, s]) => `<option value="${k}" ${form.vaScale === k ? 'selected' : ''}>${s.label}</option>`).join('')}</select></details></div>
       ${note('info', 'Đo bằng bảng thị lực ở 5 m, từng mắt rồi hai mắt. Ghi cả <strong>không kính</strong> và <strong>có kính thử cuối</strong>.')}
       <div class="va-grid"><h4>Mắt phải (OD)</h4><h4>Mắt trái (OS)</h4><h4>Hai mắt</h4>
-        ${vaSelect('va.odU', 'Không kính')}${vaSelect('va.osU', 'Không kính')}<div class="va-empty" aria-hidden="true"></div>
+        ${vaSelect('va.odU', 'Không kính')}${vaSelect('va.osU', 'Không kính')}${vaSelect('va.binoU', 'Không kính')}
         ${vaSelect('va.odB', 'Có kính')}${vaSelect('va.osB', 'Có kính')}${vaSelect('va.bino', 'Có kính')}
         ${phField('odB', 'mắt phải') || '<div class="va-empty" aria-hidden="true"></div>'}${phField('osB', 'mắt trái') || '<div class="va-empty" aria-hidden="true"></div>'}<div class="va-empty" aria-hidden="true"></div></div></div>
 

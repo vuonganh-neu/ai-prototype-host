@@ -74,7 +74,7 @@ URL hash hỗ trợ: `#case=CUS-02&step=3&type=MULTI` (4 ca mẫu: Cận+Loạn,
 - Bản in là **drawer căn phải** (đầu: mã toa + tên phiếu + "In phiếu" + đóng; chân: trạng thái + Đóng + "In / Lưu PDF"), khớp màn 01/03, không còn popup giữa màn.
 - Nội dung bản in là **phiếu chỉ-đọc dựng lại từ màn nhập liệu**: chỉ giá trị đã chọn/nhập; không nút, ô nhập, các lựa chọn khác. Thứ tự: khách → loại khám/mục đích → 1. số đo máy → 2. toa kính + PD (+ADD, lăng kính, thông số lắp khi có) → 3. thị lực (bảng OD/OS/Hai mắt × không kính/có kính/lỗ kim) → kết luận tự tính → chuyển tuyến → hiệu lực, chữ ký.
 - Khi in/Lưu PDF chỉ phần giấy được in (A4), ẩn toàn bộ shell.
-- Thị lực hai mắt (OU) không kính hiện "—" vì màn nhập liệu chưa có ô này (xem câu hỏi mở).
+- Bước 3 bổ sung ô **Hai mắt – Không kính** (lấp ô trống cạnh OS); bản in hiển thị đủ OD/OS/OU × không kính/có kính. Ô này chỉ lưu và in, không tham gia quy tắc chặn/chuyển tuyến.
 
 ## Câu hỏi mở
-- Có thêm ô "Hai mắt – Không kính" vào bước 3 (lấp ô trống cạnh "Không kính" OS) cho đối xứng không? Hiện OU chỉ được lưu, không tham gia quy tắc nào.
+- **Ngưỡng chuyển tuyến 7/10:** hiện là *giả định* (DEC-008, BR-16: "ngưỡng cần bác sĩ/KTV xác nhận"), chưa có văn bản pháp quy nào được xác nhận quy định cứng 7/10. Có muốn cập nhật 7/10 thành 4/10 không? Để giai đoạn sau xử lý cùng KTV/bác sĩ; mockup giữ nguyên 7/10.
