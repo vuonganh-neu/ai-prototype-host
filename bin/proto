@@ -230,36 +230,20 @@ def cmd_new(args: argparse.Namespace) -> None:
     warn_unknown_phase(proj_slug, phase)
 
     existing_entry = version_entry(meta, ver_slug)
-    design = load_design(ver_dir)
-    if design is not None and existing_entry and existing_entry.get("sealed"):
+    if existing_entry and existing_entry.get("sealed"):
         fail(f"{ver_slug} đã khóa. Hãy tạo version mới.")
-    created_at = now_iso()
-    entry = {
-        "version": ver_slug,
-        "created_at": created_at,
-        "phase": phase,
-        "stage": stage,
-        "notes": args.notes or "",
-        "rev": 1,
-        "sealed": False,
-    }
     ver_dir.mkdir(parents=True, exist_ok=True)
-    if design is None and existing_entry is None:
-        with (ver_dir / DESIGN_FILE).open("x", encoding="utf-8") as fh:
-            json.dump({
-                "project": proj_slug,
-                "screen_code": feat_slug,
-                "title": meta["title"],
-                "version": ver_slug,
-                "created_at": created_at,
-                "business_review": args.business_review,
-                "status": "draft",
-                "human_approval": None,
-            }, fh, ensure_ascii=False, indent=2)
-            fh.write("\n")
-    if design is None or existing_entry is None:
-        versions = [v for v in meta.get("versions", []) if v.get("version") != ver_slug]
-        meta["versions"] = versions + [entry]
+    if existing_entry is None:
+        meta.setdefault("versions", []).append({
+            "version": ver_slug,
+            "created_at": now_iso(),
+            "phase": phase,
+            "stage": stage,
+            "notes": args.notes or "",
+            "rev": 1,
+            "sealed": False,
+            "business_review": args.business_review,
+        })
     save_feature_meta(proj_slug, feat_slug, meta)
 
     index_file = ver_dir / "index.html"
@@ -314,13 +298,18 @@ def cmd_promote(args: argparse.Namespace) -> None:
     meta = {}
     if meta_path.is_file():
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    entry = version_entry(meta, ver_slug)
+    legacy = legacy_design_fields(ver_dir)
 
     # Copy sang <project>/docs/02-mockups/<feature-slug>/
     dest_mockups_root = target_project_dir / "docs" / "02-mockups"
     dest_feat_dir = dest_mockups_root / feat_slug
     if dest_feat_dir.exists():
         shutil.rmtree(dest_feat_dir)
-    shutil.copytree(ver_dir, dest_feat_dir)
+    def ignore_legacy_design(folder, _names):
+        return [LEGACY_DESIGN_FILE] if legacy and Path(folder) == ver_dir else []
+
+    shutil.copytree(ver_dir, dest_feat_dir, ignore=ignore_legacy_design if legacy else None)
     carry_guide(proj_slug, feat_slug, ver_slug, ver_dir, dest_feat_dir)
 
     # Tạo SPEC-NOTES.md
@@ -359,10 +348,11 @@ def cmd_promote(args: argparse.Namespace) -> None:
     meta["approved_version"] = ver_slug
     meta["promoted_at"] = now_iso()
     meta["promoted_to"] = str(target_project_dir)
+    if entry is not None:
+        for key, value in legacy.items():
+            entry.setdefault(key, value)
+        entry["promoted_at"] = meta["promoted_at"]
     save_feature_meta(proj_slug, feat_slug, meta)
-    update_design(ver_dir, status="promoted", promoted_at=meta["promoted_at"])
-    if (ver_dir / DESIGN_FILE).is_file():
-        shutil.copy2(ver_dir / DESIGN_FILE, dest_feat_dir / DESIGN_FILE)
     build_manifest()
 
     # Cập nhật README.md tại <project>/docs/02-mockups/README.md
@@ -1063,33 +1053,31 @@ def business_pack_path(pd: Path) -> Path:
     return pd / "docs" / "02-mockups" / "BUSINESS-REVIEW.md"
 
 
-DESIGN_FILE = "design.json"
+LEGACY_DESIGN_FILE = "design.json"
 
 
-def load_design(ver_dir: Path) -> dict | None:
-    path = ver_dir / DESIGN_FILE
+def legacy_design_fields(ver_dir: Path) -> dict:
+    """Đọc metadata đã tạo bởi CLI trước khi chuyển vào meta.json."""
+    path = ver_dir / LEGACY_DESIGN_FILE
     if not path.is_file():
-        return None
+        return {}
     try:
         design = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(design, dict) and design.get("business_review") in ("auto", "required", "off"):
-            return design
     except (ValueError, UnicodeError):
-        pass
-    fail(f"Metadata thiết kế không hợp lệ: {path}")
+        return {}
+    if not isinstance(design, dict) or (
+        design.get("project"), design.get("screen_code"), design.get("version")
+    ) != (ver_dir.parent.parent.name, ver_dir.parent.name, ver_dir.name):
+        return {}
+    if design.get("business_review") not in ("auto", "required", "off"):
+        fail(f"Metadata thiết kế không hợp lệ: {path}")
+    return {key: design[key] for key in ("business_review", "human_approval", "promoted_at") if key in design}
 
 
-def update_design(ver_dir: Path, **fields) -> None:
-    design = load_design(ver_dir)
-    if design is not None:
-        design.update(fields)
-        (ver_dir / DESIGN_FILE).write_text(json.dumps(design, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def business_review_policy(design: dict | None, pd: Path) -> tuple[bool, str]:
-    mode = (design or {}).get("business_review", "auto")
+def business_review_policy(entry: dict, pd: Path) -> tuple[bool, str]:
+    mode = entry.get("business_review", "auto")
     if mode == "off":
-        return False, "màn hình không cần review nghiệp vụ (design.json)"
+        return False, "màn hình không cần review nghiệp vụ"
     if mode == "required" or business_pack_path(pd).is_file():
         return True, "màn hình cần review nghiệp vụ"
     return False, "dự án chưa có BUSINESS-REVIEW.md"
@@ -1340,7 +1328,8 @@ def cmd_review_prep(args: argparse.Namespace) -> None:
     vinfo = next((v for v in meta.get("versions", []) if v.get("version") == ver), {})
     pd = project_dir_for(proj, args.project_path, required=False)
     biz_pack = business_pack_path(pd)
-    needs_business, business_note = business_review_policy(load_design(ver_dir), pd)
+    entry = legacy_design_fields(ver_dir) | vinfo
+    needs_business, business_note = business_review_policy(entry, pd)
     tiers = ["core", "business"] if args.tier == "both" else [args.tier]
     if "business" in tiers:
         if not needs_business or not biz_pack.is_file():
@@ -1480,8 +1469,8 @@ def review_state(proj: str, pd: Path, feat: str, ver: str) -> dict:
     rdir = reviews_dir_for(proj, feat, ver)
     entry = version_entry(feature_meta(proj, feat), ver) or {}
     ver_dir = PROTOTYPES_DIR / proj / feat / ver
-    design = load_design(ver_dir)
-    needs_business, business_note = business_review_policy(design, pd)
+    entry = legacy_design_fields(ver_dir) | entry
+    needs_business, business_note = business_review_policy(entry, pd)
     st: dict = {"packet": (rdir / "packet.md").is_file(), "human": (rdir / "human.md").is_file(),
                 "brief": brief_path_for(proj, feat, ver).is_file(), "core": None, "business": None,
                 "rev": version_rev(entry), "sealed": bool(entry.get("sealed")), "legacy": "rev" not in entry,
@@ -1489,7 +1478,7 @@ def review_state(proj: str, pd: Path, feat: str, ver: str) -> dict:
                 "needs_business": needs_business, "business_note": business_note}
     open_items = []
     for t in ("core", "business"):
-        if t == "business" and (design or {}).get("business_review") == "off":
+        if t == "business" and entry.get("business_review") == "off":
             continue
         lr = latest_report(rdir, t)
         if lr:
@@ -1503,7 +1492,7 @@ def review_state(proj: str, pd: Path, feat: str, ver: str) -> dict:
     blocked = any(i["sev"] == "BLOCKER" for i in open_items) or \
         any(x and x["verdict"] == "BLOCKER" and x["counts"]["BLOCKER"] == 0 for x in (t1, t2))
     st["blocked"] = blocked
-    st["human_approved"] = human_approval_current(entry, design, ver_dir)
+    st["human_approved"] = human_approval_current(entry, ver_dir)
     st["ready_for_human"] = st["human_approved"] or (
         bool(t1) and (bool(t2) or not needs_business) and not blocked and not open_items and not st["stale"])
     return st
@@ -1658,10 +1647,9 @@ def cmd_brief(args: argparse.Namespace) -> None:
 
 def review_gate_warnings(proj: str, feat: str, ver: str, pd: Path) -> list[str]:
     ver_dir = PROTOTYPES_DIR / proj / feat / ver
-    entry = version_entry(feature_meta(proj, feat), ver) or {}
-    design = load_design(ver_dir)
-    if (design if design is not None else entry).get("human_approval"):
-        if human_approval_current(entry, design, ver_dir):
+    entry = legacy_design_fields(ver_dir) | (version_entry(feature_meta(proj, feat), ver) or {})
+    if entry.get("human_approval"):
+        if human_approval_current(entry, ver_dir):
             return []
         return ["bản hiện tại đã đổi kể từ khi người duyệt xác nhận chốt"]
     st = review_state(proj, pd, feat, ver)
@@ -1923,13 +1911,13 @@ def version_ui_hash(ver_dir: Path) -> str:
     """Băm phần giao diện của version (html/css/js/json/ảnh/font); bỏ *.md (REVISIONS.md…) để ghi chú không làm guide 'lỗi thời'."""
     h = hashlib.sha256()
     for f in sorted(x for x in ver_dir.rglob("*") if x.is_file()
-                    and x.suffix.lower() in GUIDE_HASH_SUFFIX and x != ver_dir / DESIGN_FILE):
+                    and x.suffix.lower() in GUIDE_HASH_SUFFIX and x != ver_dir / LEGACY_DESIGN_FILE):
         h.update(str(f.relative_to(ver_dir)).encode("utf-8") + b"\0" + f.read_bytes() + b"\0")
     return h.hexdigest()[:16]
 
 
-def human_approval_current(entry: dict, design: dict | None, ver_dir: Path) -> bool:
-    approval = (design if design is not None else entry).get("human_approval")
+def human_approval_current(entry: dict, ver_dir: Path) -> bool:
+    approval = entry.get("human_approval")
     return bool(entry.get("sealed") and isinstance(approval, dict)
                 and approval.get("by") and approval.get("result") and approval.get("at")
                 and approval.get("rev") == version_rev(entry)
@@ -2110,10 +2098,11 @@ def cmd_seal(args: argparse.Namespace) -> None:
         fail(f"{ver} đã khóa lúc {entry.get('sealed_at', '?')}.")
     if not args.by.strip():
         fail("Cần --by <tên người cho qua> — máy không tự khóa.")
+    for key, value in legacy_design_fields(ver_dir).items():
+        entry.setdefault(key, value)
     if human_result:
         if args.accept or args.assume:
             fail("Dùng --human-review để xác nhận chốt trực tiếp. Dùng --accept/--assume trong luồng review máy.")
-        design = load_design(ver_dir)
         rev = version_rev(entry)
         now = now_iso()
         approval = {"by": args.by.strip(), "at": now, "rev": rev,
@@ -2122,11 +2111,8 @@ def cmd_seal(args: argparse.Namespace) -> None:
             tag = snapshot_rev(proj, feat, ver, rev)
             entry.update(rev=rev, sealed=True, sealed_at=now, sealed_by=args.by.strip())
             append_revisions(ver_dir, proj, feat, ver, f"## 🔒 Khóa rev{rev} — {today_str()} — bởi {args.by.strip()}\n- Snapshot: git tag `{tag}`\n")
-        if design is None:
-            entry["human_approval"] = approval
+        entry["human_approval"] = approval
         save_feature_meta(proj, feat, meta)
-        update_design(ver_dir, status="promoted" if meta.get("approved_version") == ver else "sealed",
-                      human_approval=approval)
         build_manifest()
         print(f"[OK] Đã ghi xác nhận chốt {proj}/{feat}/{ver} rev{rev} của {args.by.strip()}. Có thể chạy `proto promote`.")
         return
@@ -2175,7 +2161,6 @@ def cmd_seal(args: argparse.Namespace) -> None:
             entry.setdefault("accepted", []).append({"id": i, "sev": open_ids[i]["sev"], "kind": kind,
                                                      "reason": args.reason.strip(), "at": now})
     save_feature_meta(proj, feat, meta)
-    update_design(ver_dir, status="sealed")
     lines = [f"## 🔒 Khóa rev{rev} — {today_str()} — bởi {args.by.strip()}", f"- Snapshot: git tag `{tag}`"]
     if accept:
         lines.append(f"- Chấp nhận có chủ đích: {', '.join(accept)}")

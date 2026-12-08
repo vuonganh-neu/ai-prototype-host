@@ -88,7 +88,7 @@ mockup/
 - `proto seal` **chặn** khi thiếu báo cáo, báo cáo lỗi thời, hoặc còn BLOCKER/MAJOR mà người chưa `--accept`/`--assume` kèm `--reason`. Thiếu/lỗi thời review không cho qua bằng cờ nào.
 - `proto revise` **chặn** khi version đã khóa, chưa có báo cáo review, không có `--fixes`, hoặc vượt rev (§9.2).
 - `proto new` cảnh báo khi version trước đã review mà chưa có brief, và in đường dẫn brief để đọc trước khi design.
-- Chọn `proto new … --business-review off` ngay đầu phiên cho màn hình chung như đăng nhập. `design.json` là nguồn cấu hình của `review-prep`, `seal` và `promote`. `required` bắt buộc Tầng 2 trong luồng máy, `auto` áp dụng khi dự án có `BUSINESS-REVIEW.md`. Phiên bản cũ mặc định theo `auto`.
+- Chọn `proto new … --business-review off` ngay đầu phiên cho màn hình chung như đăng nhập. `review-prep`, `seal` và `promote` đọc cấu hình của phiên bản trong `meta.json`. `required` bắt buộc Tầng 2 trong luồng máy, `auto` áp dụng khi dự án có `BUSINESS-REVIEW.md`. Phiên bản cũ mặc định theo `auto`.
 
 ## 7. Học từ thực hành của designer chuyên nghiệp (đã nhúng vào rubric)
 | Thực hành | Áp dụng ở đâu |
