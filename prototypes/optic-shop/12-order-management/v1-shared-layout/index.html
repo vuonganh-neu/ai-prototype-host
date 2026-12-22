@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý đơn hàng · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Quản lý đơn hàng">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">Quản lý Đơn hàng &amp; Thanh toán</h1>
+                <p class="page-sub">Hỗ trợ đặt cọc, thu nhiều đợt, thanh toán tách phương thức và hoàn tiền có duyệt OWNER_ADMIN.</p>
+              </div>
+            </div>
+            <div class="crud-toolbar">
+              <div class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input class="input" placeholder="Tìm mã đơn, tên khách, SĐT..." value="">
+              </div>
+              <div class="pill-group">
+                <button type="button" class="pill active">Tất cả</button>
+                <button type="button" class="pill">Đã xác nhận</button>
+                <button type="button" class="pill">Chờ nhập hàng</button>
+                <button type="button" class="pill">Hoàn tất</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mã đơn</th>
+                      <th>Ngày tạo</th>
+                      <th>Khách hàng</th>
+                      <th class="num">Tổng tiền</th>
+                      <th class="num">Đã thu</th>
+                      <th class="num">Còn lại</th>
+                      <th>Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable">
+                      <td class="mono">
+                        <strong>ORD-2611-001</strong>
+                      </td>
+                      <td class="mono muted-xs">2026-11-18 10:15</td>
+                      <td>
+                        <strong>Nguyễn Minh Anh</strong>
+                        <div class="muted-xs">
+                          2 sản phẩm
+                        </div>
+                      </td>
+                      <td class="num mono">2.950.000đ</td>
+                      <td class="num mono" style="color: var(--ok-text);">1.500.000đ</td>
+                      <td class="num mono">1.450.000đ</td>
+                      <td>
+                        <span class="badge badge-info">Đã xác nhận</span>
+                      </td>
+                    </tr>
+                    <tr class="clickable">
+                      <td class="mono">
+                        <strong>ORD-2611-002</strong>
+                      </td>
+                      <td class="mono muted-xs">2026-11-17 15:40</td>
+                      <td>
+                        <strong>Trần Quốc Bảo</strong>
+                        <div class="muted-xs">
+                          2 sản phẩm
+                        </div>
+                      </td>
+                      <td class="num mono">2.130.000đ</td>
+                      <td class="num mono" style="color: var(--ok-text);">1.000.000đ</td>
+                      <td class="num mono">1.130.000đ</td>
+                      <td>
+                        <span class="badge badge-info">Đã xác nhận</span>
+                      </td>
+                    </tr>
+                    <tr class="clickable">
+                      <td class="mono">
+                        <strong>ORD-2611-003</strong>
+                      </td>
+                      <td class="mono muted-xs">2026-11-16 11:05</td>
+                      <td>
+                        <strong>Bùi Thị Lan</strong>
+                        <div class="muted-xs">
+                          2 sản phẩm
+                        </div>
+                      </td>
+                      <td class="num mono">2.300.000đ</td>
+                      <td class="num mono" style="color: var(--ok-text);">2.300.000đ</td>
+                      <td class="num mono">0đ</td>
+                      <td>
+                        <span class="badge badge-ok">Hoàn tất</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="pagination-bar">
+                <span> Hiển thị <strong>1–3</strong> / <strong>3</strong> bản ghi </span>
+                <div class="page-btns">
+                  <button class="page-btn" type="button" disabled="">‹</button>
+                  <button type="button" class="page-btn active">1</button>
+                  <button class="page-btn" type="button" disabled="">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <div data-part="footer">
+        </div>
+      </div>
+    </div>
+    <template id="order-0">
+      <aside class="side-drawer" role="dialog" aria-modal="true" aria-label="ORD-2611-001">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-eyebrow">
+              CHI TIẾT ĐƠN HÀNG &amp; GIAO DỊCH THANH TOÁN
+            </div>
+            <h2 class="drawer-title">ORD-2611-001</h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+        </div>
+        <div class="drawer-body">
+          <div class="kv-list" style="margin-bottom: 16px;">
+            <div class="kv-k">
+              Khách hàng
+            </div>
+            <div class="kv-v">
+              Nguyễn Minh Anh
+            </div>
+            <div class="kv-k">
+              Trạng thái
+            </div>
+            <div class="kv-v">
+              <span class="badge badge-info">Đã xác nhận</span>
+            </div>
+            <div class="kv-k">
+              Tổng tiền
+            </div>
+            <div class="kv-v mono">
+              2.950.000đ (Giảm 150.000đ)
+            </div>
+            <div class="kv-k">
+              Đã thu / Công nợ
+            </div>
+            <div class="kv-v mono">
+              1.500.000đ / 1.450.000đ
+            </div>
+          </div>
+          <h4 style="margin: 14px 0px 8px;">Danh sách sản phẩm</h4>
+          <table class="data-table" style="border: 1px solid var(--border-subtle); border-radius: 8px;">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th class="num">SL</th>
+                <th class="num">Thành tiền</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div>
+                    Gọng Titanium Nhật Bản dáng tròn mảnh
+                  </div>
+                </td>
+                <td class="num mono">1</td>
+                <td class="num mono">1.450.000đ</td>
+              </tr>
+              <tr>
+                <td>
+                  <div>
+                    Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                  </div>
+                </td>
+                <td class="num mono">1</td>
+                <td class="num mono">1.650.000đ</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4 style="margin: 16px 0px 8px;">Lịch sử thanh toán (Independent Transactions)</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
+              <div>
+                <strong>Đặt cọc</strong> · Chuyển khoản
+                <div class="muted-xs">
+                  2026-11-18 10:18 · Xác nhận: Thu ngân Lan
+                </div>
+              </div>
+              <strong class="mono">1.500.000đ</strong>
+            </div>
+          </div>
+          <div class="card" style="background: var(--bg-subtle);">
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
+              <h4 style="margin: 0px;">Ghi nhận thanh toán / Hoàn tiền</h4>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Loại giao dịch</label>
+                  <select class="select">
+                    <option value="DEPOSIT">Đặt cọc</option>
+                    <option value="PARTIAL">Thu thêm</option>
+                    <option value="FINAL" selected="">Tất toán</option>
+                    <option value="REFUND">Hoàn tiền (chỉ Chủ cửa hàng)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Phương thức</label>
+                  <select class="select">
+                    <option value="CASH" selected="">Tiền mặt</option>
+                    <option value="BANK_TRANSFER">Chuyển khoản</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Số tiền (VNĐ)</label>
+                <input type="number" min="0" step="50000" class="input mono" value="1450000">
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-testid="payment-submit-btn">Ghi nhận giao dịch</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </template>
+    <template id="order-1">
+      <aside class="side-drawer" role="dialog" aria-modal="true" aria-label="ORD-2611-002">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-eyebrow">
+              CHI TIẾT ĐƠN HÀNG &amp; GIAO DỊCH THANH TOÁN
+            </div>
+            <h2 class="drawer-title">ORD-2611-002</h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+        </div>
+        <div class="drawer-body">
+          <div class="kv-list" style="margin-bottom: 16px;">
+            <div class="kv-k">
+              Khách hàng
+            </div>
+            <div class="kv-v">
+              Trần Quốc Bảo
+            </div>
+            <div class="kv-k">
+              Trạng thái
+            </div>
+            <div class="kv-v">
+              <span class="badge badge-info">Đã xác nhận</span>
+            </div>
+            <div class="kv-k">
+              Tổng tiền
+            </div>
+            <div class="kv-v mono">
+              2.130.000đ (Giảm 0đ)
+            </div>
+            <div class="kv-k">
+              Đã thu / Công nợ
+            </div>
+            <div class="kv-v mono">
+              1.000.000đ / 1.130.000đ
+            </div>
+          </div>
+          <h4 style="margin: 14px 0px 8px;">Danh sách sản phẩm</h4>
+          <table class="data-table" style="border: 1px solid var(--border-subtle); border-radius: 8px;">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th class="num">SL</th>
+                <th class="num">Thành tiền</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div>
+                    Gọng Acetate đồi mồi dáng vuông cổ điển
+                  </div>
+                </td>
+                <td class="num mono">1</td>
+                <td class="num mono">980.000đ</td>
+              </tr>
+              <tr>
+                <td>
+                  <div>
+                    Phôi tròng Chemi U6 1.67 siêu mỏng
+                  </div>
+                </td>
+                <td class="num mono">1</td>
+                <td class="num mono">1.150.000đ</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4 style="margin: 16px 0px 8px;">Lịch sử thanh toán (Independent Transactions)</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
+              <div>
+                <strong>Đặt cọc</strong> · Tiền mặt
+                <div class="muted-xs">
+                  2026-11-17 15:42 · Xác nhận: Chủ cửa hàng
+                </div>
+              </div>
+              <strong class="mono">1.000.000đ</strong>
+            </div>
+          </div>
+          <div class="card" style="background: var(--bg-subtle);">
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
+              <h4 style="margin: 0px;">Ghi nhận thanh toán / Hoàn tiền</h4>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Loại giao dịch</label>
+                  <select class="select">
+                    <option value="DEPOSIT">Đặt cọc</option>
+                    <option value="PARTIAL">Thu thêm</option>
+                    <option value="FINAL" selected="">Tất toán</option>
+                    <option value="REFUND">Hoàn tiền (chỉ Chủ cửa hàng)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Phương thức</label>
+                  <select class="select">
+                    <option value="CASH" selected="">Tiền mặt</option>
+                    <option value="BANK_TRANSFER">Chuyển khoản</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Số tiền (VNĐ)</label>
+                <input type="number" min="0" step="50000" class="input mono" value="1130000">
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-testid="payment-submit-btn">Ghi nhận giao dịch</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </template>
+    <template id="order-2">
+      <aside class="side-drawer" role="dialog" aria-modal="true" aria-label="ORD-2611-003">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-eyebrow">
+              CHI TIẾT ĐƠN HÀNG &amp; GIAO DỊCH THANH TOÁN
+            </div>
+            <h2 class="drawer-title">ORD-2611-003</h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+        </div>
+        <div class="drawer-body">
+          <div class="kv-list" style="margin-bottom: 16px;">
+            <div class="kv-k">
+              Khách hàng
+            </div>
+            <div class="kv-v">
+              Bùi Thị Lan
+            </div>
+            <div class="kv-k">
+              Trạng thái
+            </div>
+            <div class="kv-v">
+              <span class="badge badge-ok">Hoàn tất</span>
+            </div>
+            <div class="kv-k">
+              Tổng tiền
+            </div>
+            <div class="kv-v mono">
+              2.300.000đ (Giảm 0đ)
+            </div>
+            <div class="kv-k">
+              Đã thu / Công nợ
+            </div>
+            <div class="kv-v mono">
+              2.300.000đ / 0đ
+            </div>
+          </div>
+          <h4 style="margin: 14px 0px 8px;">Danh sách sản phẩm</h4>
+          <table class="data-table" style="border: 1px solid var(--border-subtle); border-radius: 8px;">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th class="num">SL</th>
+                <th class="num">Thành tiền</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div>
+                    Gọng thể thao ôm mặt chống trượt
+                  </div>
+                </td>
+                <td class="num mono">1</td>
+                <td class="num mono">650.000đ</td>
+              </tr>
+              <tr>
+                <td>
+                  <div>
+                    Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                  </div>
+                </td>
+                <td class="num mono">1</td>
+                <td class="num mono">1.650.000đ</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4 style="margin: 16px 0px 8px;">Lịch sử thanh toán (Independent Transactions)</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
+              <div>
+                <strong>Đặt cọc</strong> · Tiền mặt
+                <div class="muted-xs">
+                  2026-11-16 11:08 · Xác nhận: Thu ngân Lan
+                </div>
+              </div>
+              <strong class="mono">1.000.000đ</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
+              <div>
+                <strong>Tất toán</strong> · Chuyển khoản
+                <div class="muted-xs">
+                  2026-11-17 17:20 · Xác nhận: Thu ngân Lan
+                </div>
+              </div>
+              <strong class="mono">1.300.000đ</strong>
+            </div>
+          </div>
+          <div class="card" style="background: var(--bg-subtle);">
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
+              <h4 style="margin: 0px;">Ghi nhận thanh toán / Hoàn tiền</h4>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Loại giao dịch</label>
+                  <select class="select">
+                    <option value="DEPOSIT">Đặt cọc</option>
+                    <option value="PARTIAL">Thu thêm</option>
+                    <option value="FINAL">Tất toán</option>
+                    <option value="REFUND" selected="">Hoàn tiền (chỉ Chủ cửa hàng)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Phương thức</label>
+                  <select class="select">
+                    <option value="CASH" selected="">Tiền mặt</option>
+                    <option value="BANK_TRANSFER">Chuyển khoản</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Số tiền (VNĐ)</label>
+                <input type="number" min="0" step="50000" class="input mono" value="0">
+              </div>
+              <div class="field">
+                <label>Lý do hoàn tiền (bắt buộc)</label>
+                <input type="text" class="input" placeholder="VD: Khách đổi mẫu / Thu thừa tiền..." data-testid="payment-reason-input" value="">
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-testid="payment-submit-btn">Ghi nhận giao dịch</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </template>
+  </body>
+</html>
