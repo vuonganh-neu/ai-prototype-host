@@ -32,6 +32,40 @@ Hệ thống này là kho mockup dùng chung (đường dẫn ổn định `~/.c
    - Lý do: người duyệt tập trung vào nội dung nên dễ chấp thuận luôn thay đổi nhỏ ở khung; khi triển khai thật, thay đổi đó sẽ bị áp dụng dù không ai chủ ý. Tầng 1 sẽ kiểm điều này.
 ---
 
+## Kiến trúc bắt buộc khi thiết kế màn hình
+
+**Chọn khung trước khi vẽ.** Đọc `docs/02-mockups/architecture.md`, `00-layout/README.md` nếu có và mở một màn đã duyệt cùng nhóm người dùng. Xác định khung nhân viên, website công khai hoặc đăng nhập, các thành phần cần gắn, đường dẫn và hành vi ở khung hẹp. Dự án mới dùng cách tổ chức dưới đây với nhận diện riêng. Dự án cũ cần kiểm tra cách mở, cấu trúc và khác biệt trước khi áp dụng cho phiên bản mới. Giữ nguyên các bản lịch sử.
+
+```text
+prototypes/<project>/
+  00-layout/<layout-version>/
+    tokens.css  shell.css  base.css  mockup.js
+    components/  menu/  header/  footer/  portal-menu/  proto-bar/
+  <mã>-<tên-màn>/
+    meta.json
+    <version>/
+      index.html  styles.css  app.js  ui-behavior.md
+      data.js  images/                 # khi có dữ liệu và media mẫu
+      product-list/  editor/  preview/ # ví dụ màn nhiều vùng
+```
+
+### Khung chung của từng dự án
+
+- Dùng chung token, bố cục trang, điều hướng, kiểu nút, form, bảng, modal, drawer và thông báo. Chỉ thêm thành phần thực sự cần. Ở optic-shop, lấy CSS đã hợp nhất theo frontend đã duyệt làm mốc. Các vòng sau kế thừa bản thiết kế hiện hành, bổ sung phần mới rồi cập nhật frontend sau khi chốt. Tránh giữ hai bộ CSS song song.
+- Gắn các phần qua `data-part` và chọn biến thể qua `data-surface` hoặc `data-variant` theo kit. Dùng `mockup.js` chung để nạp các phần. Đặt chọn ca mẫu, mô phỏng lỗi và Reset trong `proto-bar`, tách khỏi điều khiển ứng dụng. Nạp CSS theo thứ tự của kit, từ token, khung, phần dùng chung đến thanh demo và CSS riêng của màn cuối cùng. Chỉ viết CSS cho khác biệt có chủ đích.
+- Khóa đường dẫn khung theo phiên bản. Khi thay đổi khung, tạo phiên bản khung mới và kiểm tra các màn chịu ảnh hưởng. Trong Hub dùng `../../00-layout/<layout-version>/` và `../../<feature>/<version>/index.html`. Tại dự án dùng `../00-layout/` và `../<feature>/index.html`. Kiểm tra đường dẫn cả trong phần HTML nạp động, JS, CSS và Markdown.
+
+### Chia màn hình và thành phần
+
+- Giữ mã thư mục ổn định cho từng màn có điểm vào và mục tiêu thao tác riêng. Mỗi màn thử được độc lập bằng dữ liệu cục bộ. Tab, bước, hộp thoại hoặc vùng xem trước cùng thao tác trên một bản nháp thuộc cùng màn. Màn đơn giản dùng một bộ HTML, CSS và JS.
+- Với màn lớn, giữ một `index.html` và tách từng vùng thành thư mục con có HTML, CSS, JS tương ứng. Màn 01 dùng `product-list/`, `editor/specs/`, `editor/media/`, `editor/web-description/` và `preview/`. Khai báo điểm gắn bằng `data-section`, nạp qua HTTP. Trạng thái bản nháp, chuyển tab, lưu và hủy nằm ở cấp editor. Chỉ sửa module của vùng bị tác động cùng những nơi đọc kết quả của nó.
+- Các vùng liên quan giữa hai màn phải khớp về thứ tự, bố cục, nhãn, định dạng và trạng thái hiển thị. Ví dụ khi thay đổi ảnh biến thể ở 01, đối chiếu phần xem trước với chi tiết sản phẩm 21. Dùng chung thành phần hiển thị khi phù hợp. Cho phép từng màn tự kích hoạt ca trống, lỗi, thành công bằng dữ liệu riêng.
+- HTML chứa cấu trúc và `<template>` cho phần lặp, điều kiện, SVG và nội dung có định dạng. JS nhận sự kiện, cập nhật trạng thái, gọi `Mockup.clone()` và `Mockup.bind()` hoặc `textContent`. Không dựng HTML bằng chuỗi trong JS. Giữ `data-testid` đã có. Đặt dữ liệu mẫu trong `data.js`, media ở `images/` của từng màn, có thể trùng nhau. Chỉ chia sẻ tài nguyên toàn dự án như logo, favicon, nền chung.
+
+### Theo dõi hành vi qua phiên bản
+
+Dùng [màn 01 nhiều tab](../prototypes/optic-shop/01-catalog-media-editor/v5-shared-layout/ui-behavior.md) và [màn 07 ngắn](../prototypes/optic-shop/07-staff-login/v1-shared-layout/ui-behavior.md) làm mẫu. Giữ mã trạng thái còn đúng. Khi đổi thao tác xóa ảnh ở S1b, kiểm tra cả S2 và đường mở nhanh nếu xóa ảnh cuối làm đổi phần xem trước. So sánh hai tệp đầy đủ, ghi lý do trong ghi chú phiên bản. Phân biệt danh sách cần thử với kết quả đã kiểm tra. Trước khi khóa, mở qua HTTP, thử các nhánh bị ảnh hưởng và kiểm tra đường dẫn tới thư mục con, hình ảnh và khung. Milestone dẫn tới tài liệu đã chốt, bổ sung ràng buộc tích hợp và khác biệt đã duyệt.
+
 ## 2. Quy trình 5 Bước Khi Thiết kế Mockup Mới
 
 ### Bước 1: Đọc Ngữ cảnh Dự án & Phân loại Ma trận (Domain × Persona)
@@ -73,6 +107,9 @@ Hệ thống này là kho mockup dùng chung (đường dẫn ổn định `~/.c
 
 ### Bước 4: Xây dựng Giao diện HTML/CSS/JS Tương tác Cao & Publish
 - Viết code vào `<kho-mockup>/prototypes/<project>/<feature>/<version>/index.html` (cùng `styles.css`, `app.js` với **đường dẫn tương đối `./`**).
+- **Đầu ra theo từng phiên bản** gồm giao diện và một `ui-behavior.md` đầy đủ cho cả màn hình. `proto new` tạo từ [mẫu](../templates/ui-behavior.template.md) hoặc kế thừa tài liệu của phiên bản liền trước. Khi dùng phương án nền khác, lấy tài liệu từ đúng phương án đó. Giữ phần còn đúng, sửa các mục bị ảnh hưởng ngay trong vòng thiết kế, kể cả khi hiệu chỉnh rev. Đọc riêng từng bản phải hiểu được toàn bộ màn hình.
+- Viết theo góc nhìn người thử. Ghi cách vào nhanh, dữ liệu mẫu, thao tác, kết quả quan sát được, cách trở về và đặt lại. Bao quát lỗi nhập liệu, trống, thành công, quyền, màn hẹp, bàn phím và giới hạn mô phỏng khi có. Thử được từng ca tại chỗ, không yêu cầu biết frontend hoặc dữ liệu liên màn. Trước review đối chiếu với giao diện, bỏ hướng dẫn mẫu. Không tạo `SPEC-NOTES.draft.md`. Đưa lý do chọn vào ghi chú phiên bản và giữ quyết định nghiệp vụ riêng trong dự án.
+- Áp dụng mục **Kiến trúc bắt buộc khi thiết kế màn hình** ở trên trước khi tạo hoặc tách vùng giao diện.
 - Sau khi hoàn thiện, xuất bản lên GitHub Pages bằng 1 lệnh:
   ```bash
   ~/.config/mockup/root/bin/proto publish -m "feat(<project>): add <feature> <version>"
@@ -99,6 +136,9 @@ Reviewer là **phiên khác** (không phải phiên vừa vẽ), nên đừng t�
      --to "<đường-dẫn-tuyệt-đối-tới-dự-án>" \
      --notes "<Ghi chú lý do chọn và lưu ý khi code thật>"
    ```
+   **Khi dự án đã có giao diện đã duyệt** và người dùng chỉ yêu cầu cập nhật phiên bản, dùng `proto promote <project> <feature> <version> --metadata-only --to <worktree>`. Lệnh đối chiếu bản khóa với tệp hiện có, cập nhật thông tin chốt và liên kết Hub, giữ nội dung SPEC đã biên tập. Nếu chưa có SPEC, chỉ tạo phần thông tin phiên bản. Nếu phát hiện khác biệt, dừng để đối chiếu. Không tự chuyển sang chế độ sao chép toàn bộ.
+
+   **Khi bàn giao đầy đủ**, đối chiếu ghi chú đã biên tập ở dự án và khung dùng chung. Lệnh thay thư mục đích và sinh lại `SPEC-NOTES.md`. Giữ lại các quyết định còn giá trị, không đưa tài liệu nội bộ lên Hub. Tài liệu hành vi đi theo đúng phiên bản đã khóa, không viết lại khi chốt. Draft lịch sử chỉ ở kho mockup.
    Lệnh này sẽ đánh dấu `approved` trên Hub và chép bản sạch sẽ vào `<project>/docs/02-mockups/<feature-slug>/`.
    Nếu dự án khai báo `docs/02-mockups/handoff.json` ánh xạ mã phase sang tên branch Git, `--to` phải là worktree của branch đó. Ví dụ `{"P05": "phase/demo-p05-mockups"}`. `proto status --project <project> --phase <Pxx>` đối chiếu bản đã duyệt với tệp bàn giao. `proto next` báo đích sai hoặc bước bàn giao còn thiếu và in lệnh với `--to` đúng. Với dự án nằm ngoài thư mục cha của kho mockup, truyền đường dẫn checkout qua `--project-path` khi gọi `status` hoặc `next`.
 2. **Khi rút ra bài học UI/UX mới từ phản hồi của người dùng** — chọn **đúng MỘT phạm vi** (chỉ bài học UI/UX *tổng quát*; kiến thức nghiệp vụ chuyên ngành → `BUSINESS-REVIEW.md` của dự án, không vào kho này):

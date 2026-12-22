@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T14:58:09+07:00",
+  "updated_at": "2026-12-22T12:05:26+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -516,7 +516,7 @@
           "title": "Thêm/sửa sản phẩm",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v4-locked-type-frontend-parity",
+          "approved_version": "v5-shared-layout",
           "phases": [
             "P01D",
             "P05"
@@ -621,6 +621,21 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v5-shared-layout",
+              "created_at": "2026-12-22T11:44:26+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Quản lý sản phẩm, ảnh và mô tả Website từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
@@ -629,7 +644,7 @@
           "title": "Đo mắt và Toa kính",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v5-header-parity-customer-combobox",
+          "approved_version": "v6-shared-layout",
           "phases": [
             "P01D",
             "P05"
@@ -749,6 +764,21 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v6-shared-layout",
+              "created_at": "2026-12-22T11:44:26+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Đo mắt và toa kính từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
@@ -757,7 +787,7 @@
           "title": "Kho hàng và giao dịch kho",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v2-drawer-print-pager",
+          "approved_version": "v3-shared-layout",
           "phases": [
             "P05"
           ],
@@ -791,6 +821,21 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v3-shared-layout",
+              "created_at": "2026-12-22T11:44:26+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Kho hàng và giao dịch kho từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
@@ -799,7 +844,7 @@
           "title": "Sản xuất Lab và QC",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v1-kanban-table-gates",
+          "approved_version": "v2-shared-layout",
           "phases": [
             "P05"
           ],
@@ -818,6 +863,21 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v2-shared-layout",
+              "created_at": "2026-12-22T11:44:26+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Sản xuất Lab và kiểm tra QC từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
@@ -826,7 +886,7 @@
           "title": "Đăng nhập khách hàng (OTP)",
           "domain": "02-management-saas",
           "persona": "consumer-reader",
-          "approved_version": "v1-phone-otp",
+          "approved_version": "v2-shared-layout",
           "phases": [
             "P05"
           ],
@@ -845,6 +905,21 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v2-shared-layout",
+              "created_at": "2026-12-22T11:44:26+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Đăng nhập khách hàng bằng mã OTP từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
@@ -853,7 +928,7 @@
           "title": "Tra cứu đơn và Sổ kính",
           "domain": "02-management-saas",
           "persona": "consumer-reader",
-          "approved_version": "v2-split-screens",
+          "approved_version": "v3-shared-layout",
           "phases": [
             "P05"
           ],
@@ -879,6 +954,521 @@
               "phase": "P05",
               "stage": "phase",
               "notes": "Bỏ thanh tab Đơn hàng/Sổ kính: mỗi mục menu (Tra cứu đơn / Lab, Sổ Kính cá nhân) là một màn hình riêng. Header giữ cố định vùng tài khoản: đăng xuất hiện nút Đăng nhập, Đặt lịch đo mắt không bị dịch chỗ.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v3-shared-layout",
+              "created_at": "2026-12-22T11:44:26+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Tra cứu đơn và Sổ Kính cá nhân từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "07-staff-login",
+          "title": "Đăng nhập nhân viên",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Đăng nhập nhân viên từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "08-admin-shell",
+          "title": "Khung quản trị",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Khung quản trị từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "09-store-dashboard",
+          "title": "Tổng quan cửa hàng",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Tổng quan cửa hàng từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "10-pos-sales",
+          "title": "Bán hàng POS",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Bán hàng POS từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "11-budget-planner",
+          "title": "Tư vấn ngân sách tại quầy",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Tư vấn ngân sách tại quầy từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "12-order-management",
+          "title": "Quản lý đơn hàng và thanh toán",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Quản lý đơn hàng và thanh toán từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "13-customer-list",
+          "title": "Danh sách khách hàng",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Danh sách khách hàng từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "14-customer-profile-360",
+          "title": "Hồ sơ khách hàng 360°",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Hồ sơ khách hàng 360° từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "15-appointments-requests",
+          "title": "Lịch hẹn và yêu cầu từ website",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Lịch hẹn và yêu cầu từ website từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "16-warranty-service",
+          "title": "Bảo hành và dịch vụ",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Bảo hành và dịch vụ từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "17-crm-zalo-automation",
+          "title": "Chăm sóc tự động và nhật ký Zalo",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Chăm sóc tự động và nhật ký Zalo từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "18-website-cms",
+          "title": "Biên tập trang giới thiệu và chính sách",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Biên tập trang giới thiệu và chính sách từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "19-system-settings",
+          "title": "Cài đặt cửa hàng, nhân viên và phân quyền",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Cài đặt cửa hàng, nhân viên và phân quyền từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "20-public-storefront",
+          "title": "Cửa hàng trực tuyến",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:27+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Cửa hàng trực tuyến từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "21-public-product-detail",
+          "title": "Chi tiết sản phẩm",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:28+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Chi tiết sản phẩm từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "22-public-budget-planner",
+          "title": "Tư vấn ngân sách trực tuyến",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:28+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Tư vấn ngân sách trực tuyến từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "23-virtual-try-on",
+          "title": "Phòng thử kính ảo",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:28+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Phòng thử kính ảo từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "24-public-booking",
+          "title": "Đặt lịch và hỏi mua",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:28+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Đặt lịch và hỏi mua từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "25-public-order-tracker",
+          "title": "Tra cứu đơn hàng và lịch hẹn",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:28+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Tra cứu đơn hàng và lịch hẹn từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "26-public-cms-page",
+          "title": "Trang giới thiệu và chính sách",
+          "domain": "02-management-saas",
+          "persona": "consumer-reader",
+          "approved_version": "v1-shared-layout",
+          "phases": [],
+          "versions": [
+            {
+              "version": "v1-shared-layout",
+              "created_at": "2026-12-22T11:44:28+07:00",
+              "phase": "",
+              "stage": "",
+              "notes": "Đồng bộ Trang giới thiệu và chính sách từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
               "rev": 1,
               "sealed": true,
               "review": {

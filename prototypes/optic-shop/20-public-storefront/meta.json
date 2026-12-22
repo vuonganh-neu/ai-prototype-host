@@ -1,0 +1,35 @@
+{
+  "project": "optic-shop",
+  "slug": "20-public-storefront",
+  "title": "Cửa hàng trực tuyến",
+  "domain": "02-management-saas",
+  "persona": "consumer-reader",
+  "approved_version": "v1-shared-layout",
+  "versions": [
+    {
+      "version": "v1-shared-layout",
+      "created_at": "2026-12-22T11:44:27+07:00",
+      "phase": "",
+      "stage": "",
+      "notes": "Đồng bộ Cửa hàng trực tuyến từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "behavior_required": true,
+      "layout_hash": "9b05b0d07c78f0a0",
+      "behavior_hash": "1f3d3310c2191a2b67b01cc19de22313fca4912b0d8601b0f320f02399768376",
+      "sealed_at": "2026-12-22T11:45:52+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-22T11:45:52+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã chốt cấu trúc mockup optic-shop 4635dcf và đồng ý khóa phiên bản đồng bộ. Chưa bàn giao về dự án.",
+        "ui_hash": "9a079e4d839d15a8"
+      },
+      "metadata_only": true,
+      "promoted_at": "2026-12-22T12:05:26+07:00"
+    }
+  ],
+  "promoted_at": "2026-12-22T12:05:26+07:00"
+}

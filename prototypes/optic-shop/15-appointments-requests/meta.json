@@ -1,0 +1,35 @@
+{
+  "project": "optic-shop",
+  "slug": "15-appointments-requests",
+  "title": "Lịch hẹn và yêu cầu từ website",
+  "domain": "02-management-saas",
+  "persona": "operator-admin",
+  "approved_version": "v1-shared-layout",
+  "versions": [
+    {
+      "version": "v1-shared-layout",
+      "created_at": "2026-12-22T11:44:27+07:00",
+      "phase": "",
+      "stage": "",
+      "notes": "Đồng bộ Lịch hẹn và yêu cầu từ website từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "behavior_required": true,
+      "layout_hash": "9b05b0d07c78f0a0",
+      "behavior_hash": "ec5ebff1eec4d1c9f11c5e5436f21a7aa869e6634e67a6227be2ebd101834c54",
+      "sealed_at": "2026-12-22T11:45:52+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-22T11:45:52+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã chốt cấu trúc mockup optic-shop 4635dcf và đồng ý khóa phiên bản đồng bộ. Chưa bàn giao về dự án.",
+        "ui_hash": "ae78962708dac013"
+      },
+      "metadata_only": true,
+      "promoted_at": "2026-12-22T12:05:25+07:00"
+    }
+  ],
+  "promoted_at": "2026-12-22T12:05:25+07:00"
+}
