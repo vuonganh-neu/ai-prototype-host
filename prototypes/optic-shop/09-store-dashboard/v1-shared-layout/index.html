@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tổng quan cửa hàng · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Tổng quan cửa hàng">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">Tổng quan cửa hàng</h1>
+                <p class="page-sub">Kính Mắt Minh Quang · Vai trò hiện tại: <strong>Chủ cửa hàng</strong>
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm">+ Đo mắt mới</button>
+              <button type="button" class="btn btn-sm">Bảng Lab &amp; QC</button>
+              <button type="button" class="btn btn-primary btn-sm">+ Tạo đơn POS</button>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">
+                Tổng doanh số đơn hàng
+              </div>
+              <div class="kpi-val">
+                7.380.000đ
+              </div>
+              <div class="kpi-sub">
+                3 đơn hàng · Thực thu 4.800.000đ
+              </div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-label">
+                Công nợ khách hàng
+              </div>
+              <div class="kpi-val">
+                2.580.000đ
+              </div>
+              <div class="kpi-sub">
+                Thanh toán phần còn lại khi nhận kính
+              </div>
+            </div>
+            <div class="kpi-card slate">
+              <div class="kpi-label">
+                Phiếu gia công Lab
+              </div>
+              <div class="kpi-val">
+                3 phiếu
+              </div>
+              <div class="kpi-sub">
+                1 bộ kính đã đạt QC 4/4 sẵn sàng giao
+              </div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">
+                Cảnh báo tồn kho thấp
+              </div>
+              <div class="kpi-val">
+                5 SKU
+              </div>
+              <div class="kpi-sub">
+                1 lịch hẹn / yêu cầu chờ xác nhận
+              </div>
+            </div>
+          </div>
+          <div class="split-2">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Đơn hàng gần đây</h2>
+                <button type="button" class="btn btn-xs">Xem tất cả</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mã đơn</th>
+                      <th>Khách hàng</th>
+                      <th class="num">Tổng tiền</th>
+                      <th>Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable">
+                      <td class="mono">
+                        <strong>ORD-2611-001</strong>
+                      </td>
+                      <td>Nguyễn Minh Anh</td>
+                      <td class="num mono">2.950.000đ</td>
+                      <td>
+                        <span class="badge badge-info">Đã xác nhận</span>
+                      </td>
+                    </tr>
+                    <tr class="clickable">
+                      <td class="mono">
+                        <strong>ORD-2611-002</strong>
+                      </td>
+                      <td>Trần Quốc Bảo</td>
+                      <td class="num mono">2.130.000đ</td>
+                      <td>
+                        <span class="badge badge-info">Đã xác nhận</span>
+                      </td>
+                    </tr>
+                    <tr class="clickable">
+                      <td class="mono">
+                        <strong>ORD-2611-003</strong>
+                      </td>
+                      <td>Bùi Thị Lan</td>
+                      <td class="num mono">2.300.000đ</td>
+                      <td>
+                        <span class="badge badge-ok">Hoàn tất</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Hàng đợi Phòng Lab</h2>
+                  <button type="button" class="btn btn-xs">Mở Kanban</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Mã phiếu</th>
+                        <th>Gọng / Tròng</th>
+                        <th>Công đoạn</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="clickable">
+                        <td class="mono">
+                          <strong>JOB-2611-001</strong>
+                        </td>
+                        <td>
+                          <div style="font-weight: 600;">
+                            Gọng Titanium Nhật Bản dáng tròn mảnh
+                          </div>
+                          <div class="muted-xs">
+                            Essilor Crizal Rock 1.60 · Lọc ánh sáng xanh
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge badge-warn">4. Cắt mài &amp; Lắp</span>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td class="mono">
+                          <strong>JOB-2611-002</strong>
+                        </td>
+                        <td>
+                          <div style="font-weight: 600;">
+                            Gọng Acetate đồi mồi dáng vuông cổ điển
+                          </div>
+                          <div class="muted-xs">
+                            Chemi U6 1.67 siêu mỏng · Chống chói lái xe
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge badge-teal">5. Kiểm tra QC</span>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td class="mono">
+                          <strong>JOB-2611-003</strong>
+                        </td>
+                        <td>
+                          <div style="font-weight: 600;">
+                            Gọng thể thao ôm mặt chống trượt
+                          </div>
+                          <div class="muted-xs">
+                            Essilor Crizal Rock 1.60 · Toa BV Mắt TW
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge badge-ok">6. Sẵn sàng giao</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Cảnh báo tồn kho (≤ Định mức)</h2>
+                  <button type="button" class="btn btn-xs">Mở Kho hàng</button>
+                </div>
+                <div class="card-body" style="padding: 12px 16px;">
+                  <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <span class="mono muted-xs">GK-TR9-055</span> · <strong>Gọng TR90 siêu nhẹ cho học sinh</strong>
+                      </div>
+                      <span class="badge badge-warn">Tồn 2 / Min 5</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <span class="mono muted-xs">KM-URB-312</span> · <strong>Kính mát thời trang dáng Cat-eye đen bóng</strong>
+                      </div>
+                      <span class="badge badge-err">Tồn 0 / Min 2</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <span class="mono muted-xs">TR-CHE-167P</span> · <strong>Phôi tròng Chemi U6 1.67 siêu mỏng</strong>
+                      </div>
+                      <span class="badge badge-warn">Tồn 4 / Min 6</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <span class="mono muted-xs">TR-ZES-160T</span> · <strong>Phôi tròng đổi màu Zeiss PhotoFusion X 1.60</strong>
+                      </div>
+                      <span class="badge badge-warn">Tồn 2 / Min 2</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <span class="mono muted-xs">TR-HOY-174S</span> · <strong>Phôi tròng Hoya Stellify 1.74 cực mỏng (Cận nặng)</strong>
+                      </div>
+                      <span class="badge badge-warn">Tồn 2 / Min 2</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer">
+      </div>
+    </div>
+  </div>
+</body>
+</html>
