@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu đơn và Sổ kính — v3-shared-layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/header/pub-header.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/portal-menu/portal-menu.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/portal.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/otp-login.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/portal-customer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="../../00-layout/v1/mockup.js"></script>
+  <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+  <script defer src="../../00-layout/v1/header/header.js"></script>
+  <script defer src="../../00-layout/v1/portal-menu/portal-menu.js"></script>
+  <script defer src="../../00-layout/v1/footer/footer.js"></script>
+</head>
+<body data-surface="public" data-title="Tra cứu đơn và Sổ Kính">
+  <!-- Thanh menu mockup: CHỈ có trong mockup. Bản thật = luồng SĐT + OTP (05-customer-login-otp). -->
+  <div data-part="proto-bar">
+    <div class="proto-field" data-testid="mock.gate">
+    <label for="gateSelect" class="proto-lbl">Cổng vào (giả lập)</label>
+    <select id="gateSelect" class="select select-sm" data-testid="mock.gate.select">
+      <option value="lan">Đã xác thực · Nguyễn Thị Lan (nhiều đơn, nhiều toa)</option>
+      <option value="khoa">Đã xác thực · Trần Minh Khoa (ít dữ liệu)</option>
+      <option value="nam">Đã xác thực · Lê Hoàng Nam (khách mới, rỗng)</option>
+      <option value="out">Chưa xác thực (placeholder OTP)</option>
+    </select>
+    </div>
+  </div>
+
+  <div data-part="header" class="no-print"></div>
+
+  <!-- Nội dung theo cổng vào: #tpl-gate (chưa xác thực) hoặc #tpl-home (đã xác thực) -->
+  <main id="main" class="pub-main" data-testid="portal.main"></main>
+
+  <div data-part="footer" data-variant="public" class="no-print"></div>
+
+  <div id="sheetBackdrop" class="sheet-backdrop hidden"></div>
+  <!-- Sheet chi tiết đơn: nội dung từ #tpl-sheet -->
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ===== Mẫu khối theo trạng thái (app.js nhân bản và điền dữ liệu) ===== -->
+
+  <!-- Chưa xác thực: placeholder cổng OTP (màn thật: 05-customer-login-otp) -->
+  <template id="tpl-gate"><div class="pub-container"><div class="card gate"><div class="card-body" style="text-align:center">
+   <div style="color:var(--accent-primary)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+   <h1 class="pub-h1" style="font-size:26px"><span data-tab="eyebook">Đăng nhập để xem Sổ kính</span><span data-tab="orders">Đăng nhập để tra cứu đơn</span></h1>
+   <p class="muted" style="margin:6px 0 14px">Nhập số điện thoại, nhận mã OTP để xem đơn hàng và lịch sử đo mắt của bạn.</p>
+   <div class="ph-note" data-testid="gate.placeholder"><strong>PLACEHOLDER — ghép sau.</strong> Màn hình thật (SĐT → OTP → xác thực) do <code>05-customer-login-otp</code> thiết kế. Ở đây chỉ giả lập “đã xác thực”.</div>
+   <div class="field" style="text-align:left;margin-bottom:12px"><label for="phStub">Số điện thoại</label><input id="phStub" class="input mono" value="0912 345 678" readonly /></div>
+   <button class="btn btn-primary btn-block" id="stubGo" data-testid="gate.stub.go">Giả lập: đã xác thực (Nguyễn Thị Lan)</button>
+  </div></div></div></template>
+
+  <!-- Đã xác thực: lời chào + vùng nội dung theo tab (Tra cứu đơn | Sổ Kính) -->
+  <template id="tpl-home"><div class="pub-container portal">
+   <div class="greet"><div><span class="badge b-teal">Cổng khách hàng</span><h1 class="pub-h1" data-testid="screen.title"><span data-tab="eyebook">Sổ Kính cá nhân</span><span data-tab="orders">Tra cứu đơn / Lab</span></h1><p class="muted" style="margin:2px 0 0"><span data-tab="eyebook">Xin chào, <span data-bind="name"></span> · lịch sử đo mắt, toa kính và bộ kính của bạn.</span><span data-tab="orders">Xin chào, <span data-bind="name"></span> · theo dõi tiến độ gia công, thanh toán và bảo hành.</span></p></div>
+   <span class="badge b-ok" data-zalo="yes">✓ Đã liên kết Zalo OA</span><span class="badge b-warn" data-zalo="no">Chưa liên kết Zalo OA</span></div>
+   <div id="pane"></div></div></template>
+
+  <!-- Tab Tra cứu đơn: khách chưa có đơn -->
+  <template id="tpl-orders-empty"><div class="empty" data-testid="orders.empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><h3>Bạn chưa có đơn hàng nào</h3><p>Đơn mua kính tại Minh Quang sẽ xuất hiện ở đây kèm tiến độ gia công và thời hạn bảo hành.</p><button class="btn btn-primary" data-act="book">Đặt lịch đo mắt</button></div></template>
+
+  <!-- Tab Tra cứu đơn: bộ lọc + danh sách -->
+  <template id="tpl-orders"><div class="toolbar"><div class="field"><label for="oSearch">Tìm theo mã đơn hoặc tên kính</label><div class="input-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="oSearch" class="input" type="search" placeholder="VD: ORD-20261203 hoặc Titan" value="" autocomplete="off" /></div></div>
+   <div class="field"><label for="oSort">Sắp xếp</label><select id="oSort" class="select"><option value="new">Mới nhất trước</option><option value="old">Cũ nhất trước</option></select></div></div>
+   <div class="chip-row" role="group" aria-label="Lọc theo trạng thái"><label class="chip"><input type="radio" name="grp" value="ALL" /> Tất cả <span class="n" data-count="ALL"></span></label><label class="chip"><input type="radio" name="grp" value="LAB" /> Đang gia công <span class="n" data-count="LAB"></span></label><label class="chip"><input type="radio" name="grp" value="READY" /> Sẵn sàng nhận <span class="n" data-count="READY"></span></label><label class="chip"><input type="radio" name="grp" value="DONE" /> Đã giao <span class="n" data-count="DONE"></span></label><label class="chip"><input type="radio" name="grp" value="WARR" /> Bảo hành <span class="n" data-count="WARR"></span></label></div>
+   <div class="toolbar-row2"><label class="chip"><input type="checkbox" id="oDue" /> Chỉ đơn còn phải thanh toán</label><span class="muted" data-testid="orders.count"><span data-bind="count"></span> đơn</span></div><div class="empty" data-testid="orders.noresult"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>Không tìm thấy đơn phù hợp</h3><p>Thử bỏ bớt bộ lọc hoặc kiểm tra lại mã đơn.</p><button class="btn" id="oReset">Xoá bộ lọc</button></div><div class="order-list"></div><div class="pager" data-pager="more"><button class="btn" id="oMore" data-testid="orders.more">Xem thêm <span data-bind="more"></span> đơn</button><span class="muted">Đang hiện <span data-bind="shown"></span>/<span data-bind="total"></span> đơn</span></div><div class="pager" data-pager="all"><span class="muted">Đã hiện hết <span data-bind="total"></span> đơn</span></div></template>
+  <template id="tpl-month"><div class="month" data-bind="month"></div></template>
+  <!-- Thẻ đơn: một trong bốn dòng thông tin theo nhóm (LAB | READY | WARR | DONE) -->
+  <template id="tpl-order"><button class="order" data-testid="order.card"><div class="order-top"><span class="order-id" data-bind="id"></span><span class="badge" data-bind="badge"></span></div>
+   <div class="order-name" data-bind="title"></div><div class="prog" data-info="LAB"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="muted" data-info="LAB">Bước <span data-bind="step"></span>/6: <strong data-bind="stage"></strong> · dự kiến <span data-bind="eta"></span></div><div class="muted" data-info="READY">Đã xong <span data-bind="readyAt"></span> · giữ máy đến <span data-bind="keepUntil"></span></div><div class="muted" data-info="WARR">Phiếu <span data-bind="ticketId"></span>: <strong data-bind="ticketStatus"></strong></div><div class="muted" data-info="DONE">Giao <span data-bind="deliveredAt"></span><span data-el="wUntil"> · BH đến <span data-bind="wUntil"></span></span></div>
+   <div class="order-meta"><span data-bind="date"></span><span><span class="mono" data-bind="total"></span><span data-el="owe"> · <span class="due">còn <span data-bind="owe"></span></span></span></span></div></button></template>
+
+  <!-- Sheet chi tiết đơn -->
+  <template id="tpl-sheet"><div class="sheet-grab"></div><div class="sheet-head"><div><div class="mono" style="font-weight:600" id="sheetTitle" data-bind="id"></div><span class="badge" style="margin-top:4px" data-bind="badge"></span></div><button class="sheet-x" id="sheetX" aria-label="Đóng">✕</button></div>
+   <ul class="items"></ul>
+   <dl class="kv"><dt>Ngày đặt</dt><dd data-bind="date"></dd><dt>Tổng tiền</dt><dd class="mono" data-bind="total"></dd><dt>Đã thanh toán</dt><dd class="mono" data-bind="paid"></dd><dt>Còn lại</dt><dd class="mono" data-el="oweDd" data-bind="owe"></dd></dl><div class="sec-t" data-prog="LAB">Tiến độ gia công</div><div class="stepper" data-prog="LAB"><div class="step-pill"></div><div class="step-pill"></div><div class="step-pill"></div><div class="step-pill"></div><div class="step-pill"></div><div class="step-pill"></div></div><div class="muted" data-prog="LAB">Dự kiến xong <span data-bind="eta"></span>. Cửa hàng sẽ báo qua Zalo/SMS khi kính sẵn sàng.</div><div class="note" data-prog="READY">Kính đã hoàn tất, mời bạn đến nhận tại cửa hàng trước <strong data-bind="keepUntil"></strong>.<span data-el="readyOwe"> Vui lòng thanh toán nốt <strong data-bind="owe"></strong> khi nhận.</span></div><div class="sec-t" data-el="war">Bảo hành</div><dl class="kv" style="border-top:0;padding-top:0" data-el="war"><dt>Hạn bảo hành</dt><dd>đến <span data-bind="wUntil"></span></dd><dt data-ticket>Phiếu bảo hành</dt><dd class="mono" data-ticket data-bind="ticketId"></dd><dt data-ticket>Tình trạng</dt><dd data-ticket data-bind="ticketStatus"></dd><dt data-ticket>Nội dung</dt><dd data-ticket data-bind="ticketIssue"></dd><dt data-ticket>Dự kiến trả</dt><dd data-ticket data-bind="ticketEta"></dd></dl>
+   <button class="btn btn-block" style="margin-top:14px" id="toEye">Xem toa kính trong Sổ kính</button></template>
+  <template id="tpl-sheet-item"><li><span><span data-bind="name"></span> <span class="muted">× <span data-bind="qty"></span></span></span><span class="mono" data-bind="amount"></span></li></template>
+
+  <!-- Tab Sổ Kính: khách chưa có dữ liệu -->
+  <template id="tpl-eyebook-empty"><div class="empty" data-testid="eyebook.empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Sổ kính của bạn còn trống</h3><p>Sau lần đo mắt đầu tiên tại Minh Quang, toa kính và biểu đồ độ cận sẽ được lưu ở đây.</p><button class="btn btn-primary" data-act="book">Đặt lịch đo mắt</button></div></template>
+
+  <!-- Tab Sổ Kính: biểu đồ + bộ kính | lịch sử đo -->
+  <!-- Biểu đồ độ cận: khung + các nét mẫu; app.js nhân bản nét và đặt toạ độ theo số liệu -->
+  <template id="tpl-eye-chart"><svg style="width:100%;height:auto;display:block" role="img" aria-label="Biểu đồ độ cận theo thời gian"></svg><div class="legend"><span><i style="background:#0F766E"></i>Mắt phải (OD)</span><span><i style="background:#2563EB"></i>Mắt trái (OS)</span></div></template>
+  <template id="tpl-eye-chart-marks"><svg>
+    <line data-m="grid" stroke="#E5EBEB" stroke-dasharray="3 3"/>
+    <text data-m="ylab" text-anchor="end" font-family="JetBrains Mono" fill="#6B7C79"></text>
+    <polyline data-m="od-line" fill="none" stroke="#0F766E" stroke-width="2.5"/>
+    <polyline data-m="os-line" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <circle data-m="od-dot" r="4.4" fill="#0F766E" stroke="#fff" stroke-width="1.5"/>
+    <circle data-m="os-dot" r="4.4" fill="#2563EB" stroke="#fff" stroke-width="1.5"/>
+    <text data-m="xlab" text-anchor="middle" font-family="JetBrains Mono" fill="#4B5B58"></text>
+  </svg></template>
+  <template id="tpl-chart-empty"><div class="muted" style="padding:18px;text-align:center">Chưa có dữ liệu đo mắt để vẽ biểu đồ.</div></template>
+  <template id="tpl-eyebook"><div class="eb-grid split-2">
+   <div class="stack">
+    <div class="card"><div class="card-head"><h2 class="card-title">Biểu đồ tiến triển độ cận</h2>
+      <div class="field" style="flex-direction:row;align-items:center;gap:8px"><label for="rngSel" class="muted">Khoảng</label><select id="rngSel" class="select select-sm" style="width:auto"><option value="ALL">Tất cả</option><option value="2Y">2 năm</option><option value="1Y">1 năm</option></select></div></div>
+     <div class="card-body" data-el="chart"></div></div>
+    <div class="card"><div class="card-head"><h2 class="card-title">Bộ kính của tôi (<span data-bind="unitCount"></span>)</h2></div><div class="card-body stack" style="gap:10px" data-el="units"></div></div>
+   </div>
+   <div class="card"><div class="card-head"><h2 class="card-title">Lịch sử đo mắt (<span data-bind="examCount"></span>)</h2>
+     <div class="chip-row wrap" style="padding:0"><label class="chip"><input type="radio" name="esrc" value="ALL"/> Tất cả</label><label class="chip"><input type="radio" name="esrc" value="IN"/> Tại Minh Quang</label><label class="chip"><input type="radio" name="esrc" value="EXT"/> Toa ngoài</label></div></div>
+    <div class="card-body stack" style="gap:12px" data-el="exams">
+     <button class="btn btn-block" id="exMore" data-testid="exam.more">Xem thêm <span data-bind="more"></span> lần đo (còn <span data-bind="left"></span>)</button></div></div>
+  </div>
+  <div class="disclaimer" data-testid="eyebook.br15">Kết quả đo khúc xạ phục vụ lắp kính, không thay thế chẩn đoán bệnh lý nhãn khoa. Chỉ hiển thị các toa đã được kỹ thuật viên ký.</div></template>
+  <template id="tpl-unit"><div class="unit"><div class="unit-top"><strong style="line-height:1.35" data-bind="name"></strong><span class="badge" data-bind="badge"></span></div>
+   <div class="muted">Tròng: <span data-bind="lens"></span></div><div class="muted">Mua <span data-bind="bought"></span><span data-el="wUntil"> · BH đến <span data-bind="wUntil"></span></span></div><div style="font-size:12.5px;margin-top:4px;font-weight:600;color:var(--text-secondary)" data-bind="status"></div></div></template>
+  <template id="tpl-exam"><div class="exam" data-testid="exam.card"><div class="exam-top"><strong class="mono" data-bind="date"></strong><span class="delta" data-bind="delta"></span><span class="badge b-neutral" data-bind="source"></span></div>
+     <table class="rx-table"><thead><tr><th>Mắt</th><th>SPH</th><th>CYL</th><th>AXIS</th><th>PD</th></tr></thead><tbody><tr><td><strong>OD</strong></td><td data-bind="odSph"></td><td data-bind="odCyl"></td><td data-bind="odAx"></td><td rowspan="2" data-bind="pd"></td></tr><tr><td><strong>OS</strong></td><td data-bind="osSph"></td><td data-bind="osCyl"></td><td data-bind="osAx"></td></tr></tbody></table>
+     <div class="muted" style="margin-top:8px" data-bind="note"></div></div></template>
+  <template id="tpl-muted"><div class="muted" data-bind="text"></div></template>
+
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
