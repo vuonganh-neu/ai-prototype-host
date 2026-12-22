@@ -1,0 +1,106 @@
+
+.input, .select {
+  width: 100%; font-family: var(--font-sans); font-size: 13px; padding: 8px 11px;
+  border: 1px solid var(--border-strong); border-radius: 8px; background: #FFF; color: var(--text-primary);
+}
+.input:focus, .select:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+
+.drawer-backdrop, .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 35, 32, 0.45); z-index: 70; }
+
+@media (max-width: 640px) {
+  .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+}
+.portal-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background: #FAF9F6;
+}
+
+.portal-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.pub-main {
+  flex: 1;
+  padding: 20px 0 44px;
+}
+
+.lab-stepper {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lab-step-item {
+  border-radius: 8px;
+  padding: 7px 6px;
+  border: 1px solid var(--border-subtle);
+  background: #F8FAFA;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.lab-step-item.done {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+  font-weight: 600;
+}
+
+.lab-step-item.current {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 25, 24, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  padding: 20px;
+}
+
+@media (max-width: 860px) {
+
+  .lab-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .portal-container {
+    padding: 0 12px;
+  }
+
+  .form-grid-3,
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
