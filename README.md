@@ -1,5 +1,7 @@
 # AI Prototype Preview Hub (`mockup`)
 
+Mỗi phiên bản mới có [ui-behavior.md](templates/ui-behavior.template.md) mô tả cách thử toàn màn hình. `proto new` kế thừa bản liền trước. Cập nhật phần thay đổi khi thiết kế và đối chiếu trước khi khóa. `proto promote` bàn giao tài liệu này cùng giao diện, sinh `SPEC-NOTES.md` và loại draft lịch sử. Khi màn đã có sẵn tại dự án, dùng `proto promote <project> <feature> <version> --metadata-only --to <worktree>` để giữ giao diện và phần ghi chú đã biên tập. Xem [quy trình](skill/SKILL.md).
+
 Kho lưu trữ tập trung, quản lý lịch sử phiên bản bất biến (`v1`, `v2`, `v3`...) và xuất bản tự động lên **GitHub Pages** cho mọi dự án cá nhân, kết hợp **Ma trận Tri thức Thiết kế (Domain × Persona)**.
 
 ---

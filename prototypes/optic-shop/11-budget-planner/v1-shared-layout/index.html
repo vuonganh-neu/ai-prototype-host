@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tư vấn ngân sách tại quầy · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <!-- Mẫu khối do app.js nhân bản -->
+    <template id="tpl-combo-info"><strong data-bind="frame"></strong><div>+ <span data-bind="lens"></span></div></template>
+    <template id="tpl-reason"><li></li></template>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Tư vấn ngân sách tại quầy">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <span class="badge badge-teal">Optical Advisor · Lập kế hoạch Ngân sách POS</span>
+                <h1 class="page-title" style="margin-top: 6px;">Tư vấn Ngân sách &amp; Đề xuất Combo Gọng + Tròng (POS)</h1>
+                <p class="page-sub"> Chọn khách hàng để tự điền độ khúc xạ từ toa đã ký gần nhất, kiểm tra giới hạn độ gọng khoan &amp; tồn thực tế trước khi đẩy giỏ POS hoặc gửi Zalo. </p>
+              </div>
+            </div>
+            <div class="optic-budget-planner">
+              <div class="card">
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                  <div class="form-grid-2" style="padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle);">
+                    <div class="field">
+                      <label for="posBudgetCustomerSelect">Khách hàng đang tư vấn (tự điền SPH/CYL từ toa đã ký)</label>
+                      <select id="posBudgetCustomerSelect" class="select" data-testid="budget-customer-select">
+                        <option value="" selected="">— Tư vấn khách vãng lai (nhập độ thủ công) —</option>
+                        <option value="CUS-001">Nguyễn Minh Anh (0912345678 · KH-0001) </option>
+                        <option value="CUS-002">Trần Quốc Bảo (0987654321 · KH-0002) </option>
+                        <option value="CUS-003">Bùi Thị Lan (0901000008 · KH-0003) </option>
+                        <option value="CUS-004">Phạm Đức Huy (0936778899 · KH-0004) </option>
+                        <option value="CUS-005">Đặng Hoàng Minh (0945667788 · KH-0005) </option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="budgetMinInput">Ngân sách tối thiểu (VNĐ)</label>
+                      <input id="budgetMinInput" type="number" min="0" step="100000" class="input mono" data-testid="budget-min-input" value="1200000">
+                    </div>
+                    <div class="field">
+                      <label for="budgetMaxInput">Ngân sách tối đa (VNĐ)</label>
+                      <input id="budgetMaxInput" type="number" min="0" step="100000" class="input mono" data-testid="budget-max-input" value="3500000">
+                    </div>
+                    <div class="field">
+                      <label for="budgetFaceSelect">Dáng khuôn mặt</label>
+                      <select id="budgetFaceSelect" class="select" data-testid="budget-face-select">
+                        <option value="">Mọi dáng mặt</option>
+                        <option value="Mặt tròn" selected="">Mặt tròn</option>
+                        <option value="Mặt vuông">Mặt vuông</option>
+                        <option value="Mặt trái xoan">Mặt trái xoan</option>
+                        <option value="Mặt trái tim">Mặt trái tim</option>
+                        <option value="Mặt kim cương">Mặt kim cương</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="budgetSphInput">Độ cầu ước tính SPH (tùy chọn)</label>
+                      <input id="budgetSphInput" type="number" step="0.25" min="-20" max="20" placeholder="VD: -2.50" class="input mono" data-testid="budget-sph-input" value="-2.5">
+                    </div>
+                    <div class="field">
+                      <label for="budgetCylInput">Độ loạn CYL (tùy chọn)</label>
+                      <input id="budgetCylInput" type="number" step="0.25" min="-8" max="8" placeholder="VD: -0.75" class="input mono" data-testid="budget-cyl-input" value="">
+                    </div>
+                    <div class="field" style="display: flex; flex-direction: column; justify-content: flex-end;">
+                      <button type="button" class="btn btn-primary" data-testid="budget-suggest-btn">Gợi ý Combo Gọng + Tròng</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Ưu tiên tính năng quang học &amp; chất liệu</label>
+                    <div class="criteria-grid">
+                      <button type="button" class="criteria-chip selected" data-testid="budget-tag-blue_cut">Lọc ánh sáng xanh (Màn hình)</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-photochromic">Tròng đổi màu đi nắng</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-ultra_thin">Tròng siêu mỏng (1.67 / 1.74)</button>
+                      <button type="button" class="criteria-chip selected" data-testid="budget-tag-titanium">Gọng Titanium siêu nhẹ</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-acetate">Gọng Acetate thời trang</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-myopia_control">Kiểm soát cận thị học sinh</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="budget-grid" data-testid="budget-combo-list">
+                <article class="combo-card recommended" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-teal">Đề xuất tối ưu (Phù hợp nhất)</span>
+                    <span class="mono muted-xs">Điểm khớp 90/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><circle cx="56" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><circle cx="124" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><path d="M78 33 Q90 26 102 33" fill="none" stroke="#B45309" stroke-width="2.2"></path><line x1="24" y1="32" x2="34" y2="32" stroke="#B45309" stroke-width="2.5"></line><line x1="146" y1="32" x2="156" y2="32" stroke="#B45309" stroke-width="2.5"></line></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng kim loại mảnh dáng đa giác vàng hồng
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.340.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-add-pos-btn" style="flex: 1 1 0%;"> Đưa vào giỏ POS </button>
+                    <button type="button" class="btn btn-sm" data-testid="budget-send-zalo-btn"> Gửi Zalo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #2</span>
+                    <span class="mono muted-xs">Điểm khớp 90/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><path d="M28 22 L76 28 Q78 52 54 52 Q32 52 28 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M152 22 L104 28 Q102 52 126 52 Q148 52 152 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M76 30 Q90 25 104 30" fill="none" stroke="#7F1D1D" stroke-width="2.5"></path></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng mắt mèo mảnh thanh lịch nữ
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.430.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-add-pos-btn" style="flex: 1 1 0%;"> Đưa vào giỏ POS </button>
+                    <button type="button" class="btn btn-sm" data-testid="budget-send-zalo-btn"> Gửi Zalo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #3</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#1E3A8A" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng TR90 siêu nhẹ cho học sinh
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.070.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-add-pos-btn" style="flex: 1 1 0%;"> Đưa vào giỏ POS </button>
+                    <button type="button" class="btn btn-sm" data-testid="budget-send-zalo-btn"> Gửi Zalo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #4</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <img src="./images/photo-30f33fa4ce.svg" alt="Gọng Acetate đồi mồi dáng vuông cổ điển">
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng Acetate đồi mồi dáng vuông cổ điển
+                    </div>
+                    <div class="muted-xs mono">
+                      Biến thể: Đồi mồi · 51-19-145
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Chemi U6 1.67 siêu mỏng
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.130.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-add-pos-btn" style="flex: 1 1 0%;"> Đưa vào giỏ POS </button>
+                    <button type="button" class="btn btn-sm" data-testid="budget-send-zalo-btn"> Gửi Zalo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #5</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#94A3B8" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#94A3B8" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#94A3B8" stroke-width="2.6"></line></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng Acetate trong suốt dáng vuông trẻ trung
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.540.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-add-pos-btn" style="flex: 1 1 0%;"> Đưa vào giỏ POS </button>
+                    <button type="button" class="btn btn-sm" data-testid="budget-send-zalo-btn"> Gửi Zalo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #6</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <img src="./images/photo-30f33fa4ce.svg" alt="Gọng Acetate đồi mồi dáng vuông cổ điển">
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng Acetate đồi mồi dáng vuông cổ điển
+                    </div>
+                    <div class="muted-xs mono">
+                      Biến thể: Đồi mồi · 51-19-145
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.630.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-add-pos-btn" style="flex: 1 1 0%;"> Đưa vào giỏ POS </button>
+                    <button type="button" class="btn btn-sm" data-testid="budget-send-zalo-btn"> Gửi Zalo </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </main>
+        <div data-part="footer">
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

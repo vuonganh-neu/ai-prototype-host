@@ -4,7 +4,7 @@
   "title": "Đăng nhập khách hàng (OTP)",
   "domain": "02-management-saas",
   "persona": "consumer-reader",
-  "approved_version": "v1-phone-otp",
+  "approved_version": "v2-shared-layout",
   "versions": [
     {
       "version": "v1-phone-otp",
@@ -23,7 +23,31 @@
         "result": "Chủ dự án đã duyệt trực tiếp bản v1-phone-otp của màn Đăng nhập khách hàng cho P05, theo ghi nhận bàn giao của phase.",
         "ui_hash": "019be0a9c505c63c"
       }
+    },
+    {
+      "version": "v2-shared-layout",
+      "created_at": "2026-12-22T11:44:26+07:00",
+      "phase": "",
+      "stage": "",
+      "notes": "Đồng bộ Đăng nhập khách hàng bằng mã OTP từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "behavior_required": true,
+      "layout_hash": "9b05b0d07c78f0a0",
+      "behavior_hash": "cf1b217724f6b566d74aaf43c6be3f75370234cebb9ed43dd697d3929ef8f3d0",
+      "sealed_at": "2026-12-22T11:45:50+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-22T11:45:50+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã chốt cấu trúc mockup optic-shop 4635dcf và đồng ý khóa phiên bản đồng bộ. Chưa bàn giao về dự án.",
+        "ui_hash": "c3eee4faf13b7c53"
+      },
+      "metadata_only": true,
+      "promoted_at": "2026-12-22T12:05:24+07:00"
     }
   ],
-  "promoted_at": "2026-12-07T14:32:17+07:00"
+  "promoted_at": "2026-12-22T12:05:24+07:00"
 }

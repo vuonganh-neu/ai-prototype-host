@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cửa hàng trực tuyến · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/pub-header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-menu/portal-menu.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/otp-login.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-customer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/portal-menu/portal-menu.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="public" data-title="Cửa hàng trực tuyến">
+  <div data-part="proto-bar"></div>
+    <div class="portal-shell">
+      <div data-part="header">
+      </div>
+      <main class="pub-main">
+        <div class="portal-container">
+          <div>
+            <section class="pub-hero">
+              <div>
+                <div style="font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(153, 246, 228); font-weight: 600;">
+                  OPTICAL STUDIO · 148 XÃ ĐÀN
+                </div>
+                <h1>Đo khúc xạ chuẩn lâm sàng &amp; Kính mắt chính hãng minh bạch</h1>
+                <p style="margin: 0px 0px 16px; color: rgb(213, 232, 229); font-size: 14px; line-height: 1.6;"> Trải nghiệm quy trình đo mắt đa bước, tư vấn gọng + tròng theo ngân sách thực tế và theo dõi trực tiếp tiến độ cắt mài tại xưởng Lab Minh Quang. </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a href="../../22-public-budget-planner/v1-shared-layout/index.html" class="btn" style="background: rgb(255, 255, 255); color: rgb(15, 118, 110); font-weight: 700; text-decoration: none;"> Gợi ý Combo theo Ngân sách </a>
+                  <a href="../../23-virtual-try-on/v1-shared-layout/index.html" class="btn" style="background: rgba(255, 255, 255, 0.14); color: rgb(255, 255, 255); border-color: rgba(255, 255, 255, 0.35); text-decoration: none;"> Phòng thử kính ảo </a>
+                  <a href="../../06-order-lookup-eye-book/v3-shared-layout/index.html" class="btn" style="background: rgba(255, 255, 255, 0.14); color: rgb(255, 255, 255); border-color: rgba(255, 255, 255, 0.35); text-decoration: none;"> Mở Sổ Kính cá nhân </a>
+                </div>
+              </div>
+              <div class="pub-hero-highlights">
+                <div>
+                  <strong>1. Đo khúc xạ chuẩn xác</strong> — Lưu trữ lịch sử độ cận &amp; chữ ký KTV có CCHN.
+                </div>
+                <div>
+                  <strong>2. Xưởng mài Lab 6 bước</strong> — Kiểm định QC 4 tiêu chí trước khi bàn giao.
+                </div>
+                <div>
+                  <strong>3. Bảo hành thích nghi 30 ngày</strong> — Vệ sinh siêu âm &amp; cân chỉnh gọng trọn đời.
+                </div>
+              </div>
+            </section>
+            <section class="filter-toolbar" aria-label="Bộ lọc danh mục sản phẩm">
+              <div class="cat-pill-row">
+                <button type="button" class="cat-pill active" data-testid="filter-cat-ALL">Tất cả sản phẩm</button>
+                <button type="button" class="cat-pill" data-testid="filter-cat-FRAME">Gọng kính</button>
+                <button type="button" class="cat-pill" data-testid="filter-cat-SUNGLASSES">Kính mát</button>
+                <button type="button" class="cat-pill" data-testid="filter-cat-LENS_BLANK">Tròng kính</button>
+                <button type="button" class="cat-pill" data-testid="filter-cat-CONTACT_LENS">Kính áp tròng</button>
+                <button type="button" class="cat-pill" data-testid="filter-cat-READING_GLASSES">Kính đọc sẵn độ</button>
+                <button type="button" class="cat-pill" data-testid="filter-cat-ACCESSORY">Phụ kiện</button>
+              </div>
+              <div class="filter-inputs-grid">
+                <div class="field">
+                  <label for="sfSearch">Tìm kiếm tên / thương hiệu / mã</label>
+                  <input id="sfSearch" type="search" class="input" placeholder="Titanium, Essilor, Acuvue..." data-testid="filter-q" value="">
+                </div>
+                <div class="field">
+                  <label for="sfFace">Dáng khuôn mặt</label>
+                  <select id="sfFace" class="select" data-testid="filter-faceshape">
+                    <option value="" selected="">Tất cả dáng mặt</option>
+                    <option value="Mặt trái xoan">Mặt trái xoan</option>
+                    <option value="Mặt tròn">Mặt tròn</option>
+                    <option value="Mặt vuông">Mặt vuông</option>
+                    <option value="Mặt trái tim">Mặt trái tim</option>
+                    <option value="Mặt kim cương">Mặt kim cương</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sfMinPrice">Giá từ (VNĐ)</label>
+                  <input id="sfMinPrice" type="number" min="0" step="100000" class="input mono" placeholder="300000" data-testid="filter-minprice" value="">
+                </div>
+                <div class="field">
+                  <label for="sfMaxPrice">Đến (VNĐ)</label>
+                  <input id="sfMaxPrice" type="number" min="0" step="100000" class="input mono" placeholder="3000000" data-testid="filter-maxprice" value="">
+                </div>
+                <div class="field">
+                  <label for="sfSort">Sắp xếp</label>
+                  <select id="sfSort" class="select" data-testid="filter-sort">
+                    <option value="newest" selected="">Mới cập nhật</option>
+                    <option value="price_asc">Giá tăng dần</option>
+                    <option value="price_desc">Giá giảm dần</option>
+                    <option value="name_asc">Tên A → Z</option>
+                    <option value="name_desc">Tên Z → A</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <button type="button" class="btn" data-testid="filter-reset-btn"> Đặt lại lọc </button>
+                </div>
+              </div>
+            </section>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <div class="muted-xs">
+                Hiển thị <strong class="mono">8</strong> / <strong class="mono">22</strong> sản phẩm chính hãng
+              </div>
+            </div>
+            <div class="pub-grid" data-testid="storefront-grid">
+              <article class="pub-product-card" data-testid="product-card-PRD-01">
+                <div class="pub-card-thumb">
+                  <img src="./images/photo-488025695b.svg" alt="Gọng Titanium Nhật Bản dáng tròn mảnh">
+                  <span class="badge-360" data-testid="product-360-badge"> 360° </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Matsuda Craft · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng Titanium Nhật Bản dáng tròn mảnh
+                </div>
+                <div class="muted-xs">
+                  Titanium 12g · Đen mờ · Chống gỉ
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">1.450.000đ – 1.490.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+              <article class="pub-product-card" data-testid="product-card-PRD-02">
+                <div class="pub-card-thumb">
+                  <img src="./images/photo-30f33fa4ce.svg" alt="Gọng Acetate đồi mồi dáng vuông cổ điển">
+                  <span class="badge-360" data-testid="product-360-badge"> 360° </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Moscot Style · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng Acetate đồi mồi dáng vuông cổ điển
+                </div>
+                <div class="muted-xs">
+                  Acetate Ý · Đồi mồi · Bản lề 5 chấu
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">980.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+              <article class="pub-product-card" data-testid="product-card-PRD-03">
+                <div class="pub-card-thumb">
+                  <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#1E3A8A" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line></svg>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">FlexiKids · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng TR90 siêu nhẹ cho học sinh
+                </div>
+                <div class="muted-xs">
+                  Nhựa dẻo TR90 · Xanh navy · Siêu bền
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">420.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+              <article class="pub-product-card" data-testid="product-card-PRD-04">
+                <div class="pub-card-thumb">
+                  <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#64748B" stroke-width="1.5"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#64748B" stroke-width="1.5"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#64748B" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#64748B" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#64748B" stroke-width="2.6"></line></svg><span class="badge-360" data-testid="product-360-badge"> 360° </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Silhouette Lab · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng Titanium không viền doanh nhân
+                </div>
+                <div class="muted-xs">
+                  Khoan ốc không viền · 8.5g siêu nhẹ · Giới hạn ≤ ±4.00D
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">2.150.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+              <article class="pub-product-card" data-testid="product-card-PRD-05">
+                <div class="pub-card-thumb">
+                  <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><circle cx="56" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><circle cx="124" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><path d="M78 33 Q90 26 102 33" fill="none" stroke="#B45309" stroke-width="2.2"></path><line x1="24" y1="32" x2="34" y2="32" stroke="#B45309" stroke-width="2.5"></line><line x1="146" y1="32" x2="156" y2="32" stroke="#B45309" stroke-width="2.5"></line></svg>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Seoul Optic · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng kim loại mảnh dáng đa giác vàng hồng
+                </div>
+                <div class="muted-xs">
+                  Hợp kim mảnh · Vàng hồng · Đệm mũi silicon
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">690.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+              <article class="pub-product-card" data-testid="product-card-PRD-06">
+                <div class="pub-card-thumb">
+                  <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#94A3B8" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#94A3B8" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#94A3B8" stroke-width="2.6"></line></svg>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Gentle Craft · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng Acetate trong suốt dáng vuông trẻ trung
+                </div>
+                <div class="muted-xs">
+                  Acetate Crystal · Trong suốt khói
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">890.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+              <article class="pub-product-card" data-testid="product-card-PRD-07">
+                <div class="pub-card-thumb">
+                  <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><path d="M28 22 L76 28 Q78 52 54 52 Q32 52 28 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M152 22 L104 28 Q102 52 126 52 Q148 52 152 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M76 30 Q90 25 104 30" fill="none" stroke="#7F1D1D" stroke-width="2.5"></path></svg>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Solis Studio · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng mắt mèo mảnh thanh lịch nữ
+                </div>
+                <div class="muted-xs">
+                  Acetate đỏ rượu vang · Tôn góc mặt
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">780.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+              <article class="pub-product-card" data-testid="product-card-PRD-08">
+                <div class="pub-card-thumb">
+                  <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#0F172A" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#0F172A" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#0F172A" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#0F172A" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#0F172A" stroke-width="2.6"></line></svg>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">ActiveVision · Gọng kính</span>
+                  <span data-testid="product-availability-badge">
+                    <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+                  </span>
+                </div>
+                <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+                  Gọng thể thao ôm mặt chống trượt
+                </div>
+                <div class="muted-xs">
+                  Càng cao su chống trượt · Chơi thể thao
+                </div>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+                  <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">650.000đ</span>
+                  <div style="display: inline-flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+                    <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div style="margin-top: 22px; text-align: center;">
+              <button type="button" class="btn btn-primary" data-testid="storefront-load-more">Xem thêm sản phẩm</button>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer">
+      </div>
+    </div>
+    <template id="all-products">
+      <div class="pub-grid" data-testid="storefront-grid">
+        <article class="pub-product-card" data-testid="product-card-PRD-01">
+          <div class="pub-card-thumb">
+            <img src="./images/photo-488025695b.svg" alt="Gọng Titanium Nhật Bản dáng tròn mảnh">
+            <span class="badge-360" data-testid="product-360-badge"> 360° </span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Matsuda Craft · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng Titanium Nhật Bản dáng tròn mảnh
+          </div>
+          <div class="muted-xs">
+            Titanium 12g · Đen mờ · Chống gỉ
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">1.450.000đ – 1.490.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-02">
+          <div class="pub-card-thumb">
+            <img src="./images/photo-30f33fa4ce.svg" alt="Gọng Acetate đồi mồi dáng vuông cổ điển">
+            <span class="badge-360" data-testid="product-360-badge"> 360° </span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Moscot Style · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng Acetate đồi mồi dáng vuông cổ điển
+          </div>
+          <div class="muted-xs">
+            Acetate Ý · Đồi mồi · Bản lề 5 chấu
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">980.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-03">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#1E3A8A" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">FlexiKids · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng TR90 siêu nhẹ cho học sinh
+          </div>
+          <div class="muted-xs">
+            Nhựa dẻo TR90 · Xanh navy · Siêu bền
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">420.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-04">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#64748B" stroke-width="1.5"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#64748B" stroke-width="1.5"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#64748B" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#64748B" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#64748B" stroke-width="2.6"></line></svg><span class="badge-360" data-testid="product-360-badge"> 360° </span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Silhouette Lab · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng Titanium không viền doanh nhân
+          </div>
+          <div class="muted-xs">
+            Khoan ốc không viền · 8.5g siêu nhẹ · Giới hạn ≤ ±4.00D
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">2.150.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-05">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><circle cx="56" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><circle cx="124" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><path d="M78 33 Q90 26 102 33" fill="none" stroke="#B45309" stroke-width="2.2"></path><line x1="24" y1="32" x2="34" y2="32" stroke="#B45309" stroke-width="2.5"></line><line x1="146" y1="32" x2="156" y2="32" stroke="#B45309" stroke-width="2.5"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Seoul Optic · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng kim loại mảnh dáng đa giác vàng hồng
+          </div>
+          <div class="muted-xs">
+            Hợp kim mảnh · Vàng hồng · Đệm mũi silicon
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">690.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-06">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#94A3B8" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#94A3B8" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#94A3B8" stroke-width="2.6"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Gentle Craft · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng Acetate trong suốt dáng vuông trẻ trung
+          </div>
+          <div class="muted-xs">
+            Acetate Crystal · Trong suốt khói
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">890.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-07">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><path d="M28 22 L76 28 Q78 52 54 52 Q32 52 28 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M152 22 L104 28 Q102 52 126 52 Q148 52 152 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M76 30 Q90 25 104 30" fill="none" stroke="#7F1D1D" stroke-width="2.5"></path></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Solis Studio · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng mắt mèo mảnh thanh lịch nữ
+          </div>
+          <div class="muted-xs">
+            Acetate đỏ rượu vang · Tôn góc mặt
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">780.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-08">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#0F172A" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#0F172A" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#0F172A" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#0F172A" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#0F172A" stroke-width="2.6"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">ActiveVision · Gọng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng thể thao ôm mặt chống trượt
+          </div>
+          <div class="muted-xs">
+            Càng cao su chống trượt · Chơi thể thao
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">650.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-09">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><path d="M30 22 H78 Q80 54 54 54 Q30 50 30 22 Z" fill="rgba(30,41,59,0.28)" stroke="#18181B" stroke-width="2.2"></path><path d="M102 22 H150 Q150 50 126 54 Q100 54 102 22 Z" fill="rgba(30,41,59,0.28)" stroke="#18181B" stroke-width="2.2"></path><line x1="76" y1="22" x2="104" y2="22" stroke="#18181B" stroke-width="2"></line><path d="M78 30 Q90 26 102 30" fill="none" stroke="#18181B" stroke-width="2"></path></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">RayShield · Kính mát</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Kính mát Polarized chống chói lái xe
+          </div>
+          <div class="muted-xs">
+            UV400 · Polarized · Dáng Phi công
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">1.290.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-10">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><path d="M28 22 L76 28 Q78 52 54 52 Q32 52 28 22 Z" fill="rgba(15,118,110,0.06)" stroke="#111827" stroke-width="3.2"></path><path d="M152 22 L104 28 Q102 52 126 52 Q148 52 152 22 Z" fill="rgba(15,118,110,0.06)" stroke="#111827" stroke-width="3.2"></path><path d="M76 30 Q90 25 104 30" fill="none" stroke="#111827" stroke-width="2.5"></path></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Solis Studio · Kính mát</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-warn">Đặt trước / Giữ mẫu</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Kính mát thời trang dáng Cat-eye đen bóng
+          </div>
+          <div class="muted-xs">
+            UV400 · Tạm hết — nhận đặt trước
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">850.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-11">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1F2937" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1F2937" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#1F2937" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#1F2937" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#1F2937" stroke-width="2.6"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Moscot Style · Kính mát</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Kính mát dáng vuông cổ điển chống lóa
+          </div>
+          <div class="muted-xs">
+            Tròng xanh rêu G15 · Chống tia UV400
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">1.150.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-12">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#334155" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#334155" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#334155" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#334155" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#334155" stroke-width="2.6"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Seoul Optic · Kính mát</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Gọng cận kèm Clip-on kính mát nam châm
+          </div>
+          <div class="muted-xs">
+            2 trong 1 · Hút nam châm Polarized
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">920.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm" data-testid="card-tryon-btn"> Thử kính </button>
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-13">
+          <div class="pub-card-thumb">
+            <img src="./images/photo-20ebc53a9e.svg" alt="Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)">
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Essilor · Tròng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+          </div>
+          <div class="muted-xs">
+            Chiết suất 1.60 · Hạn chế trầy · Blue UV
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">Từ 1.650.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-14">
+          <div class="pub-card-thumb">
+            <svg width="148" height="68" viewBox="0 0 140 70" aria-hidden="true"><circle cx="70" cy="35" r="28" fill="rgba(15,118,110,0.1)" stroke="#0F766E" stroke-width="2"></circle><path d="M52 24 Q70 15 88 26" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"></path><text x="70" y="39" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#0F766E">OPTIC LENS</text></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Essilor · Tròng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Phôi tròng Essilor Crizal Rock 1.67 siêu mỏng
+          </div>
+          <div class="muted-xs">
+            Chiết suất 1.67 · Phù hợp cận -3.50D trở lên
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">2.450.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-15">
+          <div class="pub-card-thumb">
+            <svg width="148" height="68" viewBox="0 0 140 70" aria-hidden="true"><circle cx="70" cy="35" r="28" fill="rgba(15,118,110,0.1)" stroke="#0284C7" stroke-width="2"></circle><path d="M52 24 Q70 15 88 26" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"></path><text x="70" y="39" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#0284C7">OPTIC LENS</text></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Chemi Korea · Tròng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Phôi tròng Chemi U6 1.60 lọc ánh sáng xanh
+          </div>
+          <div class="muted-xs">
+            Chiết suất 1.60 · Phổ thông bền đẹp
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">780.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-16">
+          <div class="pub-card-thumb">
+            <svg width="148" height="68" viewBox="0 0 140 70" aria-hidden="true"><circle cx="70" cy="35" r="28" fill="rgba(15,118,110,0.1)" stroke="#0284C7" stroke-width="2"></circle><path d="M52 24 Q70 15 88 26" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"></path><text x="70" y="39" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#0284C7">OPTIC LENS</text></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Chemi Korea · Tròng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Phôi tròng Chemi U6 1.67 siêu mỏng
+          </div>
+          <div class="muted-xs">
+            Chiết suất 1.67 · Mỏng hơn 30% so với 1.56
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">1.150.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-17">
+          <div class="pub-card-thumb">
+            <svg width="148" height="68" viewBox="0 0 140 70" aria-hidden="true"><circle cx="70" cy="35" r="28" fill="rgba(15,118,110,0.1)" stroke="#475569" stroke-width="2"></circle><path d="M52 24 Q70 15 88 26" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"></path><text x="70" y="39" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#475569">OPTIC LENS</text></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Zeiss · Tròng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Phôi tròng đổi màu Zeiss PhotoFusion X 1.60
+          </div>
+          <div class="muted-xs">
+            Đổi màu xám khói · Nhanh chóng ra nắng
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">2.950.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-18">
+          <div class="pub-card-thumb">
+            <svg width="148" height="68" viewBox="0 0 140 70" aria-hidden="true"><circle cx="70" cy="35" r="28" fill="rgba(15,118,110,0.1)" stroke="#0F766E" stroke-width="2"></circle><path d="M52 24 Q70 15 88 26" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"></path><text x="70" y="39" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#0F766E">OPTIC LENS</text></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Hoya Japan · Tròng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Phôi tròng Hoya Stellify 1.74 cực mỏng (Cận nặng)
+          </div>
+          <div class="muted-xs">
+            Chiết suất 1.74 · Phù hợp cận -6.00D trở lên
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">3.400.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-19">
+          <div class="pub-card-thumb">
+            <svg width="148" height="68" viewBox="0 0 140 70" aria-hidden="true"><circle cx="70" cy="35" r="28" fill="rgba(15,118,110,0.1)" stroke="#0D9488" stroke-width="2"></circle><path d="M52 24 Q70 15 88 26" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"></path><text x="70" y="39" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#0D9488">OPTIC LENS</text></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Essilor · Tròng kính</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Phôi tròng kiểm soát cận thị học sinh Stellest
+          </div>
+          <div class="muted-xs">
+            Công nghệ H.A.L.T · Giảm tốc độ tăng độ
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">4.200.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-20">
+          <div class="pub-card-thumb">
+            <svg width="148" height="68" viewBox="0 0 140 70" aria-hidden="true"><rect x="26" y="18" width="88" height="34" rx="10" fill="rgba(100,116,139,0.12)" stroke="#78716C" stroke-width="2"></rect><line x1="26" y1="35" x2="114" y2="35" stroke="#78716C" stroke-width="1.2" stroke-dasharray="4 3"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Minh Quang · Phụ kiện</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Hộp kính da cứng cao cấp + Khăn microfiber
+          </div>
+          <div class="muted-xs">
+            Tặng kèm đơn kính &gt; 1tr hoặc bán lẻ
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">120.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-25">
+          <div class="pub-card-thumb">
+            <img src="./images/photo-4b8763f21a.svg" alt="Kính áp tròng Acuvue Oasys 1-Day (Hộp 30 chiếc)">
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Johnson &amp; Johnson · Kính áp tròng</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Kính áp tròng Acuvue Oasys 1-Day (Hộp 30 chiếc)
+          </div>
+          <div class="muted-xs">
+            Silicone Hydrogel · BC 8.5mm · DIA 14.3mm · Dk/t 121
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">780.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-product-card" data-testid="product-card-PRD-26">
+          <div class="pub-card-thumb">
+            <svg width="148" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E293B" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E293B" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#1E293B" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#1E293B" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#1E293B" stroke-width="2.6"></line></svg>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="muted-xs" style="font-weight: 600; text-transform: uppercase;">Minh Quang · Kính đọc sẵn độ</span>
+            <span data-testid="product-availability-badge">
+              <span class="badge badge-ok">Sẵn hàng tại tiệm</span>
+            </span>
+          </div>
+          <div style="font-weight: 700; font-size: 14.5px; line-height: 1.35;">
+            Kính đọc sách sẵn độ Minh Quang Compact +1.50 D
+          </div>
+          <div class="muted-xs">
+            Độ đọc +1.50 D · PD chuẩn 62mm · Trọng lượng 19g
+          </div>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 16px; font-weight: 700; color: var(--accent-primary);">320.000đ</span>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+              <span class="muted-xs" style="color: var(--accent-primary); font-weight: 600;">Xem chi tiết →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đặt lịch và hỏi mua · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/pub-header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-menu/portal-menu.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/otp-login.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-customer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/portal-menu/portal-menu.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <!-- Mẫu khối do app.js nhân bản -->
+    <template id="tpl-booking-done"><section class="card"><div class="card-body"><h2>Đã ghi nhận yêu cầu</h2><p>Mã yêu cầu <strong data-bind="code"></strong></p><a class="btn" data-bind-attr="href:href">Tra cứu yêu cầu</a> <button class="btn">Gửi yêu cầu khác</button></div></section></template>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="public" data-title="Đặt lịch và hỏi mua">
+  <div data-part="proto-bar"></div>
+    <div class="portal-shell">
+      <div data-part="header">
+      </div>
+      <main class="pub-main">
+        <div class="portal-container">
+          <div style="max-width: 760px; margin: 0px auto;">
+            <h1 style="margin: 0px 0px 6px; font-family: var(--font-serif); font-size: 26px;"> Đặt lịch Đo khúc xạ &amp; Giữ mẫu Online </h1>
+            <p class="muted-xs" style="margin: 0px 0px 18px;"> Miễn phí đo khúc xạ đa bước tại 148 Xã Đàn, Đống Đa, Hà Nội · Mở cửa 08:30 – 20:30 (Tất cả các ngày). </p>
+            <form class="card" data-testid="booking-form">
+              <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="field">
+                  <label for="bkType">Loại yêu cầu</label>
+                  <select id="bkType" class="select" data-testid="booking-type-select">
+                    <option value="APPOINTMENT" selected="">Đặt lịch đo khúc xạ / Bảo hành cân chỉnh tại cửa hàng</option>
+                    <option value="ORDER_INQUIRY">Giữ mẫu gọng tròng / Tư vấn chuyển khoản từ xa</option>
+                  </select>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="bkName">Họ và tên quý khách *</label>
+                    <input id="bkName" type="text" class="input" placeholder="Trần Minh Anh" data-testid="booking-name-input" value="">
+                  </div>
+                  <div class="field">
+                    <label for="bkPhone">Số điện thoại liên hệ (Việt Nam) *</label>
+                    <input id="bkPhone" type="tel" class="input mono" placeholder="0912345678" data-testid="booking-phone-input" value="">
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="bkDate">Ngày dự kiến ghé tiệm</label>
+                    <input id="bkDate" type="date" min="2026-12-10" class="input mono" data-testid="booking-date-input" value="2026-12-11">
+                  </div>
+                  <div class="field">
+                    <label for="bkSlot">Khung giờ ưu tiên</label>
+                    <select id="bkSlot" class="select mono" data-testid="booking-slot-select">
+                      <option value="09:00">09:00 – 10:00</option>
+                      <option value="10:00" selected="">10:00 – 11:30</option>
+                      <option value="14:00">14:00 – 16:00</option>
+                      <option value="16:30">16:30 – 18:00</option>
+                      <option value="18:30">18:30 – 20:00</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="bkSubject">Nội dung cần chuẩn bị (Triệu chứng mỏi mắt, mẫu gọng muốn thử...)</label><textarea id="bkSubject" rows="3" class="textarea" data-testid="booking-subject-input">Đặt lịch đo khúc xạ chuyên sâu &amp; tư vấn chọn gọng tròng</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-testid="booking-submit-btn">Xác nhận gửi yêu cầu</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer">
+      </div>
+    </div>
+  </body>
+</html>

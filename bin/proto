@@ -165,6 +165,38 @@ def cmd_build(_args: argparse.Namespace) -> None:
     print(f"[OK] Đã cập nhật {MANIFEST_FILE.name}: {proj_count} dự án, {feat_count} màn hình.")
 
 
+BEHAVIOR = "ui-behavior.md"
+
+
+def spec_draft(name: str) -> bool:
+    return name.lower() in {"spec-notes.draft.md", "spec-note.draft.md"}
+
+
+def check_outputs(folder: Path, entry: dict, *, sealing: bool = False) -> None:
+    if sealing and not entry.get("sealed") and any(spec_draft(f.name) for f in folder.rglob("*")):
+        fail("Còn SPEC-NOTES.draft.md. Hợp nhất phần đã duyệt vào ghi chú chốt hoặc ui-behavior.md rồi bỏ draft.")
+    if not entry.get("behavior_required"):
+        return  # Giữ khả năng đọc và bàn giao phiên bản cũ.
+    doc = folder / BEHAVIOR
+    if not doc.is_file() or not doc.read_text(encoding="utf-8").strip():
+        fail(f"Thiếu nội dung {doc}")
+    if not entry.get("sealed") and "<!-- Thay phần mô tả khung" in doc.read_text(encoding="utf-8") and (
+            "Khung khởi tạo cho " not in (folder / "index.html").read_text(encoding="utf-8")):
+        fail("Hãy thay mẫu ui-behavior.md bằng luồng thao tác thực tế của màn hình.")
+    digest = hashlib.sha256(doc.read_bytes()).hexdigest()
+    if entry.get("sealed") and entry.get("behavior_hash") != digest:
+        fail(f"{BEHAVIOR} đã đổi sau khi khóa. Hãy tạo phiên bản mới.")
+    layout = layout_snapshot(folder)
+    if layout:
+        layout_hash = version_ui_hash(layout)
+        if entry.get("sealed") and entry.get("layout_hash") != layout_hash:
+            fail("Khung dùng chung đã thay đổi sau khi khóa.")
+        if sealing:
+            entry["layout_hash"] = layout_hash
+    if sealing:
+        entry["behavior_hash"] = digest
+
+
 def cmd_new(args: argparse.Namespace) -> None:
     proj_slug = args.project.strip()
     feat_slug = args.feature.strip()
@@ -184,6 +216,7 @@ def cmd_new(args: argparse.Namespace) -> None:
         )
         sys.exit(1)
 
+    prev_ver = ""
     prev_meta_path = feat_dir / "meta.json"
     if prev_meta_path.is_file():
         try:
@@ -243,8 +276,21 @@ def cmd_new(args: argparse.Namespace) -> None:
             "rev": 1,
             "sealed": False,
             "business_review": args.business_review,
+            "behavior_required": True,
         })
     save_feature_meta(proj_slug, feat_slug, meta)
+
+    behavior = ver_dir / BEHAVIOR
+    if not behavior.exists():
+        source = feat_dir / prev_ver / BEHAVIOR
+        if prev_ver and source.is_file():
+            body = source.read_text(encoding="utf-8").replace(
+                f"Mốc thiết kế `{prev_ver}`", f"Mốc thiết kế `{ver_slug}`")
+        else:
+            body = (TEMPLATES_DIR / "ui-behavior.template.md").read_text(encoding="utf-8")
+            body = body.replace("{{FEATURE_TITLE}}", meta["title"]).replace("{{VERSION}}", ver_slug)
+        behavior.write_text(body, encoding="utf-8")
+        print(f"[INFO] Cập nhật các hành vi thay đổi trong {behavior}")
 
     index_file = ver_dir / "index.html"
     if not index_file.exists():
@@ -273,6 +319,127 @@ def cmd_new(args: argparse.Namespace) -> None:
     print(f"[OK] Đã khởi tạo phiên bản mới tại: {ver_dir}")
 
 
+def layout_snapshot(folder: Path) -> Path | None:
+    """Một phiên bản khung cố định cho các màn dùng chung trong Hub."""
+    html = (folder / "index.html").read_text(encoding="utf-8")
+    versions = set(re.findall(r'\.\./\.\./00-layout/(v[\w-]+)/', html))
+    if not versions:
+        return None
+    if len(versions) != 1:
+        fail(f"{folder} tham chiếu nhiều phiên bản khung.")
+    layout = folder.parents[1] / "00-layout" / versions.pop()
+    if not (layout / "mockup.js").is_file():
+        fail(f"Thiếu khung {layout}")
+    return layout
+
+
+def handoff_bytes(path: Path) -> bytes:
+    """Hub có thêm cấp version ở URL. Dự án đặt các màn cùng cấp với 00-layout."""
+    data = path.read_bytes()
+    if path.suffix not in {".html", ".js", ".css", ".md"}:
+        return data
+    text = data.decode("utf-8")
+    text = re.sub(r'\.\./\.\./(\d\d-[\w-]+)/v[\w-]+/', r'../\1/', text)
+    # JS ghép đường dẫn từ mã màn và tên trang.
+    text = re.sub(r"""(['"])(\d\d-[\w-]+)/v[\w-]+(['"])""", r'\1\2\3', text)
+    text = re.sub(r"""(['"])\.\./\.\./(['"]\s*\+)""", r'\1../\2', text)
+    return text.encode("utf-8")
+
+
+def comparable_content(file: Path, data: bytes) -> bytes:
+    """Bỏ nhãn phiên bản hiển thị khi kiểm tra một bản đã có sẵn tại dự án."""
+    if file.name == BEHAVIOR:
+        return re.sub(
+            r"Mốc thiết kế `[^`]+`(?:\.\n\n)?", "", data.decode()).encode()
+    if file.name == "index.html":
+        return re.sub(r'(?:(?:P\d+ · |P\d+ )?v\d+[\w-]*)(?=\)?</(?:title|span)>)',
+                      'VERSION', data.decode()).encode()
+    return data
+
+
+def handoff_mismatch(source: Path, dest: Path, metadata_only: bool) -> Path | None:
+    files = version_ui_files(source)
+    if (source / BEHAVIOR).is_file():
+        files.append(source / BEHAVIOR)
+    expected = handoff_bytes if layout_snapshot(source) else Path.read_bytes
+    for file in files:
+        target = dest / file.relative_to(source)
+        if not target.is_file():
+            return target
+        left, right = expected(file), target.read_bytes()
+        if metadata_only:
+            left, right = comparable_content(file, left), comparable_content(file, right)
+        if left != right:
+            return target
+    return None
+
+
+def update_spec_metadata(path: Path, generated: str, version: str, history: list[str]) -> None:
+    """Chỉ thay dữ liệu chốt. Giữ nguyên ghi chú cũ, kể cả xuống dòng và các mục tự viết."""
+    if not path.exists():
+        path.write_text(generated.split("\n---\n", 1)[0].rstrip() + "\n", encoding="utf-8")
+        return
+    original = path.read_bytes().decode("utf-8")
+    lines = original.splitlines(keepends=True)
+    nl = "\r\n" if lines and lines[0].endswith("\r\n") else "\n"
+    limit = next((i for i, line in enumerate(lines) if line.rstrip() == "---"), len(lines))
+
+    def find(prefix):
+        indices = [i for i, line in enumerate(lines[:limit]) if line.startswith(prefix)]
+        if len(indices) != 1:
+            fail(f"Không nhận diện được trường {prefix} trong {path}. Giữ nguyên tệp.")
+        return indices[0]
+
+    approved = find("- **Phiên bản được chốt")
+    date = find("- **Ngày chốt**")
+    start = find("- **Lịch sử các phương án")
+    lines[approved] = f"- **Phiên bản được chốt (Approved Version)**: `{version}`{nl}"
+    lines[date] = f"- **Ngày chốt**: `{today_str()}`{nl}"
+    current = "  " + next(line for line in history if line.startswith(f"- `{version}` ")) + nl
+    end = start + 1
+    found = False
+    while end < len(lines) and re.match(r"\s*- `[^`]+` — ", lines[end]):
+        if lines[end].lstrip().startswith(f"- `{version}` "):
+            lines[end] = current
+            found = True
+        else:
+            lines[end] = lines[end].replace("✅ **[BẢN CHỐT]**", "Đã bàn giao")
+        end += 1
+    if not found:
+        if not lines[end - 1].endswith("\n"):
+            lines[end - 1] += nl
+        lines.insert(end, current)
+    path.write_bytes("".join(lines).encode("utf-8"))
+
+
+def update_catalog_entry(root: Path, meta: dict, base_url: str) -> None:
+    """Cập nhật đúng dòng màn hình, giữ các mục khác của danh mục dự án."""
+    path = root / "README.md"
+    feature, version = meta["slug"], meta["approved_version"]
+    project = meta["project"]
+    if not path.exists():
+        update_project_mockups_readme(root, project, base_url)
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    url = f"{base_url}/viewer.html?project={project}&feature={feature}&version={version}"
+    link = f"[Xem trên Hub]({url})" if base_url else "Trong kho mockup"
+    for i, line in enumerate(lines):
+        if line.startswith(f"| `{feature}` |"):
+            cells = line.split("|")
+            if len(cells) != 7:
+                return
+            cells[3], cells[5] = f" `{version}` ", f" {link} "
+            lines[i] = "|".join(cells)
+            break
+    else:
+        files = f"[index.html](./{feature}/index.html) · [SPEC-NOTES.md](./{feature}/SPEC-NOTES.md)"
+        row = f"| `{feature}` | `{meta.get('persona', '')}` | `{version}` | {files} | {link} |\n"
+        pos = next((i + 1 for i in reversed(range(len(lines))) if lines[i].startswith(("| `", "| :---"))), None)
+        if pos is None:
+            return  # README riêng của dự án chưa có bảng danh mục.
+        lines.insert(pos, row)
+    path.write_text("".join(lines), encoding="utf-8")
+
+
 def cmd_promote(args: argparse.Namespace) -> None:
     proj_slug = args.project.strip()
     feat_slug = args.feature.strip()
@@ -287,6 +454,7 @@ def cmd_promote(args: argparse.Namespace) -> None:
         sys.exit(1)
 
     entry = version_entry(feature_meta(proj_slug, feat_slug), ver_slug) or {}
+    check_outputs(ver_dir, entry)
     handoff = handoff_routes(target_project_dir) or handoff_routes(project_dir_for(proj_slug, required=False))
     route = handoff.get(entry.get("phase"))
     if route:
@@ -314,13 +482,27 @@ def cmd_promote(args: argparse.Namespace) -> None:
     # Copy sang <project>/docs/02-mockups/<feature-slug>/
     dest_mockups_root = target_project_dir / "docs" / "02-mockups"
     dest_feat_dir = dest_mockups_root / feat_slug
-    if dest_feat_dir.exists():
-        shutil.rmtree(dest_feat_dir)
-    def ignore_legacy_design(folder, _names):
-        return [LEGACY_DESIGN_FILE] if legacy and Path(folder) == ver_dir else []
+    layout = layout_snapshot(ver_dir)
+    if layout and not (dest_mockups_root / "00-layout" / "mockup.js").is_file():
+        fail("Thiếu 00-layout tại dự án. Kiểm tra khung chung trước khi bàn giao.")
+    if args.metadata_only:
+        if not entry or not entry.get("sealed") or warns:
+            fail("--metadata-only cần phiên bản đã khóa và qua cổng duyệt.")
+        if mismatch := handoff_mismatch(ver_dir, dest_feat_dir, True):
+            fail(f"Tệp thiếu hoặc khác bản đã khóa: {mismatch}. Chưa cập nhật metadata.")
+    else:
+        if dest_feat_dir.exists():
+            shutil.rmtree(dest_feat_dir)
+        def ignore_internal(folder, names):
+            return [name for name in names if spec_draft(name) or
+                    (legacy and Path(folder) == ver_dir and name == LEGACY_DESIGN_FILE)]
 
-    shutil.copytree(ver_dir, dest_feat_dir, ignore=ignore_legacy_design if legacy else None)
-    carry_guide(proj_slug, feat_slug, ver_slug, ver_dir, dest_feat_dir)
+        shutil.copytree(ver_dir, dest_feat_dir, ignore=ignore_internal)
+        if layout:
+            for file in dest_feat_dir.rglob("*"):
+                if file.is_file() and file.suffix in {".html", ".js", ".css", ".md"}:
+                    file.write_bytes(handoff_bytes(file))
+        carry_guide(proj_slug, feat_slug, ver_slug, ver_dir, dest_feat_dir)
 
     # Tạo SPEC-NOTES.md
     spec_tpl_path = TEMPLATES_DIR / "SPEC-NOTES.template.md"
@@ -331,7 +513,8 @@ def cmd_promote(args: argparse.Namespace) -> None:
     for v in meta.get("versions", []):
         v_id = v.get("version", "")
         v_note = v.get("notes", "")
-        marker = "✅ **[BẢN CHỐT]**" if v_id == ver_slug else "▫️ Bản nháp"
+        marker = "✅ **[BẢN CHỐT]**" if v_id == ver_slug else (
+            "Đã bàn giao" if v.get("promoted_at") else "Đã khóa" if v.get("sealed") else "▫️ Bản nháp")
         link_str = f"([Xem trên Hub]({base_url}/viewer.html?project={proj_slug}&feature={feat_slug}&version={v_id}))" if base_url else ""
         history_lines.append(f"  - `{v_id}` — {marker}: {v_note} {link_str}".strip())
 
@@ -342,6 +525,8 @@ def cmd_promote(args: argparse.Namespace) -> None:
             "; ".join(f"{a['id']} ({a.get('reason', '')})" for a in assumed)
         print(f"[INFO] {len(assumed)} giả định chờ chuyên gia được ghi vào SPEC-NOTES: {', '.join(a['id'] for a in assumed)}")
 
+    if (ver_dir / BEHAVIOR).is_file():
+        ver_notes += "\n\n[Xem luồng thao tác và các trạng thái giao diện](./ui-behavior.md)"
     spec_content = (
         spec_tpl.replace("{{FEATURE_TITLE}}", meta.get("title", feat_slug))
         .replace("{{FEATURE_SLUG}}", feat_slug)
@@ -353,7 +538,14 @@ def cmd_promote(args: argparse.Namespace) -> None:
         .replace("{{VERSION_HISTORY_LIST}}", "\n".join(history_lines) if history_lines else f"  - `{ver_slug}`")
         .replace("{{NOTES}}", ver_notes)
     )
-    (dest_feat_dir / "SPEC-NOTES.md").write_text(spec_content, encoding="utf-8")
+    spec_path = dest_feat_dir / "SPEC-NOTES.md"
+    if args.metadata_only:
+        update_spec_metadata(spec_path, spec_content, ver_slug, history_lines)
+        entry["metadata_only"] = True
+    else:
+        spec_path.write_text(spec_content, encoding="utf-8")
+        if entry:
+            entry.pop("metadata_only", None)
 
     meta["approved_version"] = ver_slug
     meta["promoted_at"] = now_iso()
@@ -370,6 +562,10 @@ def cmd_promote(args: argparse.Namespace) -> None:
     build_manifest()
 
     # Cập nhật README.md tại <project>/docs/02-mockups/README.md
+    if args.metadata_only:
+        update_catalog_entry(dest_mockups_root, meta, base_url)
+        print(f"[OK] Chỉ cập nhật metadata {feat_slug}/{ver_slug} tại {dest_feat_dir}")
+        return
     update_project_mockups_readme(dest_mockups_root, proj_slug, base_url)
 
     print(f"[OK] Đã chốt phiên bản '{ver_slug}' và chép sạch sẽ về: {dest_feat_dir}")
@@ -392,9 +588,11 @@ def update_project_mockups_readme(mockups_root: Path, proj_slug: str, base_url: 
                 elif "Đối tượng sử dụng" in line and "`" in line:
                     persona = line.split("`")[1]
         hub_link = f"[So sánh các bản nháp]({base_url}/viewer.html?project={proj_slug}&feature={d.name})" if base_url else "Trong kho mockup"
-        rows.append(f"| `{d.name}` | `{persona}` | `{approved_ver}` | [index.html](./{d.name}/index.html) · [SPEC-NOTES.md](./{d.name}/SPEC-NOTES.md) | {hub_link} |")
+        behavior_link = f" · [{BEHAVIOR}](./{d.name}/{BEHAVIOR})" if (d / BEHAVIOR).is_file() else ""
+        rows.append(f"| `{d.name}` | `{persona}` | `{approved_ver}` | [index.html](./{d.name}/index.html) · [SPEC-NOTES.md](./{d.name}/SPEC-NOTES.md){behavior_link} | {hub_link} |")
 
     table_body = "\n".join(rows) if rows else "| *(Chưa có mockup nào được chốt)* | - | - | - | - |"
+    architecture = "- [Kiến trúc thư mục mockup](./architecture.md)\n" if (mockups_root / "architecture.md").is_file() else ""
     readme_content = f"""# Danh mục Mockup Đã Chốt — `{proj_slug}`
 
 > Thư mục này **chỉ lưu trữ các phiên bản thiết kế đã được duyệt (Approved)** để làm căn cứ triển khai code thực tế.
@@ -402,7 +600,7 @@ def update_project_mockups_readme(mockups_root: Path, proj_slug: str, base_url: 
 
 - **Định hướng thiết kế dự án**: Xem [DESIGN-CONTEXT.md](./DESIGN-CONTEXT.md)
 
-## Danh sách Màn hình Đã Duyệt
+{architecture}## Danh sách Màn hình Đã Duyệt
 
 | Mã tính năng (Feature) | Đối tượng (Persona) | Bản chốt từ | File tại dự án | Lịch sử & So sánh |
 | :--- | :--- | :--- | :--- | :--- |
@@ -656,7 +854,7 @@ def agent_block(proj_slug: str) -> str:
     return (
         f"{BLOCK_BEGIN} — sinh bởi `proto init-project`, sửa ở kho mockup rồi chạy lại lệnh; không sửa tay -->\n"
         "## Thiết kế UI/UX (Mockup)\n"
-        "- Bối cảnh thiết kế: `docs/02-mockups/DESIGN-CONTEXT.md` · bản chốt: `docs/02-mockups/<màn-hình>/` (+ `SPEC-NOTES.md`).\n"
+        "- Bối cảnh thiết kế: `docs/02-mockups/DESIGN-CONTEXT.md` · bản chốt: `docs/02-mockups/<màn-hình>/` (+ `SPEC-NOTES.md` và `ui-behavior.md`).\n"
         f"- **Khi design** (tạo/sửa mockup, review UI): đọc `{STABLE_ROOT_DISPLAY}/skill/SKILL.md` và làm theo. "
         "Bản nháp KHÔNG đặt trong repo này mà ở kho mockup: "
         f"`{STABLE_ROOT_DISPLAY}/bin/proto new {proj_slug} <màn-hình> <version> --phase <Pxx>`.\n"
@@ -1122,15 +1320,13 @@ def handoff_status(project: str, feature: str, version: str, route: tuple[str, P
     dest = worktree / "docs" / "02-mockups" / feature
     notes = dest / "SPEC-NOTES.md"
     source = PROTOTYPES_DIR / project / feature / version
-    if notes.is_file() and any(
-        "Phiên bản được chốt" in line and f"`{version}`" in line for line in notes.read_text(encoding="utf-8").splitlines()
-    ):
-        files = version_ui_files(source)
-        if files and all((copied := dest / f.relative_to(source)).is_file() and copied.read_bytes() == f.read_bytes()
-                         for f in files):
-            return f"đã xác minh bàn giao tại {worktree}", True
     meta = feature_meta(project, feature)
     entry = version_entry(meta, version) or {}
+    if (source / "index.html").is_file() and notes.is_file() and any(
+        "Phiên bản được chốt" in line and f"`{version}`" in line for line in notes.read_text(encoding="utf-8").splitlines()
+    ):
+        if not handoff_mismatch(source, dest, entry.get("metadata_only", False)):
+            return f"đã xác minh bàn giao tại {worktree}", True
     # Đọc metadata cũ để chẩn đoán những checkout chưa chuyển đổi.
     if meta.get("approved_version") == version and (legacy_path := meta.get("promoted_to")):
         if Path(legacy_path).expanduser().resolve() != worktree:
@@ -1381,9 +1577,18 @@ def snapshot_rev(proj: str, feat: str, ver: str, rev: int) -> str:
     try:
         if run_cmd(["git", "rev-parse", "-q", "--verify", f"refs/tags/{tag}"], check=False).returncode == 0:
             fail(f"Tag {tag} đã tồn tại — rev{rev} đã được chụp trước đó.")
-        run_cmd(["git", "add", "--", rel])
-        if run_cmd(["git", "diff", "--cached", "--quiet", "--", rel], check=False).returncode != 0:
-            run_cmd(["git", "commit", "-m", f"chore(mockup): snapshot {proj}/{feat}/{ver} rev{rev}", "--", rel])
+        paths = [rel]
+        layout = layout_snapshot(ROOT_DIR / rel)
+        if layout:
+            shared = str(layout.relative_to(ROOT_DIR))
+            if run_cmd(["git", "ls-files", "--", shared]).stdout:
+                if run_cmd(["git", "status", "--porcelain", "--", shared]).stdout:
+                    fail(f"Khung {shared} đã thay đổi. Hãy tạo phiên bản khung mới.")
+            else:
+                paths.append(shared)
+        run_cmd(["git", "add", "--", *paths])
+        if run_cmd(["git", "diff", "--cached", "--quiet", "--", *paths], check=False).returncode != 0:
+            run_cmd(["git", "commit", "-m", f"chore(mockup): snapshot {proj}/{feat}/{ver} rev{rev}", "--", *paths])
         run_cmd(["git", "tag", tag])
     except subprocess.CalledProcessError as e:
         fail(f"git lỗi khi chụp snapshot: {(e.stderr or e.stdout or '').strip()}")
@@ -1398,7 +1603,7 @@ def append_revisions(ver_dir: Path, proj: str, feat: str, ver: str, block: str) 
                 "> Sửa tại chỗ theo finding review khi version CHƯA khóa (quy tắc: skill/REVIEW.md §9). "
                 "File này được publish — chỉ ghi ID finding, không chép số liệu nhạy cảm hay nội dung nghiệp vụ độc quyền.\n\n")
     with p.open("a", encoding="utf-8") as fh:
-        fh.write(head + block.rstrip() + "\n\n")
+        fh.write((head or "\n") + block.rstrip() + "\n")
     return p
 
 
@@ -2200,6 +2405,7 @@ def cmd_seal(args: argparse.Namespace) -> None:
     entry = version_entry(meta, ver)
     if entry is None:
         fail(f"{ver} chưa có trong meta.json của {feat}.")
+    check_outputs(ver_dir, entry, sealing=True)
     human_result = (args.human_review or "").strip()
     if args.human_review is not None and not human_result:
         fail("Cần kết luận đã duyệt để xác nhận chốt qua --human-review.")
@@ -2313,6 +2519,8 @@ def main() -> None:
     p_promote.add_argument("--to", required=True, help="Đường dẫn checkout dự án, phải khớp worktree nếu phase khai báo branch bàn giao")
     p_promote.add_argument("--notes", help="Ghi chú lý do chọn & lưu ý khi code")
     p_promote.add_argument("--skip-review", action="store_true", help="Bỏ qua cổng review 3 tầng (nêu lý do trong --notes)")
+    p_promote.add_argument("--metadata-only", action="store_true",
+                           help="Kiểm tra bản có sẵn và chỉ cập nhật phiên bản, lịch sử, link Hub")
     p_promote.set_defaults(func=cmd_promote)
 
     p_init_proj = sub.add_parser("init-project", help="Khởi tạo DESIGN-CONTEXT.md và README.md trong dự án")

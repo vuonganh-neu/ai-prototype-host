@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tra cứu đơn hàng · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/pub-header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-menu/portal-menu.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/otp-login.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-customer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/portal-menu/portal-menu.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <!-- Mẫu khối do app.js nhân bản -->
+    <template id="tpl-tracker-result"><div class="card"><div class="card-body"><h2 data-bind="code"></h2><p data-bind="subject"></p><p data-bind="meta"></p></div></div></template>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="public" data-title="Tra cứu đơn hàng">
+  <div data-part="proto-bar"></div>
+    <div class="portal-shell">
+      <div data-part="header">
+      </div>
+      <main class="pub-main">
+        <div class="portal-container">
+          <div style="max-width: 780px; margin: 0px auto;">
+            <h1 style="margin: 0px 0px 6px; font-family: var(--font-serif); font-size: 26px;"> Tra cứu Tiến độ Đơn kính &amp; Lịch hẹn </h1>
+            <p class="muted-xs" style="margin: 0px 0px 18px;"> Nhập mã đơn (<span class="mono">ORD-...</span>) hoặc mã lịch hẹn (<span class="mono">APT-...</span>) kèm số điện thoại đặt hàng để xem tiến độ gia công Lab trực tiếp. </p>
+            <form class="card" data-testid="tracker-form">
+              <div class="card-body">
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="trkCode">Mã đơn / Mã lịch hẹn *</label>
+                    <input id="trkCode" type="text" class="input mono" placeholder="VD: ORD-2611-001" data-testid="tracker-code-input" value="">
+                  </div>
+                  <div class="field">
+                    <label for="trkPhone">Số điện thoại xác thực *</label>
+                    <input id="trkPhone" type="tel" class="input mono" placeholder="0912345678" data-testid="tracker-phone-input" value="">
+                  </div>
+                  <div class="field" style="display: flex; flex-direction: column; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary" data-testid="tracker-submit-btn">Tra cứu tiến độ</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer">
+      </div>
+    </div>
+    <template id="ORD-2611-001">
+      <div class="card" data-testid="tracker-result-card" style="margin-top: 18px;">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <div>
+              <span class="mono" style="font-size: 17px; font-weight: 700;">ORD-2611-001</span>
+              <div class="muted-xs">
+                Khách hàng: Nguyễn M* Anh · Ngày tạo: 2026-11-18 10:15
+              </div>
+            </div>
+            <span class="badge badge-info">Đã xác nhận</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: rgb(248, 250, 250); padding: 12px; border-radius: 10px;">
+            <div>
+              <div class="muted-xs">
+                Tổng giá trị đơn
+              </div>
+              <div class="mono" style="font-weight: 700;">
+                2.950.000đ
+              </div>
+            </div>
+            <div>
+              <div class="muted-xs">
+                Đã thanh toán / Cọc
+              </div>
+              <div class="mono" style="font-weight: 700; color: rgb(6, 95, 70);">
+                1.500.000đ
+              </div>
+            </div>
+            <div>
+              <div class="muted-xs">
+                Còn lại khi nhận kính
+              </div>
+              <div class="mono" style="font-weight: 700; color: rgb(180, 83, 9);">
+                1.450.000đ
+              </div>
+            </div>
+          </div>
+          <div class="card" data-testid="tracker-lab-stepper">
+            <div class="card-body" style="padding: 14px;">
+              <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                <strong>Phiếu Lab JOB-2611-001 — Gọng Titanium Nhật Bản dáng tròn mảnh</strong>
+                <span class="muted-xs mono">Hẹn hoàn tất: 2026-11-19 17:00</span>
+              </div>
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600;">Tiến độ xưởng Lab 6 bước</span>
+                  <span class="badge badge-warn">4. Cắt mài &amp; Lắp</span>
+                </div>
+                <div class="lab-stepper">
+                  <div class="lab-step-item done" data-stage="CONFIRMED">
+                    <div>
+                      1. Xác nhận
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="PREP">
+                    <div>
+                      2. Chuẩn bị phôi
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="PRE_INSPECT">
+                    <div>
+                      3. Tiền kiểm
+                    </div>
+                  </div>
+                  <div class="lab-step-item current" data-stage="CUT_MOUNT">
+                    <div>
+                      4. Cắt mài &amp; Lắp
+                    </div>
+                  </div>
+                  <div class="lab-step-item pending" data-stage="QC">
+                    <div>
+                      5. Kiểm tra QC
+                    </div>
+                  </div>
+                  <div class="lab-step-item pending" data-stage="READY">
+                    <div>
+                      6. Sẵn sàng giao
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template id="ORD-2611-002">
+      <div class="card" data-testid="tracker-result-card" style="margin-top: 18px;">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <div>
+              <span class="mono" style="font-size: 17px; font-weight: 700;">ORD-2611-002</span>
+              <div class="muted-xs">
+                Khách hàng: Trần Q* Bảo · Ngày tạo: 2026-11-17 15:40
+              </div>
+            </div>
+            <span class="badge badge-info">Đã xác nhận</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: rgb(248, 250, 250); padding: 12px; border-radius: 10px;">
+            <div>
+              <div class="muted-xs">
+                Tổng giá trị đơn
+              </div>
+              <div class="mono" style="font-weight: 700;">
+                2.130.000đ
+              </div>
+            </div>
+            <div>
+              <div class="muted-xs">
+                Đã thanh toán / Cọc
+              </div>
+              <div class="mono" style="font-weight: 700; color: rgb(6, 95, 70);">
+                1.000.000đ
+              </div>
+            </div>
+            <div>
+              <div class="muted-xs">
+                Còn lại khi nhận kính
+              </div>
+              <div class="mono" style="font-weight: 700; color: rgb(180, 83, 9);">
+                1.130.000đ
+              </div>
+            </div>
+          </div>
+          <div class="card" data-testid="tracker-lab-stepper">
+            <div class="card-body" style="padding: 14px;">
+              <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                <strong>Phiếu Lab JOB-2611-002 — Gọng Acetate đồi mồi dáng vuông cổ điển</strong>
+                <span class="muted-xs mono">Hẹn hoàn tất: 2026-11-19 14:00</span>
+              </div>
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600;">Tiến độ xưởng Lab 6 bước</span>
+                  <span class="badge badge-teal">5. Kiểm tra QC</span>
+                </div>
+                <div class="lab-stepper">
+                  <div class="lab-step-item done" data-stage="CONFIRMED">
+                    <div>
+                      1. Xác nhận
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="PREP">
+                    <div>
+                      2. Chuẩn bị phôi
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="PRE_INSPECT">
+                    <div>
+                      3. Tiền kiểm
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="CUT_MOUNT">
+                    <div>
+                      4. Cắt mài &amp; Lắp
+                    </div>
+                  </div>
+                  <div class="lab-step-item current" data-stage="QC">
+                    <div>
+                      5. Kiểm tra QC
+                    </div>
+                  </div>
+                  <div class="lab-step-item pending" data-stage="READY">
+                    <div>
+                      6. Sẵn sàng giao
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template id="ORD-2611-003">
+      <div class="card" data-testid="tracker-result-card" style="margin-top: 18px;">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <div>
+              <span class="mono" style="font-size: 17px; font-weight: 700;">ORD-2611-003</span>
+              <div class="muted-xs">
+                Khách hàng: Bùi T* Lan · Ngày tạo: 2026-11-16 11:05
+              </div>
+            </div>
+            <span class="badge badge-ok">Hoàn tất</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: rgb(248, 250, 250); padding: 12px; border-radius: 10px;">
+            <div>
+              <div class="muted-xs">
+                Tổng giá trị đơn
+              </div>
+              <div class="mono" style="font-weight: 700;">
+                2.300.000đ
+              </div>
+            </div>
+            <div>
+              <div class="muted-xs">
+                Đã thanh toán / Cọc
+              </div>
+              <div class="mono" style="font-weight: 700; color: rgb(6, 95, 70);">
+                2.300.000đ
+              </div>
+            </div>
+            <div>
+              <div class="muted-xs">
+                Còn lại khi nhận kính
+              </div>
+              <div class="mono" style="font-weight: 700; color: rgb(180, 83, 9);">
+                0đ
+              </div>
+            </div>
+          </div>
+          <div class="card" data-testid="tracker-lab-stepper">
+            <div class="card-body" style="padding: 14px;">
+              <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                <strong>Phiếu Lab JOB-2611-003 — Gọng thể thao ôm mặt chống trượt</strong>
+                <span class="muted-xs mono">Hẹn hoàn tất: 2026-11-19 16:00</span>
+              </div>
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <span class="muted-xs" style="font-weight: 600;">Tiến độ xưởng Lab 6 bước</span>
+                  <span class="badge badge-ok">6. Sẵn sàng giao</span>
+                </div>
+                <div class="lab-stepper">
+                  <div class="lab-step-item done" data-stage="CONFIRMED">
+                    <div>
+                      1. Xác nhận
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="PREP">
+                    <div>
+                      2. Chuẩn bị phôi
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="PRE_INSPECT">
+                    <div>
+                      3. Tiền kiểm
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="CUT_MOUNT">
+                    <div>
+                      4. Cắt mài &amp; Lắp
+                    </div>
+                  </div>
+                  <div class="lab-step-item done" data-stage="QC">
+                    <div>
+                      5. Kiểm tra QC
+                    </div>
+                  </div>
+                  <div class="lab-step-item current" data-stage="READY">
+                    <div>
+                      6. Sẵn sàng giao
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

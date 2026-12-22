@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSKH tự động và Zalo · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="CSKH tự động và Zalo">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">CSKH Tự động &amp; Zalo OA Outbox</h1>
+                <p class="page-sub">Quản lý kịch bản nhắc lịch tái khám, thích nghi kính mới và giám sát hàng đợi gửi tin Zalo OA.</p>
+              </div>
+            </div>
+            <div class="split-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Kịch bản CSKH tự động (CRM Automation)</h2>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
+                  <div style="border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <strong>Hỏi thăm thích nghi kính mới</strong>
+                        <div class="muted-xs">
+                          Sau bàn giao kính 7 ngày · Kênh: Zalo OA
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-xs btn-primary">Đang bật</button>
+                    </div>
+                    <div class="muted-xs" style="margin-top: 8px; padding: 8px; background: var(--bg-subtle); border-radius: 6px;">
+                      Chào {{name}}, sau 7 ngày đeo kính mới bạn thấy có êm mắt không? Cần cân chỉnh gọng miễn phí hãy ghé 148 Xã Đàn nhé!
+                    </div>
+                  </div>
+                  <div style="border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <strong>Nhắc tái khám định kỳ 6 tháng</strong>
+                        <div class="muted-xs">
+                          Sau lần đo mắt gần nhất 180 ngày · Kênh: Zalo OA
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-xs btn-primary">Đang bật</button>
+                    </div>
+                    <div class="muted-xs" style="margin-top: 8px; padding: 8px; background: var(--bg-subtle); border-radius: 6px;">
+                      Chào {{name}}, đã 6 tháng từ lần đo mắt gần nhất. Đặt lịch kiểm tra thị lực miễn phí cùng KTV Minh Quang nhé!
+                    </div>
+                  </div>
+                  <div style="border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <strong>Nhắc lịch hẹn tự động</strong>
+                        <div class="muted-xs">
+                          Trước giờ hẹn 2 tiếng · Kênh: Zalo OA
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-xs btn-primary">Đang bật</button>
+                    </div>
+                    <div class="muted-xs" style="margin-top: 8px; padding: 8px; background: var(--bg-subtle); border-radius: 6px;">
+                      Nhắc lịch hẹn của bạn tại Minh Quang Optical lúc {{time}} hôm nay.
+                    </div>
+                  </div>
+                  <div style="border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                      <div>
+                        <strong>Thông báo hoàn tất gia công Lab</strong>
+                        <div class="muted-xs">
+                          Ngay khi QC đạt 4/4 (READY) · Kênh: Zalo OA
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-xs btn-primary">Đang bật</button>
+                    </div>
+                    <div class="muted-xs" style="margin-top: 8px; padding: 8px; background: var(--bg-subtle); border-radius: 6px;">
+                      Bộ kính {{frame}} của bạn đã hoàn tất QC và sẵn sàng bàn giao!
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Nhật ký gửi Zalo OA (2)</h2>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Khách hàng</th>
+                        <th>Sự kiện &amp; Nội dung</th>
+                        <th>Trạng thái</th>
+                        <th>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>Nguyễn Minh Anh</strong>
+                          <div class="muted-xs mono">
+                            0912345678
+                          </div>
+                        </td>
+                        <td>
+                          <div class="mono muted-xs">
+                            ORDER_DEPOSIT_CONFIRMED · 2026-11-18 10:19
+                          </div>
+                          <div style="font-size: 12.5px;">
+                            Minh Quang Optical xác nhận cọc 1.500.000đ cho đơn ORD-2611-001.
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge badge-ok">Đã gửi</span>
+                        </td>
+                        <td style="text-align: right;">
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Bùi Thị Lan</strong>
+                          <div class="muted-xs mono">
+                            0901000008
+                          </div>
+                        </td>
+                        <td>
+                          <div class="mono muted-xs">
+                            LAB_JOB_READY · 2026-11-18 16:05
+                          </div>
+                          <div style="font-size: 12.5px;">
+                            Kính mã JOB-2611-003 đã hoàn tất QC và sẵn sàng bàn giao. (Lỗi: Khách chưa liên kết Zalo OA)
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge badge-err">Lỗi / Chưa liên kết</span>
+                        </td>
+                        <td style="text-align: right;">
+                          <button type="button" class="btn btn-xs" data-testid="crm-zalo-retry-btn"> Gửi lại </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <div data-part="footer">
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

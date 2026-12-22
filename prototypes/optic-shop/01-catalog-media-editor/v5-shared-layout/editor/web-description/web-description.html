@@ -1,0 +1,48 @@
+<!-- Tab 3: mô tả Website -->
+<template id="tpl-webdesc-tab">
+  <div class="callout callout-teal" style="margin-top:0;margin-bottom:12px">
+    <div><strong>Trình soạn thảo theo Schema giới hạn (An toàn XSS):</strong> Lưu cấu trúc JSON + lọc thẻ nguy hiểm khi hiển thị. Chỉ cho phép <code>h3, p, ul, strong, em, sup</code> và 2 khối tái sử dụng.</div>
+    <span class="badge badge-ok">Đã bật Sanitizer</span>
+  </div>
+  <div class="editor-shell">
+    <div class="editor-toolbar">
+      <button type="button" class="editor-tool-btn" id="docUndoBtn">Hoàn tác</button>
+      <button type="button" class="editor-tool-btn" id="docRedoBtn">Làm lại</button>
+      <button type="button" class="editor-tool-btn" data-add-block="heading">+ Tiêu đề H3</button>
+      <button type="button" class="editor-tool-btn" data-add-block="paragraph">+ Đoạn văn</button>
+      <button type="button" class="editor-tool-btn" data-add-block="bullets">+ Danh sách</button>
+      <button type="button" class="editor-tool-btn" data-add-block="spec_table">+ Bảng thông số</button>
+      <button type="button" class="editor-tool-btn" data-add-block="optometrist_box">+ Hộp KTV</button>
+      <button type="button" class="editor-tool-btn" id="cleanPasteDemoBtn">Dán sạch từ Word</button>
+    </div>
+    <div class="editor-blocks"></div>
+  </div>
+  <div class="section-head" style="margin-top:16px">
+    <h3 class="section-title">Xem trước nội dung đã Sanitize</h3>
+    <button type="button" class="btn btn-secondary btn-sm" id="toggleMobileDescBtn"></button>
+  </div>
+  <div class="editor-preview-frame" id="liveSanitizedPreview"></div>
+</template>
+<template id="tpl-editor-block">
+  <div class="editor-block-card">
+    <div class="editor-block-head">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:12px;font-weight:700;color:#4B5B58" data-bind="label"></span>
+        <span class="badge badge-ok" data-approved>Đã duyệt</span><span class="badge badge-warn" data-unapproved>Chưa duyệt — ẩn trên Website</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn btn-secondary btn-sm" data-move-up>↑</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" data-del-block>Xóa khối</button>
+      </div>
+    </div>
+    <div class="muted-xs" data-spec-note>Tự động lấy thông số mới nhất từ Tab 1 khi hiển thị lên Website.</div>
+    <textarea class="textarea" data-block-idx></textarea>
+    <div class="approval-row" data-approval>
+      <label class="toggle-inline">
+        <input type="checkbox" data-opt-approve />
+        <span>Đã được KTV có chứng chỉ duyệt</span>
+      </label>
+      <input type="text" class="input" data-opt-approver placeholder="Tên KTV &amp; số CCHN (vd: KTV. Nguyễn Minh Tâm · CCHN-...)" />
+    </div>
+  </div>
+</template>

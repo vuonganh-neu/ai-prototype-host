@@ -1,0 +1,35 @@
+{
+  "project": "optic-shop",
+  "slug": "23-virtual-try-on",
+  "title": "Phòng thử kính ảo",
+  "domain": "02-management-saas",
+  "persona": "consumer-reader",
+  "approved_version": "v1-shared-layout",
+  "versions": [
+    {
+      "version": "v1-shared-layout",
+      "created_at": "2026-12-22T11:44:28+07:00",
+      "phase": "",
+      "stage": "",
+      "notes": "Đồng bộ Phòng thử kính ảo từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "behavior_required": true,
+      "layout_hash": "9b05b0d07c78f0a0",
+      "behavior_hash": "4dfd5e9865a8f502ffad55b10a499c572d3a974763c8d9d836bf9736fd9c8776",
+      "sealed_at": "2026-12-22T11:45:53+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-22T11:45:53+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã chốt cấu trúc mockup optic-shop 4635dcf và đồng ý khóa phiên bản đồng bộ. Chưa bàn giao về dự án.",
+        "ui_hash": "66e7406c4f7540a8"
+      },
+      "metadata_only": true,
+      "promoted_at": "2026-12-22T12:05:26+07:00"
+    }
+  ],
+  "promoted_at": "2026-12-22T12:05:26+07:00"
+}

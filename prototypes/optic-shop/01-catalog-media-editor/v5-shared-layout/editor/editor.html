@@ -1,0 +1,102 @@
+<!-- Slide-over Editor Drawer (Wide 940px per D02-002) -->
+<div id="drawerBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+<aside id="editorDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-eyebrow" id="drawerEyebrow">CHỈNH SỬA SẢN PHẨM</div>
+      <h2 class="drawer-title" id="drawerTitle">Gọng Titanium Nhật Bản dáng tròn mảnh</h2>
+    </div>
+    <div class="drawer-head-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="openWebPreviewBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Xem trước Website</span>
+      </button>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Đóng khung chỉnh sửa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Validation Summary Banner (C-07) -->
+  <div id="formErrorBanner" class="error-banner hidden" role="alert"></div>
+
+  <!-- Editor Section Tabs -->
+  <div class="drawer-tabs" role="tablist" aria-label="Các mục chỉnh sửa sản phẩm">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="specs">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>1. Thông tin, Biến thể &amp; Thông số</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="media">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+      <span>2. Ảnh theo biến thể &amp; Video 360°</span>
+      <span class="tab-count" id="mediaCountBadge">0</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="webdesc">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+      <span>3. Mô tả Website</span>
+    </button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody"></div>
+
+  <div class="drawer-foot">
+    <div class="drawer-foot-left">
+      <label class="toggle-inline" for="publishToggle">
+        <input type="checkbox" id="publishToggle" />
+        <span>Hiển thị công khai trên Website</span>
+      </label>
+      <span id="unsavedBadge" class="unsaved-pill hidden">Chưa lưu thay đổi</span>
+    </div>
+    <div class="drawer-foot-actions">
+      <button type="button" class="btn btn-secondary" id="cancelDrawerBtn">Hủy</button>
+      <button type="button" class="btn btn-primary" id="saveProductBtn">Lưu sản phẩm</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Confirm Dialog Modal (C-01 Unsaved Changes & B-03 Category Switch) -->
+<div id="confirmBackdrop" class="backdrop confirm-backdrop hidden" aria-hidden="true"></div>
+<div id="confirmModal" class="confirm-modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+  <div class="confirm-head">
+    <h3 class="confirm-title" id="confirmTitle">Xác nhận</h3>
+  </div>
+  <p class="confirm-message" id="confirmMessage"></p>
+  <div class="confirm-actions">
+    <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Tiếp tục sửa</button>
+    <button type="button" class="btn btn-primary" id="confirmOkBtn">Xác nhận</button>
+  </div>
+</div>
+
+<template id="tpl-error-banner"><strong>Chưa thể lưu sản phẩm (<span data-bind="n"></span> lỗi cần sửa):</strong><ul></ul></template>
+
+<!-- Khối dùng chung trong drawer -->
+<template id="tpl-field-error"><div class="field-error"></div></template>
+<template id="tpl-chip-toggle"><label class="chip-toggle"><input type="checkbox" /><span></span></label></template>
+
+<template id="tpl-variant-pill">
+  <button type="button" class="variant-pill">
+    <span class="swatch-dot"></span>
+    <span data-bind="name"></span>
+  </button>
+</template>
+
+<template id="tpl-video-empty"><div class="muted-xs">Chưa có link video 360°</div></template>
+<template id="tpl-video-invalid"><div class="field-error">Chỉ chấp nhận đường dẫn video hợp lệ bắt đầu bằng https://</div></template>
+<template id="tpl-video-embed"><iframe data-bind-attr="src:url" title="Video 360 độ sản phẩm" allowfullscreen></iframe></template>
+<template id="tpl-video-link"><div style="padding:18px;text-align:center"><div style="font-weight:700;margin-bottom:6px">Video 360° ngoài (HTTPS)</div><div class="mono muted-xs" data-bind="url"></div></div></template>
+<template id="tpl-doc-strong"><strong></strong></template>
+<template id="tpl-doc-em"><em></em></template>
+<template id="tpl-doc-sup"><sup></sup></template>
+<template id="tpl-doc-h3"><h3></h3></template>
+<template id="tpl-doc-p"><p></p></template>
+<template id="tpl-doc-ul"><ul></ul></template>
+<template id="tpl-doc-li"><li></li></template>
+<template id="tpl-spec-summary"><div class="reusable-box"><strong>Bảng thông số kỹ thuật (Khối tự đồng bộ)</strong><table style="width:100%;margin-top:6px;border-collapse:collapse;font-size:12.5px"><tbody></tbody></table></div></template>
+<template id="tpl-spec-row"><tr><td style="padding:3px 6px 3px 0;color:#4B5B58;width:42%" data-bind="name"></td><td style="padding:3px 0;font-weight:600" data-bind="value"></td></tr></template>
+<template id="tpl-doc-empty"><p class="muted-xs">Chưa có nội dung mô tả Website.</p></template>
+<template id="tpl-doc-body"><div class="safe-html-render"></div></template>
+<template id="tpl-doc-approved"><div class="reusable-box" style="background:#E0F2FE;border-color:#BAE6FD;color:#0369A1">
+  <strong>Khuyến nghị chuyên môn</strong> <span class="muted-xs" style="color:#0369A1">(Đã duyệt bởi: <span data-bind="approver"></span>)</span>
+  <div style="margin-top:4px" data-content></div>
+</div></template>
+<template id="tpl-doc-pending"><div class="reusable-box" style="background:#FEF3C7;border-color:#FDE68A;color:#B45309"><strong>Khối khuyến nghị chuyên môn (Chưa duyệt — ẩn trên Website):</strong> Cần người có chứng chỉ khúc xạ nhập tên và xác nhận duyệt trước khi hiển thị công khai.</div></template>

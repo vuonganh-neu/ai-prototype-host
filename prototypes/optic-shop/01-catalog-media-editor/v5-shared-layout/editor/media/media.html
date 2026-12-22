@@ -1,0 +1,37 @@
+<!-- Tab 2: ảnh theo biến thể & video -->
+<template id="tpl-media-tab">
+  <div class="variant-media-bar" data-variant-bar>
+    <span style="font-size:12.5px;font-weight:700;color:#4B5B58">Đang quản lý ảnh cho biến thể:</span>
+  </div>
+  <div class="media-grid"></div>
+  <div class="section-block" style="margin-top:14px">
+    <div class="section-head"><h3 class="section-title">Video quay 360° sản phẩm (Hiển thị tab Video 360° trên Website)</h3></div>
+    <div class="url-row">
+      <input type="url" id="videoUrlInput" class="input" aria-label="Đường dẫn Video 360 độ" placeholder="Dán link YouTube hoặc MP4 (https://...)" />
+      <button type="button" class="btn btn-secondary btn-sm" id="applyVideoBtn">Cập nhật Video</button>
+    </div>
+    <div style="margin-top:10px;height:190px;border:1px solid #E5EBEB;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#F7F9F9" data-video-box></div>
+  </div>
+</template>
+
+<template id="tpl-media-slot">
+  <div class="media-slot">
+    <div class="media-slot-head">
+      <span class="media-slot-title" data-bind="label"></span>
+      <span class="badge badge-ok" data-has>Đã có ảnh</span><span class="badge badge-neutral" data-empty>Trống</span>
+    </div>
+    <div class="media-preview-box"><img data-has /><span class="muted-xs" data-empty>Chưa có ảnh cho góc này</span></div>
+    <div class="media-actions">
+      <label class="btn btn-secondary btn-sm" style="cursor:pointer">
+        <span>Tải / Thay ảnh</span>
+        <input type="file" accept="image/*" data-upload-angle style="display:none" />
+      </label>
+      <button type="button" class="btn btn-secondary btn-sm" data-sample-angle>Dùng ảnh mẫu</button>
+      <button type="button" class="btn btn-danger-ghost btn-sm" data-clear-angle data-has>Xóa</button>
+    </div>
+    <div class="url-row">
+      <input type="url" class="input" placeholder="Dán URL ảnh https://..." />
+      <button type="button" class="btn btn-secondary btn-sm" data-apply-url>Áp dụng</button>
+    </div>
+  </div>
+</template>

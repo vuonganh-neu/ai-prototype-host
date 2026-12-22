@@ -1,0 +1,35 @@
+{
+  "project": "optic-shop",
+  "slug": "09-store-dashboard",
+  "title": "Tổng quan cửa hàng",
+  "domain": "02-management-saas",
+  "persona": "operator-admin",
+  "approved_version": "v1-shared-layout",
+  "versions": [
+    {
+      "version": "v1-shared-layout",
+      "created_at": "2026-12-22T11:44:27+07:00",
+      "phase": "",
+      "stage": "",
+      "notes": "Đồng bộ Tổng quan cửa hàng từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "behavior_required": true,
+      "layout_hash": "9b05b0d07c78f0a0",
+      "behavior_hash": "7f68e6c486eca58f421437e616042eda85c32db98232c2d623aaa66d9c41bd52",
+      "sealed_at": "2026-12-22T11:45:50+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-22T11:45:50+07:00",
+        "rev": 1,
+        "result": "Chủ dự án đã chốt cấu trúc mockup optic-shop 4635dcf và đồng ý khóa phiên bản đồng bộ. Chưa bàn giao về dự án.",
+        "ui_hash": "019d4003daae14f1"
+      },
+      "metadata_only": true,
+      "promoted_at": "2026-12-22T12:05:24+07:00"
+    }
+  ],
+  "promoted_at": "2026-12-22T12:05:24+07:00"
+}

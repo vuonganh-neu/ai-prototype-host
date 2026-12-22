@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập khách hàng (OTP) — v2-shared-layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/header/pub-header.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/portal-menu/portal-menu.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/portal.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/otp-login.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/portal-customer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="../../00-layout/v1/mockup.js"></script>
+  <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+  <script defer src="../../00-layout/v1/header/header.js"></script>
+  <script defer src="../../00-layout/v1/portal-menu/portal-menu.js"></script>
+  <script defer src="../../00-layout/v1/footer/footer.js"></script>
+</head>
+<body data-surface="public" data-title="Đăng nhập khách hàng (OTP)">
+  <!-- Thanh menu mockup: công cụ demo, KHÔNG thuộc sản phẩm. Frontend thật hiện "Mã thử (MOCK)" trên form khi backend chạy chế độ thử. -->
+  <div data-part="proto-bar">
+    <div class="proto-field">
+      <label for="demoPhone" class="proto-lbl">SĐT thử</label>
+      <select id="demoPhone" class="select select-sm" data-testid="mock.phone.select">
+        <option value="">Chọn SĐT thử…</option>
+        <option value="0912345678">0912345678 · Một hồ sơ → vào thẳng tra cứu</option>
+        <option value="0936778899">0936778899 · Nhiều hồ sơ (3) → chọn hồ sơ</option>
+        <option value="0969000111">0969000111 · Chưa có hồ sơ (hợp lệ, chưa từng mua)</option>
+        <option value="09123">09123 · Sai định dạng (thiếu số)</option>
+      </select>
+    </div>
+    <div class="pill-group" aria-label="Tua nhanh trạng thái">
+      <button type="button" class="btn" data-demo="skipCooldown">Bỏ đếm ngược</button>
+      <button type="button" class="btn" data-demo="expire">Cho mã hết hạn</button>
+      <button type="button" class="btn" data-demo="fillWrong">Điền mã sai</button>
+      <button type="button" class="btn" data-demo="fillRight">Điền mã đúng</button>
+      <button type="button" class="btn" data-demo="unlock">Mở khoá</button>
+      <button type="button" class="btn" data-demo="reset">Làm lại</button>
+    </div>
+    <label class="proto-check"><input type="checkbox" id="demoFast" /> Rút ngắn thời gian</label>
+    <label class="proto-check"><input type="checkbox" id="demoBanner" checked /> Hiện mã thử trên form</label>
+    <details class="proto-pop" data-slot-meta>
+      <summary>Ghi chú demo</summary>
+      <div class="proto-pop-panel">
+        <h3>Tin nhắn giả lập (không gửi thật)</h3>
+        <div class="proto-pop-box" id="demoSms"><span class="muted">Chưa có mã nào được sinh.</span></div>
+        <template id="tpl-sms">Gửi tới <b class="mono" data-bind="phone"></b>:<br/>Minh Quang gửi mã xác thực của bạn: <b class="mono" data-bind="code"></b><br/><span class="muted" data-bind="meta"></span></template>
+        <template id="tpl-sms-empty"><span class="muted">Chưa có mã nào được sinh.</span></template>
+        <h3>Kết quả bàn giao cho màn 06</h3>
+        <pre class="proto-pop-pre" id="demoOut">// chưa xác thực</pre>
+        <h3>Giả định chờ DEC-030 (P03)</h3>
+        <ul>
+          <li>Mã 6 số, hiệu lực 5 phút.</li>
+          <li>Gửi lại sau 60 giây; tối đa 3 lần gửi / 15 phút.</li>
+          <li>Tối đa 5 lần nhập sai / mã; vượt thì khoá 15 phút (theo mức DEC-015).</li>
+          <li>Kênh nhận mã: Zalo OA hoặc email theo kênh đã đăng ký — chưa chốt, UI chỉ nói “kênh đã đăng ký”.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div data-part="header" class="no-print"></div>
+
+  <!-- Giống frontend /login: pub-main > portal-container > .otp-root. Mỗi bước là một khối tĩnh; JS chỉ bật/tắt `hidden` và điền dữ liệu. -->
+  <main class="pub-main">
+    <div class="portal-container">
+      <div id="otpRoot" class="otp-root" aria-live="polite">
+        <!-- Bước 1/3: nhập SĐT -->
+        <section class="otp-card" data-testid="otp.step.phone" data-step="phone" hidden>
+          <p class="steps-label">Bước 1/3</p><ol class="steps" aria-hidden="true"><li class="on"></li><li class=""></li><li class=""></li></ol>
+          <div class="otp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h1 class="otp-title">Xem đơn kính &amp; Sổ Kính của bạn</h1>
+          <p class="otp-lead">Nhập số điện thoại đã đăng ký tại cửa hàng. Chúng tôi gửi <b>mã xác thực 6 số</b> qua kênh bạn đã đăng ký — không cần nhớ mã khách hàng.</p>
+          <div class="note info" role="status" data-el="notice" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-bind="notice"></span></div>
+          <form id="fPhone" novalidate>
+            <div class="field"><label for="phone">Số điện thoại</label>
+              <div class="ctl" id="phoneCtl"><span class="prefix" aria-hidden="true">+84</span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="0912 345 678" aria-describedby="phoneHint" data-testid="otp.phone" value="" /></div>
+              <!-- Gợi ý theo số đang gõ (hint/warn/ok) và lỗi khi gửi (err); nội dung do phoneGuide() trong app.js chọn -->
+              <div class="hint" id="phoneHint" role="status"><span>Nhập số điện thoại bạn đã đăng ký tại cửa hàng. Ví dụ: 0912 345 678.</span></div></div>
+            <label class="chip chip-block"><input type="checkbox" id="remember" checked /><span>Nhớ thiết bị này 30 ngày <span class="muted">(giả định)</span></span></label>
+            <div style="height:16px"></div>
+            <button class="btn btn-primary btn-block" type="submit" data-testid="otp.send">Gửi mã xác thực</button>
+          </form>
+          <div class="divider"></div>
+          <p class="help"><b>Chưa từng mua hàng tại cửa hàng?</b> Bạn chưa có Sổ Kính — hãy đến cửa hàng hoặc đặt lịch đo mắt để được tạo hồ sơ.</p>
+        </section>
+
+        <!-- Bước 2/3: nhập mã OTP -->
+        <section class="otp-card" data-testid="otp.step.code" data-step="otp" hidden>
+          <p class="steps-label">Bước 2/3</p><ol class="steps" aria-hidden="true"><li class="on"></li><li class="on"></li><li class=""></li></ol>
+          <div class="otp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h1 class="otp-title">Nhập mã xác thực</h1>
+          <p class="otp-lead">Mã 6 số đã gửi tới số <b class="mono" data-bind="masked"></b> qua kênh bạn đã đăng ký. Mã có hiệu lực <b data-bind="ttl"></b>.</p>
+          <!-- Như frontend: mã thử hiện trên form khi bật "Hiện mã thử trên form" ở thanh menu mockup -->
+          <div class="note info" role="status" data-testid="otp.devCode" data-el="sms" hidden><span>Mã thử (MOCK): <b class="mono" data-bind="code"></b></span></div>
+          <div class="note ok" role="status" data-el="otpMsg" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span data-bind="otpMsg"></span></div>
+          <div id="expiredBox"><div class="note warn" role="alert" data-testid="otp.expired" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>Mã đã hết hạn.</b> Vì an toàn, mã chỉ dùng được trong thời gian ngắn. Bấm “Gửi mã mới” để nhận mã khác.</span></div></div>
+          <div class="field"><span class="field-label" id="otpLbl">Mã xác thực</span>
+            <div class="otp-boxes" id="boxes" role="group" aria-labelledby="otpLbl">
+              <input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Số thứ 1" data-i="0" />
+              <input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Số thứ 2" data-i="1" />
+              <input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Số thứ 3" data-i="2" />
+              <input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Số thứ 4" data-i="3" />
+              <input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Số thứ 5" data-i="4" />
+              <input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Số thứ 6" data-i="5" />
+            </div>
+            <!-- Mặc định: hướng dẫn; sai mã: warn/err kèm số lượt còn lại -->
+            <div class="hint" id="otpHint" role="status"><span>Nhập đủ 6 số, hoặc dán mã từ tin nhắn. Hệ thống tự kiểm tra khi đủ số.</span></div></div>
+          <p class="help" id="validity">Mã còn hiệu lực: <span class="timer" id="vTimer"></span></p>
+          <div class="divider"></div>
+          <!-- Nút gửi lại: “Gửi lại mã sau m:ss” (đang đếm) · “Gửi lại mã” · “Gửi mã mới” (mã đã hết hạn) -->
+          <div class="row"><button class="btn btn-sm" id="resend" type="button" data-testid="otp.resend"></button><button class="link" id="changePhone" type="button">Đổi số điện thoại</button></div>
+          <p class="help" id="sendsLeft" style="margin-top:8px"></p>
+        </section>
+
+        <!-- Bước 3/3: một SĐT nhiều hồ sơ → chọn hồ sơ -->
+        <section class="otp-card" data-testid="otp.step.profile" data-step="profile" hidden>
+          <p class="steps-label">Bước 3/3</p><ol class="steps" aria-hidden="true"><li class="on"></li><li class="on"></li><li class="on"></li></ol>
+          <div class="otp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h1 class="otp-title">Bạn muốn xem Sổ Kính của ai?</h1>
+          <p class="otp-lead">Số <b class="mono" data-bind="masked"></b> đang dùng chung cho <b data-bind="profileCount"></b>. Chọn hồ sơ bạn muốn xem; có thể đổi lại bất cứ lúc nào.</p>
+          <ul class="profiles" data-el="profiles"></ul>
+          <p class="help">Không thấy hồ sơ của bạn? Báo nhân viên cửa hàng để gộp hồ sơ vào số này.</p>
+        </section>
+
+        <!-- SĐT hợp lệ nhưng chưa có hồ sơ (chỉ lộ sau khi xác thực OTP, tránh dò số) -->
+        <section class="otp-card" data-testid="otp.step.noprofile" data-step="noprofile" hidden>
+          <div class="otp-icon warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></svg></div>
+          <h1 class="otp-title">Số này chưa có Sổ Kính</h1>
+          <p class="otp-lead">Bạn đã xác thực số <b class="mono" data-bind="masked"></b> thành công, nhưng cửa hàng chưa có hồ sơ khách hàng gắn với số này.</p>
+          <div class="note info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sổ Kính được tạo lần đầu khi bạn đo mắt hoặc mua kính tại cửa hàng.</span></div>
+          <div class="stack">
+            <button class="btn btn-primary btn-block" type="button" data-testid="otp.book">Đặt lịch đo mắt</button>
+            <button class="btn btn-block" type="button" id="otherPhone" data-testid="otp.otherPhone">Thử số điện thoại khác</button></div>
+          <div class="divider"></div><p class="help"><b>Từng mua kính nhưng dùng số khác?</b> Hãy thử số bạn đã đưa cho cửa hàng, hoặc gọi 024 3888 9999 để nhân viên cập nhật số.</p>
+        </section>
+
+        <!-- Khoá: vượt giới hạn gửi mã (SEND_LIMIT) hoặc nhập sai (ATTEMPT_LIMIT) -->
+        <section class="otp-card" data-testid="otp.step.locked" data-step="locked" hidden>
+          <div class="otp-icon err"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h1 class="otp-title"><span data-lock="ATTEMPT_LIMIT">Nhập sai quá nhiều lần</span><span data-lock="SEND_LIMIT">Đã gửi mã quá nhiều lần</span></h1>
+          <p class="otp-lead"><span data-lock="ATTEMPT_LIMIT">Để bảo vệ Sổ Kính của bạn, chúng tôi tạm khoá xác thực với số <b class="mono" data-bind="masked"></b>.</span><span data-lock="SEND_LIMIT">Bạn đã dùng hết lượt gửi mã cho số <b class="mono" data-bind="masked"></b> trong thời gian ngắn.</span></p>
+          <div class="note err" role="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg><span>Bạn có thể thử lại sau <span class="timer" id="lockTimer"></span>.</span></div>
+          <div class="stack"><button class="btn btn-block" type="button" id="backPhone" disabled data-testid="otp.retry">Thử lại</button>
+            <button class="btn btn-block btn-ghost" type="button" id="otherPhone2">Dùng số điện thoại khác</button></div>
+          <div class="divider"></div><p class="help"><b>Cần xem đơn gấp?</b> Gọi cửa hàng <b>024 3888 9999</b>, nhân viên sẽ hỗ trợ sau khi xác minh bạn.</p>
+        </section>
+
+        <!-- Thành công: bàn giao cho màn 06 -->
+        <section class="otp-card" data-testid="otp.step.done" data-step="done" hidden>
+          <div class="otp-icon ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h1 class="otp-title">Xin chào, <span data-bind="firstName"></span>!</h1>
+          <p class="otp-lead">Xác thực thành công. Bạn đang xem Sổ Kính của <b data-bind="name"></b>.</p>
+          <div class="stack"><button class="btn btn-primary btn-block" type="button" id="goLookup" data-testid="otp.goLookup">Vào tra cứu đơn &amp; Sổ Kính <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            <button class="btn btn-block" type="button" id="switchProfile" data-testid="otp.switchProfile" hidden>Đổi sang hồ sơ khác</button>
+            <button class="link" type="button" id="logout" style="display:block;margin:0 auto">Đăng xuất / dùng số khác</button></div>
+          <p class="help" style="margin-top:12px">Trong sản phẩm thật, bước này chuyển thẳng sang màn <b>Tra cứu đơn &amp; Sổ Kính</b> (06). Nút trên chỉ minh hoạ điểm bàn giao.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+      <!-- Mẫu phần tử lặp / phần tử theo trạng thái -->
+      <template id="tpl-profile">
+        <li><button type="button" class="profile" data-bind-attr="data-i:i,data-testid:testid"><span class="avatar" aria-hidden="true" data-bind="initial"></span><span class="profile-main"><span class="profile-name"><span data-bind="name"></span><span class="badge" data-bind="badge"></span></span><span class="profile-meta" data-bind="meta"></span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></li>
+      </template>
+      <template id="ico-check-16"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></template>
+      <template id="ico-alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg></template>
+
+  <div data-part="footer" data-variant="public" class="no-print"></div>
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

@@ -45,6 +45,81 @@ class ReviewFlowTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0 if succeeds else 1, output)
         return output
 
+    def test_metadata_only_preserves_local_files_and_rejects_drift(self):
+        self.proto("new")
+        self.proto("seal", "--by", "PO", "--human-review", "Đã duyệt")
+        args = ("--metadata-only", "--to", str(self.project))
+        dest = self.mockups / "01-login"
+        self.proto("promote", *args, succeeds=False)
+        self.assertFalse(dest.exists())
+        dest.mkdir()
+        for name in ("index.html", "ui-behavior.md"):
+            shutil.copy2(self.version / name, dest / name)
+        spec = dest / "SPEC-NOTES.md"
+        self.proto("promote", *args)
+        self.assertNotIn("## 1.", spec.read_text())
+        body = b"---\r\n## Custom\r\nA1\r\n---\r\n"
+        spec.write_bytes(spec.read_bytes() + b"\n" + body)
+        self.proto("new", version="v2")
+        self.proto("seal", "--by", "PO", "--human-review", "Đã duyệt", version="v2")
+        self.proto("promote", *args, version="v2", succeeds=False)
+        self.assertEqual(self.read_meta()["approved_version"], "v1")
+        shutil.copy2(self.version.parent / "v2" / "index.html", dest)
+        for _ in range(2):
+            self.proto("promote", *args, version="v2")
+        self.assertTrue(spec.read_bytes().endswith(body))
+        self.assertEqual(spec.read_text().count("BẢN CHỐT"), 1)
+        self.assertEqual(spec.read_text().count("`v2` —"), 1)
+        self.assertFalse((dest / "REVISIONS.md").exists())
+        self.assertIn("`v1`", (dest / "ui-behavior.md").read_text())
+
+    def test_behavior_versions_and_drafts(self):
+        self.proto("new")
+        doc = self.version / "ui-behavior.md"
+        self.assertIn("Mốc thiết kế `v1`", doc.read_text())
+        doc.write_text(" ")
+        self.assertIn("ui-behavior.md", self.proto("seal", "--by", "PO", succeeds=False))
+        doc.write_text("Mốc thiết kế `v1`\nBấm Lưu khi thiếu tên để thử lỗi.")
+        draft = self.version / "SPEC-NOTES.draft.md"
+        draft.write_text("Nháp")
+        self.assertIn("draft", self.proto("seal", "--by", "PO", succeeds=False))
+        draft.unlink()
+        self.proto("seal", "--by", "PO", "--human-review", "Đã duyệt")
+        self.proto("new", version="v2")
+        newer = self.version.parent / "v2" / doc.name
+        self.assertEqual(newer.read_text(), doc.read_text().replace("v1", "v2"))
+        newer.write_text("Thay đổi")
+        self.proto("new", "--force", version="v2")
+        self.assertEqual(newer.read_text(), "Thay đổi")
+        draft.write_text("Nháp lịch sử")
+        self.proto("promote", "--to", str(self.project))
+        dest = self.mockups / "01-login"
+        self.assertTrue(draft.is_file())
+        self.assertFalse((dest / draft.name).exists())
+        self.assertEqual((dest / doc.name).read_bytes(), doc.read_bytes())
+        self.assertIn(doc.name, (dest / "SPEC-NOTES.md").read_text())
+        doc.write_text("Sửa sau khóa")
+        self.assertIn("đã đổi", self.proto("promote", "--to", str(self.project), succeeds=False))
+        self.assertIn("Bấm Lưu", (dest / doc.name).read_text())
+
+    def test_versioned_layout(self):
+        self.proto("new")
+        layout = self.version.parents[1] / "00-layout" / "v1"
+        layout.mkdir(parents=True)
+        script = layout / "mockup.js"
+        script.write_text("// shared")
+        (self.version / "index.html").write_text('<script src="../../00-layout/v1/mockup.js"></script>')
+        (self.version / "ui-behavior.md").write_text("[Mở](../../02-test/v2-demo/index.html?q=1)")
+        self.proto("seal", "--by", "PO", "--human-review", "Đã duyệt")
+        (self.mockups / "00-layout").mkdir()
+        shutil.copy2(script, self.mockups / "00-layout")
+        self.proto("promote", "--to", str(self.project))
+        dest = self.mockups / "01-login"
+        self.assertIn("../00-layout/mockup.js", (dest / "index.html").read_text())
+        self.assertEqual((dest / "ui-behavior.md").read_text(), "[Mở](../02-test/index.html?q=1)")
+        script.write_text("// changed")
+        self.assertIn("Khung", self.proto("promote", "--to", str(self.project), succeeds=False))
+
     def test_phase_handoff_reports_and_rejects_wrong_checkout(self):
         branch = "phase/demo-p05-mockups"
         target = self.project / ".worktrees" / "phase-demo-p05-mockups"
