@@ -1,0 +1,16 @@
+
+
+.input, .select {
+  width: 100%; font-family: var(--font-sans); font-size: 13px; padding: 8px 11px;
+  border: 1px solid var(--border-strong); border-radius: 8px; background: #FFF; color: var(--text-primary);
+}
+.input:focus, .select:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+
+.drawer-backdrop, .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 35, 32, 0.45); z-index: 70; }
+
+@media (max-width: 640px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+}
