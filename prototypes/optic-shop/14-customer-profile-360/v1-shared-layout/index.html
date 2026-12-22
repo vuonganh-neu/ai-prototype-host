@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hồ sơ khách hàng 360° · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <!-- Mẫu khối do app.js nhân bản: hồ sơ khách vừa tạo ở màn 13 -->
+    <template id="tpl-new-customer"><div class="page-head"><div><h1 class="page-title" data-bind="name"></h1><p data-bind="meta"></p></div></div><button class="btn">Quay lại danh sách</button> <button class="btn">+ Đo mắt</button> <button class="btn">Tạo đơn POS</button></template>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Hồ sơ khách hàng 360°">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <button type="button" class="btn btn-xs" style="margin-bottom: 8px;"> ← Danh sách khách hàng </button>
+                <h1 class="page-title">Nguyễn Minh Anh · Hồ sơ 360°</h1>
+                <p class="page-sub">KH-0001 · 0912345678 · Hạng GOLD</p>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-sm">+ Đo mắt</button>
+                <button type="button" class="btn btn-primary btn-sm"> + Tạo đơn POS </button>
+              </div>
+            </div>
+            <div class="kpi-grid" data-testid="customer360-kpis">
+              <div class="kpi-card">
+                <div class="kpi-label">
+                  Tổng chi tiêu
+                </div>
+                <div class="kpi-val">
+                  2.950.000đ
+                </div>
+                <div class="kpi-sub">
+                  1 đơn hàng
+                </div>
+              </div>
+              <div class="kpi-card blue">
+                <div class="kpi-label">
+                  Lần đo khúc xạ
+                </div>
+                <div class="kpi-val">
+                  4 lần
+                </div>
+                <div class="kpi-sub">
+                  Lưu trữ trọn đời
+                </div>
+              </div>
+              <div class="kpi-card slate">
+                <div class="kpi-label">
+                  Bộ kính sở hữu
+                </div>
+                <div class="kpi-val">
+                  2 bộ
+                </div>
+                <div class="kpi-sub">
+                  Theo dõi vòng đời Lab &amp; Bảo hành
+                </div>
+              </div>
+              <div class="kpi-card amber">
+                <div class="kpi-label">
+                  Phiếu bảo hành / Dịch vụ
+                </div>
+                <div class="kpi-val">
+                  1 phiếu
+                </div>
+                <div class="kpi-sub">
+                  Zalo OA: Đã liên kết
+                </div>
+              </div>
+            </div>
+            <div class="split-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Dòng thời gian hợp nhất (Unified Timeline)</h2>
+                  <span class="muted-xs">6 sự kiện</span>
+                </div>
+                <div class="card-body">
+                  <div class="ref-timeline">
+                    <div class="ref-tl-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 13px;">Đơn hàng ORD-2611-001</strong>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <span class="badge badge-teal">CONFIRMED</span>
+                          <span class="muted-xs mono">2026-11-18 10:15</span>
+                        </div>
+                      </div>
+                      <div class="muted-xs" style="margin-top: 3px;">
+                        Gọng Titanium Nhật Bản dáng tròn mảnh + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh) · Tổng 2.950.000đ
+                      </div>
+                    </div>
+                    <div class="ref-tl-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 13px;">Đo mắt EXM-2026-014 (Tại cửa hàng)</strong>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <span class="badge badge-info">RX-2026-014</span>
+                          <span class="muted-xs mono">2026-11-18</span>
+                        </div>
+                      </div>
+                      <div class="muted-xs" style="margin-top: 3px;">
+                        OD -2.75 / OS -2.25 · PD 62mm · Tăng nhẹ 0.25D mắt phải so với 2025. Thị lực sau chỉnh 10/10.
+                      </div>
+                    </div>
+                    <div class="ref-tl-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 13px;">Bảo hành / Dịch vụ WRT-002: Thay đệm mũi &amp; vệ sinh siêu âm</strong>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <span class="badge badge-ok">COMPLETED</span>
+                          <span class="muted-xs mono">2026-11-14</span>
+                        </div>
+                      </div>
+                      <div class="muted-xs" style="margin-top: 3px;">
+                        Miễn phí trọn đời · Đã vệ sinh sóng siêu âm và thay cặp đệm mũi silicon.
+                      </div>
+                    </div>
+                    <div class="ref-tl-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 13px;">Đo mắt EXM-2025-088 (Tại cửa hàng)</strong>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <span class="badge badge-info">RX-2025-088</span>
+                          <span class="muted-xs mono">2025-05-10</span>
+                        </div>
+                      </div>
+                      <div class="muted-xs" style="margin-top: 3px;">
+                        OD -2.5 / OS -2.25 · PD 62mm · Đo định kỳ 2025 — độ ổn định so với năm 2024.
+                      </div>
+                    </div>
+                    <div class="ref-tl-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 13px;">Đo mắt EXM-2024-042 (Tại cửa hàng)</strong>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <span class="badge badge-info">RX-2024-042</span>
+                          <span class="muted-xs mono">2024-04-20</span>
+                        </div>
+                      </div>
+                      <div class="muted-xs" style="margin-top: 3px;">
+                        OD -2.25 / OS -2 · PD 62mm · Tăng 0.50D mắt phải và 0.25D mắt trái.
+                      </div>
+                    </div>
+                    <div class="ref-tl-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 13px;">Đo mắt EXM-2023-011 (Tại cửa hàng)</strong>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <span class="badge badge-info">RX-2023-011</span>
+                          <span class="muted-xs mono">2023-04-12</span>
+                        </div>
+                      </div>
+                      <div class="muted-xs" style="margin-top: 3px;">
+                        OD -1.75 / OS -1.75 · PD 61.5mm · Lần đo đầu tiên tại Minh Quang.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="card">
+                  <div class="card-head">
+                    <h2 class="card-title">Thông tin cá nhân &amp; Zalo Consent</h2>
+                    <span class="badge badge-ok">Zalo Opt-in</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="kv-list">
+                      <div class="kv-k">
+                        Số điện thoại
+                      </div>
+                      <div class="kv-v mono">
+                        0912345678
+                      </div>
+                      <div class="kv-k">
+                        Email
+                      </div>
+                      <div class="kv-v">
+                        minhanh.ng@example.com
+                      </div>
+                      <div class="kv-k">
+                        Ngày sinh
+                      </div>
+                      <div class="kv-v mono">
+                        1994-06-14
+                      </div>
+                      <div class="kv-k">
+                        Địa chỉ
+                      </div>
+                      <div class="kv-v">
+                        82 Hoàng Cầu, Đống Đa, Hà Nội
+                      </div>
+                      <div class="kv-k">
+                        Ghi chú
+                      </div>
+                      <div class="kv-v">
+                        Nhạy cảm ánh sáng màn hình, thích gọng Titanium nhẹ không hằn sống mũi.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <h2 class="card-title">Vòng đời Bộ kính (CustomerEyewear)</h2>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Mã kính</th>
+                          <th>Gọng &amp; Tròng</th>
+                          <th>Bảo hành đến</th>
+                          <th>Trạng thái</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="mono">
+                            <strong>EYW-2611-01</strong>
+                          </td>
+                          <td>
+                            <div style="font-weight: 600;">
+                              Gọng Titanium Nhật Bản dáng tròn mảnh
+                            </div>
+                            <div class="muted-xs">
+                              Essilor Crizal Rock 1.60
+                            </div>
+                          </td>
+                          <td class="mono muted-xs">2027-11-18</td>
+                          <td>
+                            <span class="badge badge-warn">IN_LAB</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="mono">
+                            <strong>EYW-2025-09</strong>
+                          </td>
+                          <td>
+                            <div style="font-weight: 600;">
+                              Gọng Acetate nâu trà dáng tròn
+                            </div>
+                            <div class="muted-xs">
+                              Essilor Crizal Rock 1.60
+                            </div>
+                          </td>
+                          <td class="mono muted-xs">2026-05-10</td>
+                          <td>
+                            <span class="badge badge-ok">HANDED_OVER</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <h2 class="card-title">Biểu đồ tiến triển độ cận</h2>
+                  </div>
+                  <div class="card-body">
+                    <div>
+                      <svg viewBox="0 0 460 175" role="img" aria-label="Biểu đồ tiến triển độ cận OD và OS" style="width: 100%; height: auto; display: block;"><g><line x1="42" y1="145" x2="440" y2="145" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="149" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-0.0D</text></g><g><line x1="42" y1="113.25" x2="440" y2="113.25" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="117.25" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-1.0D</text></g><g><line x1="42" y1="81.5" x2="440" y2="81.5" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="85.5" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-2.0D</text></g><g><line x1="42" y1="49.75" x2="440" y2="49.75" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="53.75" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-3.0D</text></g><g><line x1="42" y1="18" x2="440" y2="18" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="22" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-4.0D</text></g><polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="42,85.6275 174.66666666666666,69.7525 307.3333333333333,57.6875 440,49.75"></polyline><polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 3" points="42,89.4375 174.66666666666666,77.69 307.3333333333333,69.7525 440,69.7525"></polyline><g><circle cx="42" cy="85.6275" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="42" cy="89.4375" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="42" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2023-04</text></g><g><circle cx="174.66666666666666" cy="69.7525" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="174.66666666666666" cy="77.69" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="174.66666666666666" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2024-04</text></g><g><circle cx="307.3333333333333" cy="57.6875" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="307.3333333333333" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="307.3333333333333" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2025-05</text></g><g><circle cx="440" cy="49.75" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="440" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="440" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2026-11</text></g></svg>
+                      <div style="display: flex; gap: 14px; font-size: 11.5px; margin-top: 4px; color: var(--text-secondary);">
+                        <span>
+                          <span style="display: inline-block; width: 10px; height: 3px; background: rgb(15, 118, 110); vertical-align: middle; margin-right: 5px;">
+                          </span>Mắt Phải (OD)</span>
+                          <span>
+                            <span style="display: inline-block; width: 10px; height: 3px; background: rgb(37, 99, 235); vertical-align: middle; margin-right: 5px;">
+                            </span>Mắt Trái (OS)</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </main>
+            <div data-part="footer">
+            </div>
+          </div>
+        </div>
+        <template id="CUS-002">
+          <main class="app-main">
+            <div>
+              <div class="page-head">
+                <div>
+                  <button type="button" class="btn btn-xs" style="margin-bottom: 8px;"> ← Danh sách khách hàng </button>
+                  <h1 class="page-title">Nguyễn Minh Anh · Hồ sơ 360°</h1>
+                  <p class="page-sub">KH-0001 · 0912345678 · Hạng GOLD</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-sm">+ Đo mắt</button>
+                  <button type="button" class="btn btn-primary btn-sm"> + Tạo đơn POS </button>
+                </div>
+              </div>
+              <div class="kpi-grid" data-testid="customer360-kpis">
+                <div class="kpi-card">
+                  <div class="kpi-label">
+                    Tổng chi tiêu
+                  </div>
+                  <div class="kpi-val">
+                    2.950.000đ
+                  </div>
+                  <div class="kpi-sub">
+                    1 đơn hàng
+                  </div>
+                </div>
+                <div class="kpi-card blue">
+                  <div class="kpi-label">
+                    Lần đo khúc xạ
+                  </div>
+                  <div class="kpi-val">
+                    4 lần
+                  </div>
+                  <div class="kpi-sub">
+                    Lưu trữ trọn đời
+                  </div>
+                </div>
+                <div class="kpi-card slate">
+                  <div class="kpi-label">
+                    Bộ kính sở hữu
+                  </div>
+                  <div class="kpi-val">
+                    2 bộ
+                  </div>
+                  <div class="kpi-sub">
+                    Theo dõi vòng đời Lab &amp; Bảo hành
+                  </div>
+                </div>
+                <div class="kpi-card amber">
+                  <div class="kpi-label">
+                    Phiếu bảo hành / Dịch vụ
+                  </div>
+                  <div class="kpi-val">
+                    1 phiếu
+                  </div>
+                  <div class="kpi-sub">
+                    Zalo OA: Đã liên kết
+                  </div>
+                </div>
+              </div>
+              <div class="split-2">
+                <div class="card">
+                  <div class="card-head">
+                    <h2 class="card-title">Dòng thời gian hợp nhất (Unified Timeline)</h2>
+                    <span class="muted-xs">6 sự kiện</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="ref-timeline">
+                      <div class="ref-tl-item">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                          <strong style="font-size: 13px;">Đơn hàng ORD-2611-001</strong>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="badge badge-teal">CONFIRMED</span>
+                            <span class="muted-xs mono">2026-11-18 10:15</span>
+                          </div>
+                        </div>
+                        <div class="muted-xs" style="margin-top: 3px;">
+                          Gọng Titanium Nhật Bản dáng tròn mảnh + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh) · Tổng 2.950.000đ
+                        </div>
+                      </div>
+                      <div class="ref-tl-item">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                          <strong style="font-size: 13px;">Đo mắt EXM-2026-014 (Tại cửa hàng)</strong>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="badge badge-info">RX-2026-014</span>
+                            <span class="muted-xs mono">2026-11-18</span>
+                          </div>
+                        </div>
+                        <div class="muted-xs" style="margin-top: 3px;">
+                          OD -2.75 / OS -2.25 · PD 62mm · Tăng nhẹ 0.25D mắt phải so với 2025. Thị lực sau chỉnh 10/10.
+                        </div>
+                      </div>
+                      <div class="ref-tl-item">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                          <strong style="font-size: 13px;">Bảo hành / Dịch vụ WRT-002: Thay đệm mũi &amp; vệ sinh siêu âm</strong>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="badge badge-ok">COMPLETED</span>
+                            <span class="muted-xs mono">2026-11-14</span>
+                          </div>
+                        </div>
+                        <div class="muted-xs" style="margin-top: 3px;">
+                          Miễn phí trọn đời · Đã vệ sinh sóng siêu âm và thay cặp đệm mũi silicon.
+                        </div>
+                      </div>
+                      <div class="ref-tl-item">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                          <strong style="font-size: 13px;">Đo mắt EXM-2025-088 (Tại cửa hàng)</strong>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="badge badge-info">RX-2025-088</span>
+                            <span class="muted-xs mono">2025-05-10</span>
+                          </div>
+                        </div>
+                        <div class="muted-xs" style="margin-top: 3px;">
+                          OD -2.5 / OS -2.25 · PD 62mm · Đo định kỳ 2025 — độ ổn định so với năm 2024.
+                        </div>
+                      </div>
+                      <div class="ref-tl-item">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                          <strong style="font-size: 13px;">Đo mắt EXM-2024-042 (Tại cửa hàng)</strong>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="badge badge-info">RX-2024-042</span>
+                            <span class="muted-xs mono">2024-04-20</span>
+                          </div>
+                        </div>
+                        <div class="muted-xs" style="margin-top: 3px;">
+                          OD -2.25 / OS -2 · PD 62mm · Tăng 0.50D mắt phải và 0.25D mắt trái.
+                        </div>
+                      </div>
+                      <div class="ref-tl-item">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                          <strong style="font-size: 13px;">Đo mắt EXM-2023-011 (Tại cửa hàng)</strong>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="badge badge-info">RX-2023-011</span>
+                            <span class="muted-xs mono">2023-04-12</span>
+                          </div>
+                        </div>
+                        <div class="muted-xs" style="margin-top: 3px;">
+                          OD -1.75 / OS -1.75 · PD 61.5mm · Lần đo đầu tiên tại Minh Quang.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <div class="card">
+                    <div class="card-head">
+                      <h2 class="card-title">Thông tin cá nhân &amp; Zalo Consent</h2>
+                      <span class="badge badge-ok">Zalo Opt-in</span>
+                    </div>
+                    <div class="card-body">
+                      <div class="kv-list">
+                        <div class="kv-k">
+                          Số điện thoại
+                        </div>
+                        <div class="kv-v mono">
+                          0912345678
+                        </div>
+                        <div class="kv-k">
+                          Email
+                        </div>
+                        <div class="kv-v">
+                          minhanh.ng@example.com
+                        </div>
+                        <div class="kv-k">
+                          Ngày sinh
+                        </div>
+                        <div class="kv-v mono">
+                          1994-06-14
+                        </div>
+                        <div class="kv-k">
+                          Địa chỉ
+                        </div>
+                        <div class="kv-v">
+                          82 Hoàng Cầu, Đống Đa, Hà Nội
+                        </div>
+                        <div class="kv-k">
+                          Ghi chú
+                        </div>
+                        <div class="kv-v">
+                          Nhạy cảm ánh sáng màn hình, thích gọng Titanium nhẹ không hằn sống mũi.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card">
+                    <div class="card-head">
+                      <h2 class="card-title">Vòng đời Bộ kính (CustomerEyewear)</h2>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>Mã kính</th>
+                            <th>Gọng &amp; Tròng</th>
+                            <th>Bảo hành đến</th>
+                            <th>Trạng thái</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="mono">
+                              <strong>EYW-2611-01</strong>
+                            </td>
+                            <td>
+                              <div style="font-weight: 600;">
+                                Gọng Titanium Nhật Bản dáng tròn mảnh
+                              </div>
+                              <div class="muted-xs">
+                                Essilor Crizal Rock 1.60
+                              </div>
+                            </td>
+                            <td class="mono muted-xs">2027-11-18</td>
+                            <td>
+                              <span class="badge badge-warn">IN_LAB</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="mono">
+                              <strong>EYW-2025-09</strong>
+                            </td>
+                            <td>
+                              <div style="font-weight: 600;">
+                                Gọng Acetate nâu trà dáng tròn
+                              </div>
+                              <div class="muted-xs">
+                                Essilor Crizal Rock 1.60
+                              </div>
+                            </td>
+                            <td class="mono muted-xs">2026-05-10</td>
+                            <td>
+                              <span class="badge badge-ok">HANDED_OVER</span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="card">
+                    <div class="card-head">
+                      <h2 class="card-title">Biểu đồ tiến triển độ cận</h2>
+                    </div>
+                    <div class="card-body">
+                      <div>
+                        <svg viewBox="0 0 460 175" role="img" aria-label="Biểu đồ tiến triển độ cận OD và OS" style="width: 100%; height: auto; display: block;"><g><line x1="42" y1="145" x2="440" y2="145" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="149" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-0.0D</text></g><g><line x1="42" y1="113.25" x2="440" y2="113.25" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="117.25" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-1.0D</text></g><g><line x1="42" y1="81.5" x2="440" y2="81.5" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="85.5" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-2.0D</text></g><g><line x1="42" y1="49.75" x2="440" y2="49.75" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="53.75" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-3.0D</text></g><g><line x1="42" y1="18" x2="440" y2="18" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="22" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-4.0D</text></g><polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="42,85.6275 174.66666666666666,69.7525 307.3333333333333,57.6875 440,49.75"></polyline><polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 3" points="42,89.4375 174.66666666666666,77.69 307.3333333333333,69.7525 440,69.7525"></polyline><g><circle cx="42" cy="85.6275" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="42" cy="89.4375" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="42" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2023-04</text></g><g><circle cx="174.66666666666666" cy="69.7525" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="174.66666666666666" cy="77.69" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="174.66666666666666" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2024-04</text></g><g><circle cx="307.3333333333333" cy="57.6875" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="307.3333333333333" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="307.3333333333333" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2025-05</text></g><g><circle cx="440" cy="49.75" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="440" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="440" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2026-11</text></g></svg>
+                        <div style="display: flex; gap: 14px; font-size: 11.5px; margin-top: 4px; color: var(--text-secondary);">
+                          <span>
+                            <span style="display: inline-block; width: 10px; height: 3px; background: rgb(15, 118, 110); vertical-align: middle; margin-right: 5px;">
+                            </span>Mắt Phải (OD)</span>
+                            <span>
+                              <span style="display: inline-block; width: 10px; height: 3px; background: rgb(37, 99, 235); vertical-align: middle; margin-right: 5px;">
+                              </span>Mắt Trái (OS)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </main>
+            </template>
+            <template id="CUS-003">
+              <main class="app-main">
+                <div>
+                  <div class="page-head">
+                    <div>
+                      <button type="button" class="btn btn-xs" style="margin-bottom: 8px;"> ← Danh sách khách hàng </button>
+                      <h1 class="page-title">Nguyễn Minh Anh · Hồ sơ 360°</h1>
+                      <p class="page-sub">KH-0001 · 0912345678 · Hạng GOLD</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                      <button type="button" class="btn btn-sm">+ Đo mắt</button>
+                      <button type="button" class="btn btn-primary btn-sm"> + Tạo đơn POS </button>
+                    </div>
+                  </div>
+                  <div class="kpi-grid" data-testid="customer360-kpis">
+                    <div class="kpi-card">
+                      <div class="kpi-label">
+                        Tổng chi tiêu
+                      </div>
+                      <div class="kpi-val">
+                        2.950.000đ
+                      </div>
+                      <div class="kpi-sub">
+                        1 đơn hàng
+                      </div>
+                    </div>
+                    <div class="kpi-card blue">
+                      <div class="kpi-label">
+                        Lần đo khúc xạ
+                      </div>
+                      <div class="kpi-val">
+                        4 lần
+                      </div>
+                      <div class="kpi-sub">
+                        Lưu trữ trọn đời
+                      </div>
+                    </div>
+                    <div class="kpi-card slate">
+                      <div class="kpi-label">
+                        Bộ kính sở hữu
+                      </div>
+                      <div class="kpi-val">
+                        2 bộ
+                      </div>
+                      <div class="kpi-sub">
+                        Theo dõi vòng đời Lab &amp; Bảo hành
+                      </div>
+                    </div>
+                    <div class="kpi-card amber">
+                      <div class="kpi-label">
+                        Phiếu bảo hành / Dịch vụ
+                      </div>
+                      <div class="kpi-val">
+                        1 phiếu
+                      </div>
+                      <div class="kpi-sub">
+                        Zalo OA: Đã liên kết
+                      </div>
+                    </div>
+                  </div>
+                  <div class="split-2">
+                    <div class="card">
+                      <div class="card-head">
+                        <h2 class="card-title">Dòng thời gian hợp nhất (Unified Timeline)</h2>
+                        <span class="muted-xs">6 sự kiện</span>
+                      </div>
+                      <div class="card-body">
+                        <div class="ref-timeline">
+                          <div class="ref-tl-item">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                              <strong style="font-size: 13px;">Đơn hàng ORD-2611-001</strong>
+                              <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="badge badge-teal">CONFIRMED</span>
+                                <span class="muted-xs mono">2026-11-18 10:15</span>
+                              </div>
+                            </div>
+                            <div class="muted-xs" style="margin-top: 3px;">
+                              Gọng Titanium Nhật Bản dáng tròn mảnh + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh) · Tổng 2.950.000đ
+                            </div>
+                          </div>
+                          <div class="ref-tl-item">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                              <strong style="font-size: 13px;">Đo mắt EXM-2026-014 (Tại cửa hàng)</strong>
+                              <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="badge badge-info">RX-2026-014</span>
+                                <span class="muted-xs mono">2026-11-18</span>
+                              </div>
+                            </div>
+                            <div class="muted-xs" style="margin-top: 3px;">
+                              OD -2.75 / OS -2.25 · PD 62mm · Tăng nhẹ 0.25D mắt phải so với 2025. Thị lực sau chỉnh 10/10.
+                            </div>
+                          </div>
+                          <div class="ref-tl-item">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                              <strong style="font-size: 13px;">Bảo hành / Dịch vụ WRT-002: Thay đệm mũi &amp; vệ sinh siêu âm</strong>
+                              <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="badge badge-ok">COMPLETED</span>
+                                <span class="muted-xs mono">2026-11-14</span>
+                              </div>
+                            </div>
+                            <div class="muted-xs" style="margin-top: 3px;">
+                              Miễn phí trọn đời · Đã vệ sinh sóng siêu âm và thay cặp đệm mũi silicon.
+                            </div>
+                          </div>
+                          <div class="ref-tl-item">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                              <strong style="font-size: 13px;">Đo mắt EXM-2025-088 (Tại cửa hàng)</strong>
+                              <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="badge badge-info">RX-2025-088</span>
+                                <span class="muted-xs mono">2025-05-10</span>
+                              </div>
+                            </div>
+                            <div class="muted-xs" style="margin-top: 3px;">
+                              OD -2.5 / OS -2.25 · PD 62mm · Đo định kỳ 2025 — độ ổn định so với năm 2024.
+                            </div>
+                          </div>
+                          <div class="ref-tl-item">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                              <strong style="font-size: 13px;">Đo mắt EXM-2024-042 (Tại cửa hàng)</strong>
+                              <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="badge badge-info">RX-2024-042</span>
+                                <span class="muted-xs mono">2024-04-20</span>
+                              </div>
+                            </div>
+                            <div class="muted-xs" style="margin-top: 3px;">
+                              OD -2.25 / OS -2 · PD 62mm · Tăng 0.50D mắt phải và 0.25D mắt trái.
+                            </div>
+                          </div>
+                          <div class="ref-tl-item">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                              <strong style="font-size: 13px;">Đo mắt EXM-2023-011 (Tại cửa hàng)</strong>
+                              <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="badge badge-info">RX-2023-011</span>
+                                <span class="muted-xs mono">2023-04-12</span>
+                              </div>
+                            </div>
+                            <div class="muted-xs" style="margin-top: 3px;">
+                              OD -1.75 / OS -1.75 · PD 61.5mm · Lần đo đầu tiên tại Minh Quang.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                      <div class="card">
+                        <div class="card-head">
+                          <h2 class="card-title">Thông tin cá nhân &amp; Zalo Consent</h2>
+                          <span class="badge badge-ok">Zalo Opt-in</span>
+                        </div>
+                        <div class="card-body">
+                          <div class="kv-list">
+                            <div class="kv-k">
+                              Số điện thoại
+                            </div>
+                            <div class="kv-v mono">
+                              0912345678
+                            </div>
+                            <div class="kv-k">
+                              Email
+                            </div>
+                            <div class="kv-v">
+                              minhanh.ng@example.com
+                            </div>
+                            <div class="kv-k">
+                              Ngày sinh
+                            </div>
+                            <div class="kv-v mono">
+                              1994-06-14
+                            </div>
+                            <div class="kv-k">
+                              Địa chỉ
+                            </div>
+                            <div class="kv-v">
+                              82 Hoàng Cầu, Đống Đa, Hà Nội
+                            </div>
+                            <div class="kv-k">
+                              Ghi chú
+                            </div>
+                            <div class="kv-v">
+                              Nhạy cảm ánh sáng màn hình, thích gọng Titanium nhẹ không hằn sống mũi.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="card">
+                        <div class="card-head">
+                          <h2 class="card-title">Vòng đời Bộ kính (CustomerEyewear)</h2>
+                        </div>
+                        <div class="table-wrap">
+                          <table class="data-table">
+                            <thead>
+                              <tr>
+                                <th>Mã kính</th>
+                                <th>Gọng &amp; Tròng</th>
+                                <th>Bảo hành đến</th>
+                                <th>Trạng thái</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td class="mono">
+                                  <strong>EYW-2611-01</strong>
+                                </td>
+                                <td>
+                                  <div style="font-weight: 600;">
+                                    Gọng Titanium Nhật Bản dáng tròn mảnh
+                                  </div>
+                                  <div class="muted-xs">
+                                    Essilor Crizal Rock 1.60
+                                  </div>
+                                </td>
+                                <td class="mono muted-xs">2027-11-18</td>
+                                <td>
+                                  <span class="badge badge-warn">IN_LAB</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="mono">
+                                  <strong>EYW-2025-09</strong>
+                                </td>
+                                <td>
+                                  <div style="font-weight: 600;">
+                                    Gọng Acetate nâu trà dáng tròn
+                                  </div>
+                                  <div class="muted-xs">
+                                    Essilor Crizal Rock 1.60
+                                  </div>
+                                </td>
+                                <td class="mono muted-xs">2026-05-10</td>
+                                <td>
+                                  <span class="badge badge-ok">HANDED_OVER</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div class="card">
+                        <div class="card-head">
+                          <h2 class="card-title">Biểu đồ tiến triển độ cận</h2>
+                        </div>
+                        <div class="card-body">
+                          <div>
+                            <svg viewBox="0 0 460 175" role="img" aria-label="Biểu đồ tiến triển độ cận OD và OS" style="width: 100%; height: auto; display: block;"><g><line x1="42" y1="145" x2="440" y2="145" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="149" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-0.0D</text></g><g><line x1="42" y1="113.25" x2="440" y2="113.25" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="117.25" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-1.0D</text></g><g><line x1="42" y1="81.5" x2="440" y2="81.5" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="85.5" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-2.0D</text></g><g><line x1="42" y1="49.75" x2="440" y2="49.75" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="53.75" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-3.0D</text></g><g><line x1="42" y1="18" x2="440" y2="18" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="22" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-4.0D</text></g><polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="42,85.6275 174.66666666666666,69.7525 307.3333333333333,57.6875 440,49.75"></polyline><polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 3" points="42,89.4375 174.66666666666666,77.69 307.3333333333333,69.7525 440,69.7525"></polyline><g><circle cx="42" cy="85.6275" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="42" cy="89.4375" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="42" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2023-04</text></g><g><circle cx="174.66666666666666" cy="69.7525" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="174.66666666666666" cy="77.69" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="174.66666666666666" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2024-04</text></g><g><circle cx="307.3333333333333" cy="57.6875" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="307.3333333333333" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="307.3333333333333" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2025-05</text></g><g><circle cx="440" cy="49.75" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="440" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="440" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2026-11</text></g></svg>
+                            <div style="display: flex; gap: 14px; font-size: 11.5px; margin-top: 4px; color: var(--text-secondary);">
+                              <span>
+                                <span style="display: inline-block; width: 10px; height: 3px; background: rgb(15, 118, 110); vertical-align: middle; margin-right: 5px;">
+                                </span>Mắt Phải (OD)</span>
+                                <span>
+                                  <span style="display: inline-block; width: 10px; height: 3px; background: rgb(37, 99, 235); vertical-align: middle; margin-right: 5px;">
+                                  </span>Mắt Trái (OS)</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </main>
+                </template>
+                <template id="CUS-004">
+                  <main class="app-main">
+                    <div>
+                      <div class="page-head">
+                        <div>
+                          <button type="button" class="btn btn-xs" style="margin-bottom: 8px;"> ← Danh sách khách hàng </button>
+                          <h1 class="page-title">Nguyễn Minh Anh · Hồ sơ 360°</h1>
+                          <p class="page-sub">KH-0001 · 0912345678 · Hạng GOLD</p>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                          <button type="button" class="btn btn-sm">+ Đo mắt</button>
+                          <button type="button" class="btn btn-primary btn-sm"> + Tạo đơn POS </button>
+                        </div>
+                      </div>
+                      <div class="kpi-grid" data-testid="customer360-kpis">
+                        <div class="kpi-card">
+                          <div class="kpi-label">
+                            Tổng chi tiêu
+                          </div>
+                          <div class="kpi-val">
+                            2.950.000đ
+                          </div>
+                          <div class="kpi-sub">
+                            1 đơn hàng
+                          </div>
+                        </div>
+                        <div class="kpi-card blue">
+                          <div class="kpi-label">
+                            Lần đo khúc xạ
+                          </div>
+                          <div class="kpi-val">
+                            4 lần
+                          </div>
+                          <div class="kpi-sub">
+                            Lưu trữ trọn đời
+                          </div>
+                        </div>
+                        <div class="kpi-card slate">
+                          <div class="kpi-label">
+                            Bộ kính sở hữu
+                          </div>
+                          <div class="kpi-val">
+                            2 bộ
+                          </div>
+                          <div class="kpi-sub">
+                            Theo dõi vòng đời Lab &amp; Bảo hành
+                          </div>
+                        </div>
+                        <div class="kpi-card amber">
+                          <div class="kpi-label">
+                            Phiếu bảo hành / Dịch vụ
+                          </div>
+                          <div class="kpi-val">
+                            1 phiếu
+                          </div>
+                          <div class="kpi-sub">
+                            Zalo OA: Đã liên kết
+                          </div>
+                        </div>
+                      </div>
+                      <div class="split-2">
+                        <div class="card">
+                          <div class="card-head">
+                            <h2 class="card-title">Dòng thời gian hợp nhất (Unified Timeline)</h2>
+                            <span class="muted-xs">6 sự kiện</span>
+                          </div>
+                          <div class="card-body">
+                            <div class="ref-timeline">
+                              <div class="ref-tl-item">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                  <strong style="font-size: 13px;">Đơn hàng ORD-2611-001</strong>
+                                  <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="badge badge-teal">CONFIRMED</span>
+                                    <span class="muted-xs mono">2026-11-18 10:15</span>
+                                  </div>
+                                </div>
+                                <div class="muted-xs" style="margin-top: 3px;">
+                                  Gọng Titanium Nhật Bản dáng tròn mảnh + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh) · Tổng 2.950.000đ
+                                </div>
+                              </div>
+                              <div class="ref-tl-item">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                  <strong style="font-size: 13px;">Đo mắt EXM-2026-014 (Tại cửa hàng)</strong>
+                                  <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="badge badge-info">RX-2026-014</span>
+                                    <span class="muted-xs mono">2026-11-18</span>
+                                  </div>
+                                </div>
+                                <div class="muted-xs" style="margin-top: 3px;">
+                                  OD -2.75 / OS -2.25 · PD 62mm · Tăng nhẹ 0.25D mắt phải so với 2025. Thị lực sau chỉnh 10/10.
+                                </div>
+                              </div>
+                              <div class="ref-tl-item">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                  <strong style="font-size: 13px;">Bảo hành / Dịch vụ WRT-002: Thay đệm mũi &amp; vệ sinh siêu âm</strong>
+                                  <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="badge badge-ok">COMPLETED</span>
+                                    <span class="muted-xs mono">2026-11-14</span>
+                                  </div>
+                                </div>
+                                <div class="muted-xs" style="margin-top: 3px;">
+                                  Miễn phí trọn đời · Đã vệ sinh sóng siêu âm và thay cặp đệm mũi silicon.
+                                </div>
+                              </div>
+                              <div class="ref-tl-item">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                  <strong style="font-size: 13px;">Đo mắt EXM-2025-088 (Tại cửa hàng)</strong>
+                                  <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="badge badge-info">RX-2025-088</span>
+                                    <span class="muted-xs mono">2025-05-10</span>
+                                  </div>
+                                </div>
+                                <div class="muted-xs" style="margin-top: 3px;">
+                                  OD -2.5 / OS -2.25 · PD 62mm · Đo định kỳ 2025 — độ ổn định so với năm 2024.
+                                </div>
+                              </div>
+                              <div class="ref-tl-item">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                  <strong style="font-size: 13px;">Đo mắt EXM-2024-042 (Tại cửa hàng)</strong>
+                                  <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="badge badge-info">RX-2024-042</span>
+                                    <span class="muted-xs mono">2024-04-20</span>
+                                  </div>
+                                </div>
+                                <div class="muted-xs" style="margin-top: 3px;">
+                                  OD -2.25 / OS -2 · PD 62mm · Tăng 0.50D mắt phải và 0.25D mắt trái.
+                                </div>
+                              </div>
+                              <div class="ref-tl-item">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                  <strong style="font-size: 13px;">Đo mắt EXM-2023-011 (Tại cửa hàng)</strong>
+                                  <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="badge badge-info">RX-2023-011</span>
+                                    <span class="muted-xs mono">2023-04-12</span>
+                                  </div>
+                                </div>
+                                <div class="muted-xs" style="margin-top: 3px;">
+                                  OD -1.75 / OS -1.75 · PD 61.5mm · Lần đo đầu tiên tại Minh Quang.
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                          <div class="card">
+                            <div class="card-head">
+                              <h2 class="card-title">Thông tin cá nhân &amp; Zalo Consent</h2>
+                              <span class="badge badge-ok">Zalo Opt-in</span>
+                            </div>
+                            <div class="card-body">
+                              <div class="kv-list">
+                                <div class="kv-k">
+                                  Số điện thoại
+                                </div>
+                                <div class="kv-v mono">
+                                  0912345678
+                                </div>
+                                <div class="kv-k">
+                                  Email
+                                </div>
+                                <div class="kv-v">
+                                  minhanh.ng@example.com
+                                </div>
+                                <div class="kv-k">
+                                  Ngày sinh
+                                </div>
+                                <div class="kv-v mono">
+                                  1994-06-14
+                                </div>
+                                <div class="kv-k">
+                                  Địa chỉ
+                                </div>
+                                <div class="kv-v">
+                                  82 Hoàng Cầu, Đống Đa, Hà Nội
+                                </div>
+                                <div class="kv-k">
+                                  Ghi chú
+                                </div>
+                                <div class="kv-v">
+                                  Nhạy cảm ánh sáng màn hình, thích gọng Titanium nhẹ không hằn sống mũi.
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="card">
+                            <div class="card-head">
+                              <h2 class="card-title">Vòng đời Bộ kính (CustomerEyewear)</h2>
+                            </div>
+                            <div class="table-wrap">
+                              <table class="data-table">
+                                <thead>
+                                  <tr>
+                                    <th>Mã kính</th>
+                                    <th>Gọng &amp; Tròng</th>
+                                    <th>Bảo hành đến</th>
+                                    <th>Trạng thái</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td class="mono">
+                                      <strong>EYW-2611-01</strong>
+                                    </td>
+                                    <td>
+                                      <div style="font-weight: 600;">
+                                        Gọng Titanium Nhật Bản dáng tròn mảnh
+                                      </div>
+                                      <div class="muted-xs">
+                                        Essilor Crizal Rock 1.60
+                                      </div>
+                                    </td>
+                                    <td class="mono muted-xs">2027-11-18</td>
+                                    <td>
+                                      <span class="badge badge-warn">IN_LAB</span>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td class="mono">
+                                      <strong>EYW-2025-09</strong>
+                                    </td>
+                                    <td>
+                                      <div style="font-weight: 600;">
+                                        Gọng Acetate nâu trà dáng tròn
+                                      </div>
+                                      <div class="muted-xs">
+                                        Essilor Crizal Rock 1.60
+                                      </div>
+                                    </td>
+                                    <td class="mono muted-xs">2026-05-10</td>
+                                    <td>
+                                      <span class="badge badge-ok">HANDED_OVER</span>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                          <div class="card">
+                            <div class="card-head">
+                              <h2 class="card-title">Biểu đồ tiến triển độ cận</h2>
+                            </div>
+                            <div class="card-body">
+                              <div>
+                                <svg viewBox="0 0 460 175" role="img" aria-label="Biểu đồ tiến triển độ cận OD và OS" style="width: 100%; height: auto; display: block;"><g><line x1="42" y1="145" x2="440" y2="145" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="149" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-0.0D</text></g><g><line x1="42" y1="113.25" x2="440" y2="113.25" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="117.25" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-1.0D</text></g><g><line x1="42" y1="81.5" x2="440" y2="81.5" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="85.5" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-2.0D</text></g><g><line x1="42" y1="49.75" x2="440" y2="49.75" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="53.75" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-3.0D</text></g><g><line x1="42" y1="18" x2="440" y2="18" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="22" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-4.0D</text></g><polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="42,85.6275 174.66666666666666,69.7525 307.3333333333333,57.6875 440,49.75"></polyline><polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 3" points="42,89.4375 174.66666666666666,77.69 307.3333333333333,69.7525 440,69.7525"></polyline><g><circle cx="42" cy="85.6275" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="42" cy="89.4375" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="42" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2023-04</text></g><g><circle cx="174.66666666666666" cy="69.7525" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="174.66666666666666" cy="77.69" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="174.66666666666666" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2024-04</text></g><g><circle cx="307.3333333333333" cy="57.6875" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="307.3333333333333" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="307.3333333333333" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2025-05</text></g><g><circle cx="440" cy="49.75" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="440" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="440" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2026-11</text></g></svg>
+                                <div style="display: flex; gap: 14px; font-size: 11.5px; margin-top: 4px; color: var(--text-secondary);">
+                                  <span>
+                                    <span style="display: inline-block; width: 10px; height: 3px; background: rgb(15, 118, 110); vertical-align: middle; margin-right: 5px;">
+                                    </span>Mắt Phải (OD)</span>
+                                    <span>
+                                      <span style="display: inline-block; width: 10px; height: 3px; background: rgb(37, 99, 235); vertical-align: middle; margin-right: 5px;">
+                                      </span>Mắt Trái (OS)</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </main>
+                    </template>
+                    <template id="CUS-005">
+                      <main class="app-main">
+                        <div>
+                          <div class="page-head">
+                            <div>
+                              <button type="button" class="btn btn-xs" style="margin-bottom: 8px;"> ← Danh sách khách hàng </button>
+                              <h1 class="page-title">Nguyễn Minh Anh · Hồ sơ 360°</h1>
+                              <p class="page-sub">KH-0001 · 0912345678 · Hạng GOLD</p>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                              <button type="button" class="btn btn-sm">+ Đo mắt</button>
+                              <button type="button" class="btn btn-primary btn-sm"> + Tạo đơn POS </button>
+                            </div>
+                          </div>
+                          <div class="kpi-grid" data-testid="customer360-kpis">
+                            <div class="kpi-card">
+                              <div class="kpi-label">
+                                Tổng chi tiêu
+                              </div>
+                              <div class="kpi-val">
+                                2.950.000đ
+                              </div>
+                              <div class="kpi-sub">
+                                1 đơn hàng
+                              </div>
+                            </div>
+                            <div class="kpi-card blue">
+                              <div class="kpi-label">
+                                Lần đo khúc xạ
+                              </div>
+                              <div class="kpi-val">
+                                4 lần
+                              </div>
+                              <div class="kpi-sub">
+                                Lưu trữ trọn đời
+                              </div>
+                            </div>
+                            <div class="kpi-card slate">
+                              <div class="kpi-label">
+                                Bộ kính sở hữu
+                              </div>
+                              <div class="kpi-val">
+                                2 bộ
+                              </div>
+                              <div class="kpi-sub">
+                                Theo dõi vòng đời Lab &amp; Bảo hành
+                              </div>
+                            </div>
+                            <div class="kpi-card amber">
+                              <div class="kpi-label">
+                                Phiếu bảo hành / Dịch vụ
+                              </div>
+                              <div class="kpi-val">
+                                1 phiếu
+                              </div>
+                              <div class="kpi-sub">
+                                Zalo OA: Đã liên kết
+                              </div>
+                            </div>
+                          </div>
+                          <div class="split-2">
+                            <div class="card">
+                              <div class="card-head">
+                                <h2 class="card-title">Dòng thời gian hợp nhất (Unified Timeline)</h2>
+                                <span class="muted-xs">6 sự kiện</span>
+                              </div>
+                              <div class="card-body">
+                                <div class="ref-timeline">
+                                  <div class="ref-tl-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                      <strong style="font-size: 13px;">Đơn hàng ORD-2611-001</strong>
+                                      <div style="display: flex; align-items: center; gap: 6px;">
+                                        <span class="badge badge-teal">CONFIRMED</span>
+                                        <span class="muted-xs mono">2026-11-18 10:15</span>
+                                      </div>
+                                    </div>
+                                    <div class="muted-xs" style="margin-top: 3px;">
+                                      Gọng Titanium Nhật Bản dáng tròn mảnh + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh) · Tổng 2.950.000đ
+                                    </div>
+                                  </div>
+                                  <div class="ref-tl-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                      <strong style="font-size: 13px;">Đo mắt EXM-2026-014 (Tại cửa hàng)</strong>
+                                      <div style="display: flex; align-items: center; gap: 6px;">
+                                        <span class="badge badge-info">RX-2026-014</span>
+                                        <span class="muted-xs mono">2026-11-18</span>
+                                      </div>
+                                    </div>
+                                    <div class="muted-xs" style="margin-top: 3px;">
+                                      OD -2.75 / OS -2.25 · PD 62mm · Tăng nhẹ 0.25D mắt phải so với 2025. Thị lực sau chỉnh 10/10.
+                                    </div>
+                                  </div>
+                                  <div class="ref-tl-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                      <strong style="font-size: 13px;">Bảo hành / Dịch vụ WRT-002: Thay đệm mũi &amp; vệ sinh siêu âm</strong>
+                                      <div style="display: flex; align-items: center; gap: 6px;">
+                                        <span class="badge badge-ok">COMPLETED</span>
+                                        <span class="muted-xs mono">2026-11-14</span>
+                                      </div>
+                                    </div>
+                                    <div class="muted-xs" style="margin-top: 3px;">
+                                      Miễn phí trọn đời · Đã vệ sinh sóng siêu âm và thay cặp đệm mũi silicon.
+                                    </div>
+                                  </div>
+                                  <div class="ref-tl-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                      <strong style="font-size: 13px;">Đo mắt EXM-2025-088 (Tại cửa hàng)</strong>
+                                      <div style="display: flex; align-items: center; gap: 6px;">
+                                        <span class="badge badge-info">RX-2025-088</span>
+                                        <span class="muted-xs mono">2025-05-10</span>
+                                      </div>
+                                    </div>
+                                    <div class="muted-xs" style="margin-top: 3px;">
+                                      OD -2.5 / OS -2.25 · PD 62mm · Đo định kỳ 2025 — độ ổn định so với năm 2024.
+                                    </div>
+                                  </div>
+                                  <div class="ref-tl-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                      <strong style="font-size: 13px;">Đo mắt EXM-2024-042 (Tại cửa hàng)</strong>
+                                      <div style="display: flex; align-items: center; gap: 6px;">
+                                        <span class="badge badge-info">RX-2024-042</span>
+                                        <span class="muted-xs mono">2024-04-20</span>
+                                      </div>
+                                    </div>
+                                    <div class="muted-xs" style="margin-top: 3px;">
+                                      OD -2.25 / OS -2 · PD 62mm · Tăng 0.50D mắt phải và 0.25D mắt trái.
+                                    </div>
+                                  </div>
+                                  <div class="ref-tl-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                      <strong style="font-size: 13px;">Đo mắt EXM-2023-011 (Tại cửa hàng)</strong>
+                                      <div style="display: flex; align-items: center; gap: 6px;">
+                                        <span class="badge badge-info">RX-2023-011</span>
+                                        <span class="muted-xs mono">2023-04-12</span>
+                                      </div>
+                                    </div>
+                                    <div class="muted-xs" style="margin-top: 3px;">
+                                      OD -1.75 / OS -1.75 · PD 61.5mm · Lần đo đầu tiên tại Minh Quang.
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                              <div class="card">
+                                <div class="card-head">
+                                  <h2 class="card-title">Thông tin cá nhân &amp; Zalo Consent</h2>
+                                  <span class="badge badge-ok">Zalo Opt-in</span>
+                                </div>
+                                <div class="card-body">
+                                  <div class="kv-list">
+                                    <div class="kv-k">
+                                      Số điện thoại
+                                    </div>
+                                    <div class="kv-v mono">
+                                      0912345678
+                                    </div>
+                                    <div class="kv-k">
+                                      Email
+                                    </div>
+                                    <div class="kv-v">
+                                      minhanh.ng@example.com
+                                    </div>
+                                    <div class="kv-k">
+                                      Ngày sinh
+                                    </div>
+                                    <div class="kv-v mono">
+                                      1994-06-14
+                                    </div>
+                                    <div class="kv-k">
+                                      Địa chỉ
+                                    </div>
+                                    <div class="kv-v">
+                                      82 Hoàng Cầu, Đống Đa, Hà Nội
+                                    </div>
+                                    <div class="kv-k">
+                                      Ghi chú
+                                    </div>
+                                    <div class="kv-v">
+                                      Nhạy cảm ánh sáng màn hình, thích gọng Titanium nhẹ không hằn sống mũi.
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="card">
+                                <div class="card-head">
+                                  <h2 class="card-title">Vòng đời Bộ kính (CustomerEyewear)</h2>
+                                </div>
+                                <div class="table-wrap">
+                                  <table class="data-table">
+                                    <thead>
+                                      <tr>
+                                        <th>Mã kính</th>
+                                        <th>Gọng &amp; Tròng</th>
+                                        <th>Bảo hành đến</th>
+                                        <th>Trạng thái</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr>
+                                        <td class="mono">
+                                          <strong>EYW-2611-01</strong>
+                                        </td>
+                                        <td>
+                                          <div style="font-weight: 600;">
+                                            Gọng Titanium Nhật Bản dáng tròn mảnh
+                                          </div>
+                                          <div class="muted-xs">
+                                            Essilor Crizal Rock 1.60
+                                          </div>
+                                        </td>
+                                        <td class="mono muted-xs">2027-11-18</td>
+                                        <td>
+                                          <span class="badge badge-warn">IN_LAB</span>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <td class="mono">
+                                          <strong>EYW-2025-09</strong>
+                                        </td>
+                                        <td>
+                                          <div style="font-weight: 600;">
+                                            Gọng Acetate nâu trà dáng tròn
+                                          </div>
+                                          <div class="muted-xs">
+                                            Essilor Crizal Rock 1.60
+                                          </div>
+                                        </td>
+                                        <td class="mono muted-xs">2026-05-10</td>
+                                        <td>
+                                          <span class="badge badge-ok">HANDED_OVER</span>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                              <div class="card">
+                                <div class="card-head">
+                                  <h2 class="card-title">Biểu đồ tiến triển độ cận</h2>
+                                </div>
+                                <div class="card-body">
+                                  <div>
+                                    <svg viewBox="0 0 460 175" role="img" aria-label="Biểu đồ tiến triển độ cận OD và OS" style="width: 100%; height: auto; display: block;"><g><line x1="42" y1="145" x2="440" y2="145" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="149" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-0.0D</text></g><g><line x1="42" y1="113.25" x2="440" y2="113.25" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="117.25" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-1.0D</text></g><g><line x1="42" y1="81.5" x2="440" y2="81.5" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="85.5" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-2.0D</text></g><g><line x1="42" y1="49.75" x2="440" y2="49.75" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="53.75" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-3.0D</text></g><g><line x1="42" y1="18" x2="440" y2="18" stroke="#E5EBEB" stroke-dasharray="3 3"></line><text x="36" y="22" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#768784">-4.0D</text></g><polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="42,85.6275 174.66666666666666,69.7525 307.3333333333333,57.6875 440,49.75"></polyline><polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 3" points="42,89.4375 174.66666666666666,77.69 307.3333333333333,69.7525 440,69.7525"></polyline><g><circle cx="42" cy="85.6275" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="42" cy="89.4375" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="42" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2023-04</text></g><g><circle cx="174.66666666666666" cy="69.7525" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="174.66666666666666" cy="77.69" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="174.66666666666666" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2024-04</text></g><g><circle cx="307.3333333333333" cy="57.6875" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="307.3333333333333" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="307.3333333333333" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2025-05</text></g><g><circle cx="440" cy="49.75" r="4.2" fill="#0F766E" stroke="#FFF" stroke-width="1.5"></circle><circle cx="440" cy="69.7525" r="4.2" fill="#2563EB" stroke="#FFF" stroke-width="1.5"></circle><text x="440" y="167" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4B5B58">2026-11</text></g></svg>
+                                    <div style="display: flex; gap: 14px; font-size: 11.5px; margin-top: 4px; color: var(--text-secondary);">
+                                      <span>
+                                        <span style="display: inline-block; width: 10px; height: 3px; background: rgb(15, 118, 110); vertical-align: middle; margin-right: 5px;">
+                                        </span>Mắt Phải (OD)</span>
+                                        <span>
+                                          <span style="display: inline-block; width: 10px; height: 3px; background: rgb(37, 99, 235); vertical-align: middle; margin-right: 5px;">
+                                          </span>Mắt Trái (OS)</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </main>
+                        </template>
+                      </body>
+                    </html>
