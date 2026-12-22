@@ -1,0 +1,12 @@
+/* Screen 01 overrides — shared kit loaded from ../../00-layout/v1/ */
+
+/* Toast: right-aligned with undo (screen override of shared toast) */
+.toast {
+  position: fixed; bottom: 20px; right: 20px; left: auto; transform: none;
+  z-index: 120; display: flex; align-items: center; gap: 12px;
+  text-align: left; max-width: min(460px, 92vw); font-weight: 500;
+}
+
+@media (max-width: 820px) {
+  .app-main { padding: 14px; }
+}

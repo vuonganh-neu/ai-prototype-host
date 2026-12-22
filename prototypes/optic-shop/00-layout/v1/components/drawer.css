@@ -1,0 +1,26 @@
+/* Right drawer (aliases: .drawer / .side-drawer, .drawer-head / .drawer-header) */
+
+.drawer {
+  position: fixed; top: 0; right: 0; height: 100vh;
+  background: #FFF; z-index: 80; box-shadow: var(--shadow-drawer);
+  display: flex; flex-direction: column;
+  width: min(940px, 100vw);
+}
+
+.drawer-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;
+}
+.drawer-title { color: var(--text-primary); }
+.drawer-head-actions { display: flex; align-items: center; gap: 8px; }
+.drawer-foot-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.drawer-foot-actions { display: flex; align-items: center; gap: 8px; }
+
+/* Inventory: modal used as right drawer wrap */
+.modal-backdrop.drawer-wrap {
+  display: flex; justify-content: flex-end; align-items: stretch; padding: 0;
+}
+
+@media (max-width: 640px) {
+  .drawer-head { padding-left: 14px; padding-right: 14px; }
+}

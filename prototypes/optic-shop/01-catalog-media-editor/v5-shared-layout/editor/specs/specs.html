@@ -1,0 +1,468 @@
+<!-- Stock voucher quick dialog (v3) -->
+<div id="stockBackdrop" class="backdrop confirm-backdrop hidden" aria-hidden="true"></div>
+<div id="stockModal" class="confirm-modal stock-modal hidden" role="dialog" aria-modal="true" aria-labelledby="stockTitle">
+  <div id="stockModalBody"></div>
+</div>
+
+<!-- Tab 1: loại sản phẩm -->
+<template id="tpl-type-bar">
+  <div class="section-block type-block">
+    <div class="section-head">
+      <div>
+        <h3 class="section-title" id="typeBarTitle">Loại sản phẩm</h3>
+        <div class="muted-xs" data-unlocked-only>Chọn trước — form chỉ hiện các trường đúng với loại này.</div>
+        <div class="muted-xs" data-locked-only>Đã chọn khi tạo sản phẩm — form chỉ hiện các trường đúng với loại này.</div>
+      </div>
+    </div>
+    <div class="type-bar" role="radiogroup" aria-labelledby="typeBarTitle">
+      <button type="button" class="type-card" role="radio" data-fam="LENS">
+        <span class="type-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></span>
+        <span class="type-txt"><strong>Tròng kính</strong><small>Giá &amp; tồn theo dải độ SPH × CYL</small></span>
+        <span class="lock-pill" data-locked-only><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Đã khóa</span>
+      </button>
+      <button type="button" class="type-card" role="radio" data-fam="FRAME">
+        <span class="type-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3"/></svg></span>
+        <span class="type-txt"><strong>Gọng kính</strong><small>1 mẫu, không chia màu/size</small></span>
+        <span class="lock-pill" data-locked-only><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Đã khóa</span>
+      </button>
+      <button type="button" class="type-card" role="radio" data-fam="FRAME_VAR">
+        <span class="type-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13h3M4 4h4M10 4h4M16 4h4"/></svg></span>
+        <span class="type-txt"><strong>Gọng có biến thể</strong><small>Nhiều màu/size, mỗi biến thể có tồn &amp; ảnh riêng</small></span>
+        <span class="lock-pill" data-locked-only><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Đã khóa</span>
+      </button>
+      <button type="button" class="type-card" role="radio" data-fam="OTHER">
+        <span class="type-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+        <span class="type-txt"><strong>Phụ kiện &amp; khác</strong><small>Kính áp tròng, hộp, nước rửa, dịch vụ…</small></span>
+        <span class="lock-pill" data-locked-only><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Đã khóa</span>
+      </button>
+    </div>
+    <div class="lock-note" role="note" data-locked-only><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Không thể đổi <strong>Loại sản phẩm</strong> và <strong>Danh mục</strong> sau khi đã tạo: hai mục này quyết định các trường thông số, biến thể, dải độ và tồn kho đã nhập. Cần loại khác thì tạo sản phẩm mới.</span></div>
+    <div class="applies-strip" aria-label="Trường áp dụng cho loại này">
+      <span class="applies-lbl">Đang hiện:</span>
+      <span data-slot="on"></span>
+      <span class="applies-lbl">Đã ẩn (không áp dụng):</span>
+      <span data-slot="off"></span>
+    </div>
+  </div>
+</template>
+<template id="tpl-applies-chip"><span class="applies-chip"></span></template>
+
+<!-- Tab 1: thông tin chung -->
+<template id="tpl-basic-info">
+  <div class="section-block">
+    <div class="section-head"><h3 class="section-title">Thông tin chung</h3><span class="muted-xs">Áp dụng cho mọi loại sản phẩm</span></div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="prodName">Tên sản phẩm <span class="req">*</span></label>
+        <input id="prodName" class="input" data-errkey="name" placeholder="Ví dụ: Gọng Titanium Nhật Bản dáng tròn" />
+      </div>
+      <div class="field">
+        <label for="prodSku">Mã SKU chính <span class="req">*</span></label>
+        <input id="prodSku" class="input mono" data-errkey="sku" placeholder="Ví dụ: FRM-TI-8801" />
+      </div>
+      <div class="field">
+        <label for="prodBrand">Thương hiệu</label>
+        <input id="prodBrand" class="input" placeholder="Essilor, Sabae Craft, Silhouette..." />
+      </div>
+      <div class="field" data-cat-select>
+        <label for="prodCat">Danh mục</label>
+        <select id="prodCat" class="select"></select>
+      </div>
+      <div class="field" data-cat-static>
+        <label>Danh mục</label>
+        <div class="static-val"><span data-bind="category"></span><span class="lock-ico" aria-hidden="true" data-locked-only><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="field" data-price-only>
+        <label for="prodPrice">Giá bán (VNĐ) <span class="req">*</span></label>
+        <input id="prodPrice" type="text" inputmode="numeric" class="input mono num-input" data-fmt-price="1" data-errkey="salePrice" />
+      </div>
+      <div class="field">
+        <label for="prodCost" data-bind="costLabel"></label>
+        <input id="prodCost" type="text" inputmode="numeric" class="input mono num-input" data-errkey="costPrice" />
+      </div>
+      <div class="field">
+        <label for="prodMin" data-bind="minLabel"></label>
+        <input id="prodMin" type="number" min="0" class="input mono num-input" data-errkey="minStock" />
+      </div>
+      <div class="field" data-price-only>
+        <label for="prodStock" data-bind="stockLabel"></label>
+        <input id="prodStock" type="number" min="0" class="input mono num-input" data-errkey="stockQty" data-new-only />
+        <div class="stock-cell" data-edit-only><span class="stock-ro mono" data-bind="stockQty"></span><button type="button" class="btn btn-secondary btn-sm" data-stock-main="1">± Phiếu kho</button></div>
+      </div>
+      <div class="field" data-single-frame>
+        <label for="prodColor">Màu gọng</label>
+        <input id="prodColor" class="input" placeholder="Ví dụ: Đen nhám" />
+      </div>
+      <div class="field" data-single-frame>
+        <label>Kích thước hiển thị</label>
+        <div class="static-val mono"><span data-bind="sizeLabel"></span> <span class="muted-xs">(tự ghép từ A-DBL-Càng)</span></div>
+      </div>
+    </div>
+    <div class="hint-line" data-edit-only>Tồn kho chỉ đổi qua <strong>phiếu kho</strong> để có lịch sử đối chiếu. Bấm <em>± Phiếu kho</em> để nhập thêm hoặc điều chỉnh.</div>
+    <div class="hint-line" data-new-only>Tồn đầu kỳ sẽ được ghi thành phiếu <strong>Nhập đầu kỳ</strong> trong Sổ giao dịch kho khi bạn lưu sản phẩm.</div>
+  </div>
+</template>
+
+<!-- Tab 1: gọng / kính mát -->
+<template id="tpl-frame-specs">
+  <div class="section-block">
+    <div class="section-head">
+      <h3 class="section-title">Thông số kỹ thuật Gọng kính (Tách trường số chuẩn Lab)</h3>
+      <span class="badge badge-teal" data-pd data-bind="pd"></span>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label for="specShape">Dáng gọng (Shape)</label>
+        <select id="specShape" class="select"></select>
+      </div>
+      <div class="field">
+        <label for="specRimType">Kiểu viền (Rim Type — tách độc lập)</label>
+        <select id="specRimType" class="select"></select>
+      </div>
+      <div class="field">
+        <label for="specMaterial">Chất liệu gọng</label>
+        <input id="specMaterial" class="input" />
+      </div>
+    </div>
+    <div class="grid-4" style="margin-top:12px">
+      <div class="field"><label for="specA">A — Rộng mắt (mm)</label><input id="specA" type="number" step="0.5" min="35" max="68" class="input mono num-input" data-errkey="specA" /></div>
+      <div class="field"><label for="specDbl">DBL — Cầu mũi (mm)</label><input id="specDbl" type="number" step="0.5" min="12" max="26" class="input mono num-input" data-errkey="specDbl" /></div>
+      <div class="field"><label for="specTemple">Càng kính (mm)</label><input id="specTemple" type="number" step="1" min="120" max="160" class="input mono num-input" data-errkey="specTemple" /></div>
+      <div class="field"><label for="specB">B — Cao tròng (mm)</label><input id="specB" type="number" step="0.5" min="24" max="60" class="input mono num-input" data-errkey="specB" /></div>
+      <div class="field"><label for="specEd">ED — Đ.kính hiệu dụng (mm)</label><input id="specEd" type="number" step="0.5" min="40" max="72" class="input mono num-input" data-errkey="specEd" /></div>
+      <div class="field"><label for="specWeight">Trọng lượng (g)</label><input id="specWeight" type="number" step="0.5" min="4" max="80" class="input mono num-input" data-errkey="specWeight" /></div>
+      <div class="field"><label for="specMaxSph">Giới hạn độ tối đa (±D)</label><input id="specMaxSph" type="number" step="0.5" min="1" max="15" class="input mono num-input" data-errkey="specMaxSph" /></div>
+      <div class="field"><label for="specNosePad">Đệm mũi</label><input id="specNosePad" class="input" /></div>
+    </div>
+    <div class="callout callout-warn" data-rimless>
+      <div><strong>Ràng buộc gọng Không viền (Rimless):</strong> Không khuyến nghị lắp độ vượt quá <strong class="mono">±<span data-bind="maxSph"></span> D</strong>; bắt buộc chọn phôi tròng dai (Polycarbonate / Trivex / 1.60 MR-8) để tránh nứt lỗ khoan ốc.</div>
+    </div>
+  </div>
+</template>
+<template id="tpl-frame-tags">
+  <div class="section-block">
+    <div class="section-head"><h3 class="section-title">Hiển thị Website &amp; Thử kính (Try-On)</h3><span class="muted-xs">Chỉ dành cho gọng / kính mát</span></div>
+    <div class="field">
+      <label id="faceLbl">Dáng khuôn mặt phù hợp (dùng cho bộ lọc Website &amp; Try-On)</label>
+      <div class="chip-grid" role="group" aria-labelledby="faceLbl" data-chips="face"></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label id="featLbl">Thẻ tính năng nổi bật (Budget Planner &amp; Storefront)</label>
+      <div class="chip-grid" role="group" aria-labelledby="featLbl" data-chips="feature"></div>
+    </div>
+  </div>
+</template>
+<template id="tpl-variants">
+  <div class="section-block">
+    <div class="section-head">
+      <div>
+        <h3 class="section-title">Biến thể Màu sắc &amp; Kích thước (Mỗi biến thể có tồn kho &amp; ảnh riêng)</h3>
+        <div class="muted-xs">Hiển thị thành bộ chọn màu trên Website thay vì tạo nhiều sản phẩm trùng tên.</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="addVariantBtn">+ Thêm biến thể</button>
+    </div>
+    <div data-err="variants"></div>
+    <div class="scroll-hint">Vuốt ngang bảng để xem thêm cột giá bán, tồn kho và thao tác →</div>
+    <div class="sub-table-wrap">
+      <table class="sub-table">
+        <thead>
+          <tr>
+            <th>Màu sắc</th>
+            <th>Mã màu</th>
+            <th>Size (A-DBL-Càng)</th>
+            <th>SKU biến thể</th>
+            <th class="num">Giá bán (đ)</th>
+            <th class="num" data-bind="stockHead"></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</template>
+<template id="tpl-variant-row">
+  <tr>
+    <td><input type="text" class="input" data-var-field="colorName" data-label="Tên màu biến thể" /></td>
+    <td><input type="color" data-var-field="colorHex" data-label="Chọn màu hex biến thể" style="width:40px;height:30px;padding:2px;border:1px solid #CBD6D5;border-radius:6px;background:#FFF" /></td>
+    <td><input type="text" class="input mono" data-var-field="sizeLabel" data-label="Kích thước biến thể" /></td>
+    <td><input type="text" class="input mono" data-var-field="sku" data-label="SKU biến thể" /></td>
+    <td class="num"><input type="text" inputmode="numeric" class="input mono num-input" data-var-field="price" data-fmt-price="1" data-label="Giá biến thể" /></td>
+    <td class="num">
+      <input type="number" min="0" class="input mono num-input" data-var-field="stockQty" data-label="Tồn đầu kỳ biến thể" style="width:84px" data-new-only />
+      <div class="stock-cell" data-edit-only><span class="stock-ro mono" data-bind="stock"></span><button type="button" class="btn btn-secondary btn-sm" data-stock-var data-label="Lập phiếu kho cho biến thể">± Phiếu kho</button></div>
+    </td>
+    <td><button type="button" class="btn btn-danger-ghost btn-sm" data-del-var data-label="Xóa biến thể">Xóa</button></td>
+  </tr>
+</template>
+
+<!-- Tab 1: tròng kính -->
+<template id="tpl-lens-specs">
+  <div class="section-block">
+    <div class="section-head"><h3 class="section-title">Thông số Tròng kính &amp; Váng phủ</h3></div>
+    <div class="grid-3">
+      <div class="field">
+        <label for="lensDesign">Thiết kế tròng</label>
+        <select id="lensDesign" class="select">
+          <option value="Đơn tròng cầu (Spherical)">Đơn tròng cầu (Spherical)</option>
+          <option value="Đơn tròng phi cầu (Aspheric)">Đơn tròng phi cầu (Aspheric)</option>
+          <option value="Đa tròng (Progressive)">Đa tròng (Progressive)</option>
+          <option value="Tròng văn phòng (Degressive)">Tròng văn phòng (Degressive)</option>
+          <option value="Kiểm soát cận thị">Kiểm soát cận thị</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="lensIndex">Chiết suất</label>
+        <select id="lensIndex" class="select">
+          <option value="1.50">1.50</option><option value="1.56">1.56</option><option value="1.59 (Polycarbonate)">1.59 (Polycarbonate)</option><option value="1.60">1.60</option><option value="1.67">1.67</option><option value="1.74">1.74</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="lensMaterial">Chất liệu phôi</label>
+        <input id="lensMaterial" class="input" />
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>Váng phủ &amp; Tính năng quang học</label>
+      <div class="chip-grid" data-chips="coating"></div>
+    </div>
+  </div>
+  <div class="section-block" id="tierSection">
+    <div data-slot="tiers"></div>
+    <div class="field" style="margin-top:12px">
+      <label>Phụ phí gia công Lab áp dụng</label>
+      <div class="chip-grid" data-chips="surcharge"></div>
+    </div>
+  </div>
+</template>
+<template id="tpl-tier-section">
+  <div class="section-head">
+    <div>
+      <h3 class="section-title">Tồn kho &amp; Bảng giá theo Dải độ (SPH × CYL)</h3>
+      <div class="muted-xs">Mỗi dòng = một “ô” trên bản đồ SPH × CYL, có giá và tồn riêng.</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn btn-secondary btn-sm" id="sortTiersBtn">Sắp theo SPH</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="addTierBtn">+ Thêm dải độ (gợi ý)</button>
+    </div>
+  </div>
+  <details class="tier-guide" id="tierGuide">
+    <summary>Hướng dẫn nhập dải độ</summary>
+    <div class="tier-guide-body">
+      <ul>
+        <li><strong>SPH</strong> là độ cầu: số âm (−) cho cận, số dương (+) cho viễn. <strong>CYL</strong> là độ loạn, tiệm cận từ 0 đến −8.</li>
+        <li>Điền <strong>Từ → Đến</strong> theo bước <span class="mono">0.25</span>, số nhỏ hơn nhập ở “Từ”. Ví dụ SPH <span class="mono">−4.00 → −2.25</span>.</li>
+        <li>Hai dòng <strong>không được trùm lên nhau</strong>; nên nối tiếp (dòng sau bắt đầu ngay sau dòng trước 0.25) để khách nào cũng có dải để chọn.</li>
+        <li>Dải nào chưa kinh doanh có thể để trống — bản đồ sẽ chấm xám vùng đó.</li>
+      </ul>
+      <div class="tier-example">
+        <div class="tier-example-t">Ví dụ hợp lệ (nối tiếp, không trùng)</div>
+        <table class="mini-table"><thead><tr><th>#</th><th>SPH</th><th>CYL</th></tr></thead><tbody>
+          <tr><td>1</td><td class="mono">−2.00 → 0.00</td><td class="mono">−2.00 → 0.00</td></tr>
+          <tr><td>2</td><td class="mono">−4.00 → −2.25</td><td class="mono">−2.00 → 0.00</td></tr>
+          <tr><td>3</td><td class="mono">−6.00 → −4.25</td><td class="mono">−2.00 → 0.00</td></tr>
+        </tbody></table>
+        <button type="button" class="btn btn-secondary btn-sm" id="useExampleTiersBtn">Dùng ví dụ này để bắt đầu</button>
+      </div>
+    </div>
+  </details>
+  <div class="grid-2" style="margin:12px 0">
+    <div class="field">
+      <label for="lensStockMode">Chế độ cung ứng phôi</label>
+      <select id="lensStockMode" class="select">
+        <option value="POWER_MATRIX">Giữ tồn kho theo ma trận độ (SPH × CYL)</option>
+        <option value="RX_ORDER">Không giữ tồn — Đặt hãng theo đơn (Rx Order)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="lensLeadTime">Thời gian đặt hãng (ngày làm việc)</label>
+      <input id="lensLeadTime" type="number" min="1" max="30" class="input mono num-input" data-errkey="lensLeadTime" />
+    </div>
+  </div>
+  <div data-err="powerTiers"></div>
+  <div id="tierViz"></div>
+  <div class="bulk-stock" data-bulk>
+    <label for="bulkStockInput">Điền nhanh tồn đầu kỳ cho mọi dải:</label>
+    <input id="bulkStockInput" type="number" min="0" class="input mono num-input" value="0" style="width:84px" />
+    <span class="muted-xs">đôi / dải</span>
+    <button type="button" class="btn btn-secondary btn-sm" id="bulkStockBtn">Áp dụng</button>
+  </div>
+  <div class="scroll-hint">Vuốt ngang bảng để xem thêm cột giá bán và tồn kho →</div>
+  <div class="sub-table-wrap" id="tierTableWrap"></div>
+  <div id="tierTotals"></div>
+  <div class="hint-line" data-rx-only>Đang ở chế độ <strong>đặt hãng theo đơn</strong>: không giữ tồn theo dải. Chuyển sang “Giữ tồn kho theo ma trận độ” nếu muốn nhập tồn từng dải.</div>
+</template>
+<template id="tpl-tier-viz">
+  <div class="tier-viz">
+    <div class="tier-viz-head"><strong>Bản đồ phủ dải độ</strong> <span class="badge badge-err" data-over data-bind="nOver"></span> <span class="badge badge-warn" data-gap data-bind="nGap"></span> <span class="badge badge-ok" data-ok>Các dải nối tiếp, không trùng</span></div>
+    <div data-slot="map"></div>
+    <div class="tier-legend" aria-hidden="true">
+      <span><i class="lg lg-tier"></i>Dải hợp lệ (số = dòng)</span>
+      <span><i class="lg lg-over"></i>Chồng lấn</span>
+      <span><i class="lg lg-gap"></i>Khoảng hở</span>
+      <span><i class="lg lg-none"></i>Chưa kinh doanh</span>
+    </div>
+    <div data-slot="issues"></div>
+    <div class="viz-suggest" data-suggests><span class="muted-xs">Gợi ý dải kế tiếp:</span></div>
+  </div>
+</template>
+<template id="tpl-viz-overlap">
+  <div class="viz-issue viz-issue-err">
+    <div class="viz-issue-t"><span class="ico-err" aria-hidden="true">✕</span> <span data-bind="msg"></span></div>
+    <div class="viz-issue-a"><span class="muted-xs">Sửa nhanh:</span>
+      <span data-slot="fixes"></span>
+      <span class="muted-xs" data-no-fix>Hãy chỉnh tay một trong hai dòng.</span>
+      <button type="button" class="btn btn-danger-ghost btn-sm" data-fix-del data-bind="delLabel"></button>
+    </div>
+  </div>
+</template>
+<template id="tpl-viz-gap">
+  <div class="viz-issue viz-issue-warn">
+    <div class="viz-issue-t"><span class="ico-warn" aria-hidden="true">!</span> <span data-bind="msg"></span></div>
+    <div class="viz-issue-a"><button type="button" class="btn btn-secondary btn-sm" data-fix-gap>Thêm dải lấp khoảng hở</button></div>
+  </div>
+</template>
+<template id="tpl-small-btn"><button type="button" class="btn btn-secondary btn-sm"></button></template>
+<template id="tpl-tier-table">
+  <table class="sub-table tier-table">
+    <thead>
+      <tr>
+        <th class="col-idx">#</th>
+        <th>SPH Từ → Đến (D)</th>
+        <th>CYL Từ → Đến (D)</th>
+        <th class="num">Giá bán / đôi (đ)</th>
+        <th class="num" data-bind="stockHead"></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</template>
+<template id="tpl-tier-row">
+  <tr>
+    <td class="col-idx"><span class="idx-dot" data-bind="no"></span></td>
+    <td>
+      <div class="tier-range-pair">
+        <input type="number" step="0.25" min="-20" max="20" class="input mono num-input" data-tier-field="sphFrom" data-label="SPH từ dòng" />
+        <span class="tier-range-sep">→</span>
+        <input type="number" step="0.25" min="-20" max="20" class="input mono num-input" data-tier-field="sphTo" data-label="SPH đến dòng" />
+      </div>
+    </td>
+    <td>
+      <div class="tier-range-pair">
+        <input type="number" step="0.25" min="-8" max="0" class="input mono num-input" data-tier-field="cylFrom" data-label="CYL từ dòng" />
+        <span class="tier-range-sep">→</span>
+        <input type="number" step="0.25" min="-8" max="0" class="input mono num-input" data-tier-field="cylTo" data-label="CYL đến dòng" />
+      </div>
+    </td>
+    <td class="num"><input type="text" inputmode="numeric" class="input mono num-input" data-tier-field="price" data-fmt-price="1" data-label="Giá bán dải độ dòng" /></td>
+    <td class="num">
+      <span class="badge badge-info" data-rx-only>Đặt hãng</span>
+      <input type="number" min="0" class="input mono num-input" data-tier-field="stockPairs" data-label="Tồn đầu kỳ đôi dòng" style="width:84px" data-new-only />
+      <div class="stock-cell" data-edit-only><span class="stock-ro mono" data-bind="stock"></span><span class="badge badge-err" data-out>Hết</span><span class="badge badge-warn" data-low>Sắp hết</span><button type="button" class="btn btn-secondary btn-sm" data-stock-tier data-label="Lập phiếu kho cho dải dòng">± Phiếu kho</button></div>
+    </td>
+    <td><button type="button" class="btn btn-danger-ghost btn-sm" data-del-tier data-label="Xóa dải độ dòng">Xóa</button></td>
+  </tr>
+</template>
+<template id="tpl-tier-msg-row"><tr class="tier-msg-row"><td></td><td colspan="5"></td></tr></template>
+<template id="tpl-tier-msg"><div class="tier-msg"></div></template>
+<template id="tpl-tier-empty"><tr><td colspan="6"><div class="tier-empty">Chưa có dải độ nào. Bấm <strong>+ Thêm dải độ (gợi ý)</strong> hoặc “Dùng ví dụ này để bắt đầu” trong phần hướng dẫn.</div></td></tr></template>
+<template id="tpl-tier-totals"><div class="tier-totals">Tổng <span data-bind="count"></span> dải · <strong><span data-bind="total"></span> đôi</strong> <span data-bind="what"></span><span data-low> · <span class="txt-warn"><span data-bind="low"></span> dải dưới mức tối thiểu (<span data-bind="min"></span> đôi)</span></span></div></template>
+
+<!-- Tab 1: kính áp tròng / kính đọc / vật tư -->
+<template id="tpl-cl-specs">
+  <div class="section-block">
+    <div class="section-head"><h3 class="section-title">Thông số Kính áp tròng (Contact Lens)</h3></div>
+    <div class="grid-3">
+      <div class="field">
+        <label for="clType">Loại kính áp tròng</label>
+        <select id="clType" class="select">
+          <option value="Cầu (Spherical)">Cầu (Spherical)</option><option value="Loạn thị (Toric)">Loạn thị (Toric)</option><option value="Đa tròng (Multifocal)">Đa tròng (Multifocal)</option><option value="Tròng màu thẩm mỹ">Tròng màu thẩm mỹ</option>
+        </select>
+      </div>
+      <div class="field"><label for="clBc">Độ cong nền BC (mm)</label><input id="clBc" type="number" step="0.1" min="8.0" max="9.2" class="input mono num-input" data-errkey="clBc" /></div>
+      <div class="field"><label for="clDia">Đường kính DIA (mm)</label><input id="clDia" type="number" step="0.1" min="13.5" max="15.0" class="input mono num-input" data-errkey="clDia" /></div>
+      <div class="field"><label for="clPower">Dải độ (Power)</label><input id="clPower" class="input mono" /></div>
+      <div class="field"><label for="clWater">Độ ẩm (%)</label><input id="clWater" type="number" min="20" max="80" class="input mono num-input" data-errkey="clWater" /></div>
+      <div class="field"><label for="clDkt">Hệ số thấm oxy (Dk/t)</label><input id="clDkt" type="number" min="10" max="200" class="input mono num-input" data-errkey="clDkt" /></div>
+    </div>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="field">
+        <label for="clSchedule">Chu kỳ thay</label>
+        <select id="clSchedule" class="select">
+          <option value="1 ngày (Daily)">1 ngày (Daily)</option><option value="2 tuần (Bi-weekly)">2 tuần (Bi-weekly)</option><option value="1 tháng (Monthly)">1 tháng (Monthly)</option><option value="3 tháng / 6 tháng">3 tháng / 6 tháng</option>
+        </select>
+      </div>
+      <div class="field"><label for="clLotNote">Ghi chú lô &amp; hạn dùng</label><input id="clLotNote" class="input" /></div>
+    </div>
+  </div>
+</template>
+<template id="tpl-rd-specs">
+  <div class="section-block">
+    <div class="section-head"><h3 class="section-title">Thông số Kính đọc sách sẵn độ</h3></div>
+    <div class="grid-3">
+      <div class="field">
+        <label for="rdPower">Độ đọc sẵn</label>
+        <select id="rdPower" class="select">
+          <option value="+1.00 D">+1.00 D</option><option value="+1.25 D">+1.25 D</option><option value="+1.50 D">+1.50 D</option><option value="+1.75 D">+1.75 D</option><option value="+2.00 D">+2.00 D</option><option value="+2.25 D">+2.25 D</option><option value="+2.50 D">+2.50 D</option><option value="+2.75 D">+2.75 D</option><option value="+3.00 D">+3.00 D</option><option value="+3.50 D">+3.50 D</option>
+        </select>
+      </div>
+      <div class="field"><label for="rdPd">Khoảng cách đồng tử chuẩn PD (mm)</label><input id="rdPd" type="number" min="56" max="70" class="input mono num-input" data-errkey="rdPd" /></div>
+      <div class="field"><label for="rdWeight">Trọng lượng (g)</label><input id="rdWeight" type="number" class="input mono num-input" data-errkey="rdWeight" /></div>
+    </div>
+  </div>
+</template>
+<template id="tpl-gen-specs">
+  <div class="section-block">
+    <div class="section-head"><h3 class="section-title">Thông số Vật tư / Phụ kiện / Dịch vụ</h3></div>
+    <div class="grid-2">
+      <div class="field"><label for="genSpec">Quy cách đóng gói / đơn vị</label><input id="genSpec" class="input" /></div>
+      <div class="field"><label for="genOrigin">Xuất xứ / Thương hiệu</label><input id="genOrigin" class="input" /></div>
+    </div>
+  </div>
+</template>
+
+<!-- Phiếu kho nhanh -->
+<template id="tpl-stock-dialog">
+  <div class="drawer-eyebrow">SỔ GIAO DỊCH KHO</div>
+  <h3 class="confirm-title" id="stockTitle">Lập phiếu kho nhanh</h3>
+  <div class="stock-subject" data-bind="name"></div>
+  <div class="stock-now">Tồn hiện tại: <strong class="mono" data-bind="cur"></strong> <span data-bind="unit"></span></div>
+  <div class="field" style="margin-top:12px"><label for="stockType">Loại phiếu</label>
+    <select id="stockType" class="select"></select></div>
+  <div class="grid-2" style="margin-top:10px">
+    <div class="field"><label for="stockQty" data-bind="qtyLabel"></label><input id="stockQty" type="number" min="1" class="input mono num-input" /></div>
+    <div class="field"><label for="stockPo" data-bind="poLabel"></label><input id="stockPo" class="input" /></div>
+  </div>
+  <div class="stock-after">Tồn sau phiếu: <strong class="mono" data-bind="after"></strong> <span data-bind="unit"></span></div>
+  <div class="field-error" role="alert" data-bind="error"></div>
+  <div class="confirm-actions" style="margin-top:14px">
+    <button type="button" class="btn btn-secondary" id="stockCancelBtn">Hủy</button>
+    <button type="button" class="btn btn-primary" id="stockOkBtn">Ghi sổ kho</button>
+  </div>
+  <button type="button" class="link-btn" id="stockMultiBtn">Cần nhập nhiều dòng một phiếu? Mở màn Kho hàng &amp; Giao dịch →</button>
+</template>
+
+<template id="tpl-tier-map-empty"><div class="tier-map-empty">Chưa có dải nào hợp lệ. Bản đồ phủ sẽ hiện ở đây ngay khi bạn nhập SPH và CYL.</div></template>
+<template id="tpl-tier-map"><svg class="tier-map-svg" role="img" data-bind-attr="viewBox:view,aria-label:label">
+  <defs>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FEE2E2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="2.2"/></pattern>
+    <pattern id="hatchGap" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#FFFBEB"/><line x1="0" y1="0" x2="0" y2="6" stroke="#D97706" stroke-width="1.4"/></pattern>
+    <pattern id="dotNone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.7" fill="#CBD6D5"/></pattern>
+  </defs>
+  <rect data-bind-attr="x:left,y:top,width:w,height:h" fill="url(#dotNone)" stroke="#E5EBEB"/>
+</svg></template>
+<template id="tpl-tier-marks"><svg>
+  <line stroke="#E5EBEB" data-bind-attr="x1:x1,y1:y1,x2:x2,y2:y2"/>
+  <text class="tm-tick" data-bind="label" data-bind-attr="x:x,y:y,text-anchor:anchor"></text>
+  <text class="tm-axis" data-axis="x" text-anchor="middle" data-bind-attr="x:x,y:y">SPH — độ cầu (D) →  cận (−) · viễn (+)</text>
+  <text class="tm-axis" data-axis="y" x="12" text-anchor="middle" data-bind-attr="y:y,transform:rotation">CYL — độ loạn (D)</text>
+  <rect fill="url(#hatchGap)" stroke="#D97706" stroke-dasharray="4 3" data-bind-attr="x:x,y:y,width:w,height:h"><title data-bind="title"></title></rect>
+  <g class="tm-tier" tabindex="0" role="button" data-bind-attr="data-focus-row:i,aria-label:label">
+    <rect rx="3" fill-opacity="0.2" stroke-width="1.6" data-bind-attr="x:x,y:y,width:w,height:h,fill:c,stroke:c"/>
+    <text text-anchor="middle" class="tm-label" data-bind="number" data-bind-attr="x:cx,y:cy,fill:c"></text>
+  </g>
+  <rect fill="url(#hatchRed)" stroke="#B91C1C" stroke-width="2" data-bind-attr="x:x,y:y,width:w,height:h"><title data-bind="title"></title></rect>
+</svg></template>

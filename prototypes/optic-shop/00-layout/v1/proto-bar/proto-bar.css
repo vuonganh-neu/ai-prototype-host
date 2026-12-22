@@ -1,0 +1,92 @@
+/* Thanh menu mockup trên cùng (part proto-bar). Chỉ có trong mockup; frontend không có thanh này. */
+:root { --proto-bar-h: 41px; }
+@media print { :root { --proto-bar-h: 0px; } .proto-bar { display: none !important; } }
+
+.proto-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  height: var(--proto-bar-h);
+  background: #0A2724; color: #E2F1EE;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-sans); font-size: 12px;
+}
+.proto-bar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 0 14px; height: 100%;
+  overflow-x: auto; white-space: nowrap;
+}
+.proto-bar-left, .proto-slot, .proto-bar-meta { display: flex; align-items: center; gap: 8px; }
+.proto-tag {
+  font: 600 10px/1 var(--font-mono); letter-spacing: .08em;
+  background: #F59E0B; color: #172321; padding: 4px 6px; border-radius: 4px;
+}
+.proto-screen { font-weight: 600; color: #E2F1EE; }
+.proto-lbl { color: #9DB8B3; }
+.proto-link { color: #A7CCC6; text-decoration: none; font-size: 11.5px; }
+.proto-link:hover { color: #FFFFFF; text-decoration: underline; }
+
+/* Công cụ demo của từng màn đặt trong thanh */
+.proto-bar-left, .proto-bar-meta, .proto-slot > * { flex-shrink: 0; }
+.proto-slot .pill-group, .proto-slot .proto-switch-group { display: flex; gap: 6px; flex-wrap: nowrap; }
+.proto-slot .pill, .proto-slot .btn {
+  background: #1F302D; border: 1px solid #34504B; color: #D1E7E4;
+  height: auto; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 99px; cursor: pointer;
+}
+.proto-slot .pill:hover, .proto-slot .btn:hover { border-color: #5EEAD4; }
+.proto-slot .pill.active { background: #14B8A6; border-color: #14B8A6; color: #06201C; }
+.proto-slot .select { height: 28px; min-width: 200px; max-width: 460px; font-size: 12px; }
+
+.proto-switch-group {
+  display: flex; background: rgba(255, 255, 255, 0.08);
+  padding: 2px; border-radius: 7px; gap: 2px;
+}
+.proto-switch-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: none; background: transparent; color: #A7CCC6;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  padding: 5px 10px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+}
+.proto-switch-btn.active { background: var(--accent-primary); color: #FFFFFF; }
+.proto-ver-pill {
+  font-family: var(--font-mono); font-size: 11px; color: #8BB8B1;
+  background: rgba(255, 255, 255, 0.06); padding: 3px 8px; border-radius: 99px;
+}
+.proto-reset-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: #D1E7E4;
+  font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 6px;
+  cursor: pointer; font-family: var(--font-sans);
+}
+.proto-reset-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Trang không có .app-layout (đăng nhập, cổng khách hàng): chừa chỗ cho thanh cố định */
+body:not(:has(.app-layout)) { padding-top: var(--proto-bar-h); }
+body .pub-header { top: var(--proto-bar-h); }
+.proto-field { display: flex; align-items: center; gap: 8px; }
+
+/* Chừa chỗ cho thanh demo cố định trên trang nhân viên. */
+.app-layout { padding-top: var(--proto-bar-h); }
+.sidebar { top: var(--proto-bar-h); }
+.app-header { top: var(--proto-bar-h); }
+
+/* Ô chọn bật/tắt trong thanh */
+.proto-check { display: inline-flex; align-items: center; gap: 6px; color: #D1E7E4; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+.proto-check input { accent-color: #14B8A6; margin: 0; }
+
+/* Ghi chú demo: nút trong thanh, khung nổi bên dưới (position fixed để không bị thanh cuộn ngang cắt) */
+.proto-pop > summary {
+  list-style: none; cursor: pointer; color: #D1E7E4; font-size: 11.5px; font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16); padding: 4px 9px; border-radius: 6px;
+}
+.proto-pop > summary::-webkit-details-marker { display: none; }
+.proto-pop[open] > summary { background: rgba(255, 255, 255, 0.1); }
+.proto-pop-panel {
+  position: fixed; top: calc(var(--proto-bar-h) + 6px); right: 14px; z-index: 61;
+  width: min(380px, calc(100vw - 28px)); max-height: calc(100vh - var(--proto-bar-h) - 20px); overflow: auto;
+  background: #FFFFFF; color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(15, 35, 32, 0.22); padding: 6px 14px 14px;
+  white-space: normal; font-size: 12.5px; line-height: 1.5;
+}
+.proto-pop-panel h3 { font-size: 11.5px; margin: 12px 0 6px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+.proto-pop-panel ul { margin: 0; padding-left: 18px; color: var(--text-secondary); }
+.proto-pop-box { border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 10px; background: #F8FAFC; }
+.proto-pop-pre { margin: 0; padding: 8px 10px; border-radius: 8px; background: #0F1F1D; color: #CFE9E5; font: 11.5px/1.5 var(--font-mono); white-space: pre-wrap; }
