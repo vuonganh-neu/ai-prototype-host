@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản trị website · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Quản trị website">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">Quản trị Website (Trang tĩnh CMS)</h1>
+                <p class="page-sub">Chỉnh sửa nội dung Giới thiệu và 3 trang chính sách hiển thị trực tiếp trên Website công khai &amp; Chân trang.</p>
+              </div>
+            </div>
+            <div class="crud-toolbar">
+              <div class="pill-group">
+                <button type="button" class="pill active" data-testid="cms-tab-about">Giới thiệu Kính Mắt Minh Quang</button>
+                <button type="button" class="pill" data-testid="cms-tab-shipping_return">Chính sách Mua hàng, Đặt cọc &amp; Đổi trả</button>
+                <button type="button" class="pill" data-testid="cms-tab-warranty_policy">Chính sách Bảo hành &amp; Chăm sóc trọn đời</button>
+                <button type="button" class="pill" data-testid="cms-tab-privacy">Chính sách Bảo mật &amp; Dữ liệu đo mắt</button>
+              </div>
+            </div>
+            <div class="split-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Biên tập nội dung (about)</h2>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 12px;">
+                  <div class="field">
+                    <label>Tiêu đề trang</label>
+                    <input class="input" data-testid="cms-title-input" value="Giới thiệu Kính Mắt Minh Quang">
+                  </div>
+                  <div class="field">
+                    <label>Nội dung (Markdown an toàn)</label><textarea class="textarea" rows="10" data-testid="cms-content-input"># Giới thiệu Kính Mắt Minh Quang
+
+Kính Mắt Minh Quang là cửa hàng quang học độc lập tại 148 Xã Đàn, Hà Nội, kết hợp phòng đo khúc xạ tiêu chuẩn và xưởng mài lắp nội bộ (**In-house Optical Lab**).
+
+- Đo khúc xạ theo quy trình chuẩn lâm sàng
+- Lưu trữ trọn vẹn lịch sử đo mắt và vòng đời từng bộ kính trong **Sổ Kính cá nhân (Eye Book)**
+- Vệ sinh sóng siêu âm và cân chỉnh gọng miễn phí trọn đời</textarea>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end;">
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="cms-save-btn">Lưu nội dung trang</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Xem trước hiển thị Website (Đã lọc XSS)</h2>
+                </div>
+                <div class="card-body safe-html-render">
+                  <h2>Giới thiệu Kính Mắt Minh Quang</h2>
+                  <p>Kính Mắt Minh Quang là cửa hàng quang học độc lập tại 148 Xã Đàn, Hà Nội, kết hợp phòng đo khúc xạ tiêu chuẩn và xưởng mài lắp nội bộ (<strong>In-house Optical Lab</strong>).</p>
+                  <ul>
+                    <li>Đo khúc xạ theo quy trình chuẩn lâm sàng</li>
+                    <li>Lưu trữ trọn vẹn lịch sử đo mắt và vòng đời từng bộ kính trong <strong>Sổ Kính cá nhân (Eye Book)</strong>
+                  </li>
+                  <li>Vệ sinh sóng siêu âm và cân chỉnh gọng miễn phí trọn đời</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer">
+      </div>
+    </div>
+  </div>
+  <template id="tpl-cms-heading"><h2></h2></template>
+  <template id="tpl-cms-paragraph"><p></p></template>
+  <template id="tpl-cms-strong"><strong data-bind="value"></strong></template>
+</body>
+</html>
