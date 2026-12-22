@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kính Mắt Minh Quang — Đo mắt &amp; Toa kính Chuẩn Lâm sàng (v6-shared-layout)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="../../00-layout/v1/mockup.js"></script>
+  <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+  <script defer src="../../00-layout/v1/header/header.js"></script>
+  <script defer src="../../00-layout/v1/menu/sidebar.js"></script>
+  <script defer src="../../00-layout/v1/footer/footer.js"></script>
+</head>
+<body data-surface="staff" data-title="Đo mắt &amp; Toa kính">
+  <!-- Thanh menu mockup: CHỈ có trong mockup. Bản thật: khách đi từ màn khác sang (đã chọn sẵn) hoặc nhân viên tìm ở ô "Hồ sơ khách hàng". -->
+  <div data-part="proto-bar">
+    <span class="proto-lbl">Khách mẫu (giả lập)</span>
+    <div class="pill-group" data-testid="mock.case" id="quickCasePills" role="group" aria-label="Chọn ca bệnh mẫu">
+            <button type="button" class="pill" data-case="CUS-01">Ca 1: Cận + Loạn</button>
+            <button type="button" class="pill" data-case="CUS-02">Ca 2: Viễn + Đa tròng</button>
+            <button type="button" class="pill" data-case="CUS-03">Ca 3: Toa BV (+CYL) + Lăng kính</button>
+            <button type="button" class="pill" data-case="CUS-04">Ca 4: Trẻ em cận</button>
+          </div>
+  </div>
+  <div class="app-layout" id="appLayout">
+    <div data-part="sidebar" class="no-print"></div>
+
+    <div class="app-body">
+      <div data-part="header" class="no-print"></div>
+
+      <main class="app-main">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Đo mắt &amp; Toa kính</h1>
+            <p class="page-sub">Khám theo 3 bước như quy trình tại cửa hàng: đo máy, thử kính và PD, thị lực và ký toa. Trường không cần theo loại khám được ẩn.</p>
+          </div>
+          
+        </div>
+
+        <div class="split-layout">
+          <!-- LEFT: Clinical Refraction & Rx Form -->
+          <section class="panel" id="examFormPanel" aria-label="Biểu mẫu đo mắt và kê toa"></section>
+
+          <!-- RIGHT: SE Evolution Chart + Immutable Rx History -->
+          <section class="right-col" aria-label="Biểu đồ diễn tiến và lịch sử đo mắt">
+            <div class="panel" id="chartPanel"></div>
+            <div class="panel" id="historyPanel"></div>
+          </section>
+        </div>
+      </main>
+
+      <div data-part="footer" data-variant="staff" class="no-print"></div>
+    </div>
+  </div>
+
+  <!-- Bản in: drawer căn phải như màn 01/03 (phiếu chỉ-đọc dựng từ màn nhập liệu) -->
+  <div id="printBackdrop" class="backdrop hidden no-print" aria-hidden="true"></div>
+  <aside id="printModal" class="print-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+    <div class="drawer-head no-print">
+      <div><div class="drawer-eyebrow" id="printEyebrow">PHIẾU ĐO KHÚC XẠ</div><h2 class="drawer-title" id="printModalTitle">Phiếu đo khúc xạ &amp; toa kính</h2></div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="doPrintBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>In phiếu</span></button>
+        <button type="button" class="icon-btn" id="closePrintBtn" aria-label="Đóng bản in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="drawer-body paper-bg" id="printBody"></div>
+    <div class="drawer-foot no-print"><div class="muted-xs" id="printFootNote">Chỉ xem, không sửa</div>
+      <div class="head-actions"><button type="button" class="btn btn-secondary" id="closePrintBtn2">Đóng</button><button type="button" class="btn btn-primary" id="doPrintBtn2">In / Lưu PDF</button></div></div>
+  </aside>
+
+  <!-- Confirm Dialog (ký toa / sửa đổi / gửi Lab) -->
+  <div id="confirmBackdrop" class="backdrop hidden no-print" aria-hidden="true"></div>
+  <div id="confirmModal" class="print-modal confirm-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <h2 id="confirmTitle" style="margin:0;font-size:16px"></h2>
+    </div>
+    <div class="modal-body" id="confirmBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Huỷ</button>
+      <button type="button" class="btn btn-primary" id="confirmOkBtn">Xác nhận</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+  <!-- ===== Mẫu khối của màn 02 (app.js nhân bản, điền dữ liệu theo data-k/data-bind, ẩn khối theo data-if) ===== -->
+  <template id="tpl-exam-head">
+    <div class="cust-picker no-print"><label class="eyebrow" for="custCombo">Hồ sơ khách hàng</label>
+      <div class="combo" id="custComboWrap"><svg class="combo-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="custCombo" class="input combo-input" role="combobox" aria-expanded="false" aria-controls="custComboList" aria-autocomplete="list" autocomplete="off" placeholder="Gõ tên, SĐT hoặc mã khách để tìm hồ sơ..." />
+        <button type="button" class="combo-clear" id="custComboClear" aria-label="Xóa để tìm khách khác">×</button>
+        <div class="combo-list hidden" id="custComboList" role="listbox"></div></div>
+      <p class="muted-xs combo-hint">Có <span data-bind="count"></span> hồ sơ mẫu; cửa hàng thật có thể hàng nghìn hồ sơ, nên chỉ hiện tối đa 6 kết quả khớp nhất.</p></div>
+    <div class="form-head"><div><div class="eyebrow">Khách hàng</div><h2 class="cust-name"><span data-bind="name"></span> <span class="muted-xs" data-bind="ageLine"></span></h2><p class="muted-xs" data-bind="note"></p></div>
+      <div class="head-right"><span class="badge" data-bind="status"></span><span class="badge badge-warn" data-if="revision" data-bind="revisionOf"></span></div></div>
+  </template>
+  <template id="tpl-lock-bar">
+    <div class="note note-info">Toa đã ký, không sửa trực tiếp. Muốn thay đổi, tạo bản sửa đổi kèm lý do (toa cũ chuyển sang "Đã thay thế").
+      <button type="button" class="btn btn-secondary btn-sm" data-act="revise">Tạo bản sửa đổi</button> <button type="button" class="btn btn-secondary btn-sm" data-act="print">Xem bản in</button></div>
+  </template>
+  <template id="tpl-type-bar">
+    <fieldset class="type-bar"><legend>Loại khám <span class="muted-xs">(quyết định bước và trường hiển thị)</span></legend>
+      <div class="chip-row"></div>
+      <p class="hint type-hint" data-bind="hint"></p></fieldset>
+  </template>
+  <template id="tpl-type-chip"><label class="chip"><input type="radio" name="examType" /><span></span></label></template>
+  <template id="tpl-flow-step">
+    <li><button type="button" class="flow-step" data-step>
+      <span class="step-dot" aria-hidden="true" data-bind="mark"></span><span class="step-txt"><strong data-bind="title"></strong><small data-bind="sub"></small></span></button></li>
+  </template>
+  <template id="tpl-issue-box"><div class="issue-box" role="alert"><strong>Cần chú ý ở bước này</strong><ul></ul></div></template>
+  <template id="tpl-issue-li"><li><span data-bind="msg"></span><em data-bind="hint"></em></li></template>
+  <template id="tpl-step-nav">
+    <div class="step-nav no-print">
+      <button type="button" class="btn btn-secondary" data-act="back">Quay lại</button>
+      <span class="step-count muted-xs">Bước <span data-bind="step"></span>/3</span>
+      <div class="nav-right"><button type="button" class="btn btn-primary" data-act="next" data-if="hasNext" data-bind="nextLabel"></button><button type="button" class="btn btn-secondary" data-act="draft" data-if="canSign">Lưu nháp</button><button type="button" class="btn btn-secondary" data-act="print" data-if="canSign">Xem bản in</button><button type="button" class="btn btn-primary" data-act="sign" data-if="canSign">Ký toa</button></div></div>
+    <div class="issue-box" data-if="otherBlocks"><strong>Còn <span data-bind="otherCount"></span> việc ở bước trước cần hoàn tất trước khi ký</strong><ul></ul></div>
+  </template>
+  <template id="tpl-other-li"><li class="lv-block"><span data-bind="msg"></span><button type="button" class="link-btn" data-step data-bind="goLabel"></button></li></template>
+
+  <!-- bảng số đo hai mắt (máy / kính cũ / thử kính) -->
+  <template id="tpl-eye-table">
+    <div class="table-scroll"><table class="rx-table stack"><thead><tr><th scope="col">Mắt</th><th scope="col">SPH (D)</th><th scope="col">CYL (D)</th><th scope="col">AXIS (°)</th><th scope="col" data-add>ADD (D)</th></tr></thead>
+      <tbody><tr><th scope="row"><span class="eye-tag">OD</span> phải</th>
+        <td data-label="SPH (cầu)"><input class="input mono cell-in" type="number" aria-label="SPH phải" data-ek="od.sph" data-kind="dio" step="0.25" /></td>
+        <td data-label="CYL (trụ)"><input class="input mono cell-in" type="number" aria-label="CYL phải" data-ek="od.cyl" data-kind="dio" step="0.25" /></td>
+        <td data-label="AXIS (trục)"><input class="input mono cell-in" type="number" aria-label="Trục phải" data-ek="od.axis" data-kind="axis" step="1" min="1" max="180" /></td>
+        <td data-label="ADD (cộng)" data-add><input class="input mono cell-in" type="number" aria-label="ADD phải" data-ek="od.add" data-kind="dio" step="0.25" min="0" /></td></tr><tr><th scope="row"><span class="eye-tag">OS</span> trái</th>
+        <td data-label="SPH (cầu)"><input class="input mono cell-in" type="number" aria-label="SPH trái" data-ek="os.sph" data-kind="dio" step="0.25" /></td>
+        <td data-label="CYL (trụ)"><input class="input mono cell-in" type="number" aria-label="CYL trái" data-ek="os.cyl" data-kind="dio" step="0.25" /></td>
+        <td data-label="AXIS (trục)"><input class="input mono cell-in" type="number" aria-label="Trục trái" data-ek="os.axis" data-kind="axis" step="1" min="1" max="180" /></td>
+        <td data-label="ADD (cộng)" data-add><input class="input mono cell-in" type="number" aria-label="ADD trái" data-ek="os.add" data-kind="dio" step="0.25" min="0" /></td></tr></tbody></table></div>
+  </template>
+  <template id="tpl-eye-line"><span class="mono"></span></template>
+
+  <!-- Bước 1 -->
+  <template id="tpl-step1-external">
+    <div class="block-card"><h3 class="block-title">Nguồn toa và quy ước dấu trụ</h3>
+      <div class="note note-info" role="note"><strong>Làm trước tiên:</strong> xem toa gốc ghi trụ (CYL) dương hay âm. Toa bệnh viện thường ghi trụ dương; Lab của cửa hàng nhận trụ âm. Chọn đúng quy ước rồi mới nhập số ở bước 2.</div>
+      <div class="grid-2"><div class="field"><label for="f-hospitalName">Nơi cấp toa</label><input class="input" id="f-hospitalName" data-k="hospitalName" data-kind="text" placeholder="Ví dụ: Bệnh viện Mắt Trung ương" /></div>
+      <div class="field"><label for="f-cylConvention">Toa gốc ghi trụ</label><select class="select" id="f-cylConvention" data-k="cylConvention" data-kind="conv">
+        <option value="MINUS">Trụ âm (−CYL)</option><option value="PLUS">Trụ dương (+CYL)</option></select></div></div>
+      <div class="note note-warn" data-if="plusConv">Đang nhập theo trụ dương. Ở bước 2 hệ thống hiển thị song song dạng trụ âm (dạng Lab nhận).</div>
+      <div class="note note-err" role="note" data-if="plusMismatch">Có CYL dương nhưng quy ước đang là trụ âm. <button type="button" class="btn btn-secondary btn-sm" data-act="convert-minus">Chuyển sang trụ âm</button></div>
+      <p class="muted-xs">Khách mang toa ngoài không cần đo máy. Nếu cần kiểm tra lại số, mở khung dưới.</p>
+      <label class="chip"><input type="checkbox" data-k="autoref.skip" data-kind="boolInv" /><span>Vẫn đo máy để đối chiếu với toa ngoài</span></label></div>
+  </template>
+  <template id="tpl-autoref">
+    <div class="block-card"><div class="block-head"><h3 class="block-title">Số đo máy tự động (autorefractor)</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-act="skip-autoref" data-if="unlocked" data-bind="skipLabel"></button></div>
+      <div class="note note-info" role="note">Nhập đúng số in trên phiếu máy, 3 lần đo lấy trung bình nếu máy có. Đây chỉ là <strong>điểm xuất phát</strong>, chưa phải toa kính.</div>
+      <div data-slot="eyes"></div>
+      <div class="grid-4 k-grid" data-if="showK"><div class="field"><label for="f-autoref-k-k1od">K1 mắt phải <span class="unit">D</span></label>
+      <input class="input mono" id="f-autoref-k-k1od" type="number" data-k="autoref.k.k1od" data-kind="num" step="0.25" placeholder="43.00" />
+      </div><div class="field"><label for="f-autoref-k-k2od">K2 mắt phải <span class="unit">D</span></label>
+      <input class="input mono" id="f-autoref-k-k2od" type="number" data-k="autoref.k.k2od" data-kind="num" step="0.25" placeholder="44.25" />
+      </div><div class="field"><label for="f-autoref-k-k1os">K1 mắt trái <span class="unit">D</span></label>
+      <input class="input mono" id="f-autoref-k-k1os" type="number" data-k="autoref.k.k1os" data-kind="num" step="0.25" placeholder="43.00" />
+      </div><div class="field"><label for="f-autoref-k-k2os">K2 mắt trái <span class="unit">D</span></label>
+      <input class="input mono" id="f-autoref-k-k2os" type="number" data-k="autoref.k.k2os" data-kind="num" step="0.25" placeholder="44.25" />
+      </div></div>
+      <details class="more"><summary>Khách đang đeo kính? Ghi số kính cũ (đo bằng máy đo tròng)</summary>
+        <label class="chip"><input type="checkbox" data-k="habitual.has" data-kind="bool" /><span>Có kính đang đeo</span></label>
+        <div data-slot="habitual"></div><p class="muted-xs" data-if="!habitual">Giúp so sánh độ cũ/mới và giải thích khi khách thấy chênh.</p></details>
+      <div class="note note-warn" role="note" data-if="kid">Trẻ em: máy đo không liệt điều tiết có thể ra cận hơn thực tế. Nếu nghi cận giả, lác hoặc nhược thị, khuyến nghị chuyển bác sĩ nhãn khoa (giả định chờ KTV xác nhận).</div>
+      <p class="muted-xs">Không đo nhãn áp, soi đáy mắt hay đo chuyên sâu tại đây: các phép đó thuộc cơ sở khám bệnh. Khi nghi ngờ, dùng cờ chuyển tuyến ở bước 3.</p></div>
+  </template>
+
+  <!-- Bước 2 -->
+  <template id="tpl-step2">
+    <div class="block-card"><div class="block-head"><h3 class="block-title">Số thử kính (chủ quan)</h3><button type="button" class="btn btn-secondary btn-sm" data-act="copy-autoref" data-if="canCopy">Lấy số từ máy</button></div>
+      <div class="note note-info" role="note">Từ số máy, thử kính cho từng mắt đến khi khách nhìn rõ và thoải mái nhất. Ghi <strong>số cuối cùng khách chấp nhận</strong>. Bước nhảy 0.25 D; có trụ thì phải có trục.</div>
+      <div data-slot="eyes"></div>
+      <div class="parallel" data-if="plusConv"><strong>Dạng trụ âm (Lab nhận):</strong> OD <span data-slot="odMinus"></span> · OS <span data-slot="osMinus"></span></div>
+      <div class="grid-2"><div class="field"><label for="f-purpose">Mục đích dùng kính</label><select class="select" id="f-purpose" data-k="purpose" data-kind="purpose"></select><div class="hint">Lab và bước chọn tròng dùng mục này.</div></div>
+      <div class="field" data-if="showAdd"><label>Độ nhìn gần thực tế (tự tính)</label><div class="calc-box mono" data-bind="nearCalc"></div><div class="hint">= SPH + ADD, chỉ đọc.</div></div></div></div>
+
+    <div class="block-card"><h3 class="block-title">Khoảng cách đồng tử (PD)</h3>
+      <div class="grid-3"><div class="field"><label for="f-pdOd">PD mắt phải <span class="unit">mm</span></label>
+      <input class="input mono" id="f-pdOd" type="number" data-k="pdOd" data-kind="num" step="0.5" min="24" max="40" placeholder="31.5" />
+      <div class="hint">Thường 28–35 mm</div></div><div class="field"><label for="f-pdOs">PD mắt trái <span class="unit">mm</span></label>
+      <input class="input mono" id="f-pdOs" type="number" data-k="pdOs" data-kind="num" step="0.5" min="24" max="40" placeholder="31.0" />
+      </div>
+      <div class="field"><label>PD xa tổng</label><div class="calc-box mono" data-bind="pdSum"></div><div class="hint">Tự tính</div></div></div>
+      <div class="grid-3" data-if="showAdd"><div class="field"><label for="f-pdNear">PD nhìn gần <span class="unit">mm</span></label>
+      <input class="input mono" id="f-pdNear" type="number" data-k="pdNear" data-kind="num" step="0.5" min="48" max="76" placeholder="60.0" />
+      <div class="hint">Nhỏ hơn PD xa tổng</div></div></div></div>
+
+    <div class="block-card" data-if="showFitting"><h3 class="block-title">Thông số lắp đa tròng</h3>
+      <div class="grid-2"><div class="field"><label for="f-fitting-frameId">Gọng khách chọn</label><select class="select" id="f-fitting-frameId" data-k="fitting.frameId" data-kind="text"><option value="">Chưa chọn gọng</option></select></div>
+      <div class="field"><label>Kiểm tra theo gọng</label><div class="calc-box"><span class="t-warn" data-if="lowFrame">Gọng thấp, cần xác nhận</span><span data-if="!lowFrame" data-bind="frameCheck"></span></div></div></div>
+      <div class="grid-4"><div class="field"><label for="f-fitting-bvd">BVD <span class="unit">mm</span></label>
+      <input class="input mono" id="f-fitting-bvd" type="number" data-k="fitting.bvd" data-kind="num" step="1" placeholder="12" />
+      </div><div class="field"><label for="f-fitting-panto">Góc nghiêng <span class="unit">°</span></label>
+      <input class="input mono" id="f-fitting-panto" type="number" data-k="fitting.panto" data-kind="num" step="1" placeholder="9" />
+      </div><div class="field"><label for="f-fitting-wrap">Góc ôm <span class="unit">°</span></label>
+      <input class="input mono" id="f-fitting-wrap" type="number" data-k="fitting.wrap" data-kind="num" step="1" placeholder="5" />
+      </div><div class="field"><label for="f-fitting-ocHeight">Chiều cao tâm <span class="unit">mm</span></label>
+      <input class="input mono" id="f-fitting-ocHeight" type="number" data-k="fitting.ocHeight" data-kind="num" step="0.5" placeholder="21" />
+      </div></div>
+      <p class="muted-xs">Mặc định BVD 12 mm, nghiêng 9°, ôm 5° khi chưa đo được (giả định chờ KTV xác nhận). Hai tròng mới cần thêm chiều cao đoạn.</p></div>
+
+    <details class="more"><summary>Thêm lăng kính (hiếm gặp, ví dụ theo toa bệnh viện)</summary>
+      <label class="chip"><input type="checkbox" data-k="prism.on" data-kind="bool" /><span>Toa có lăng kính</span></label>
+      <div class="grid-4" data-if="prismOn"><div class="field"><label for="f-prism-od">Lăng kính OD <span class="unit">Δ</span></label>
+      <input class="input mono" id="f-prism-od" type="number" data-k="prism.od" data-kind="num" step="0.25" min="0" max="15" />
+      </div><div class="field"><label for="f-prism-os">Lăng kính OS <span class="unit">Δ</span></label>
+      <input class="input mono" id="f-prism-os" type="number" data-k="prism.os" data-kind="num" step="0.25" min="0" max="15" />
+      </div>
+        <div class="field"><label for="f-prism-base">Đáy</label><select class="select" id="f-prism-base" data-k="prism.base" data-kind="text"><option>BI</option><option>BO</option><option>BU</option><option>BD</option></select></div></div>
+        <div class="field" data-if="prismOn"><label for="f-prism-justification">Cơ sở kê lăng kính</label><textarea class="textarea" id="f-prism-justification" data-k="prism.justification" data-kind="text" placeholder="Ví dụ: cover test lác ẩn ngoài nhìn gần, song thị nhẹ khi đọc lâu"></textarea></div></details>
+  </template>
+
+  <!-- Bước 3 -->
+  <template id="tpl-step3">
+    <div class="block-card"><div class="block-head"><h3 class="block-title">Thị lực</h3>
+        <details class="inline-more"><summary>Đổi thang thị lực</summary><select class="select" aria-label="Thang thị lực" data-k="vaScale" data-kind="scale"></select></details></div>
+      <div class="note note-info" role="note">Đo bằng bảng thị lực ở 5 m, từng mắt rồi hai mắt. Ghi cả <strong>không kính</strong> và <strong>có kính thử cuối</strong>.</div>
+      <div class="va-grid"><h4>Mắt phải (OD)</h4><h4>Mắt trái (OS)</h4><h4>Hai mắt</h4>
+        <div class="field"><label for="f-va-odU">Không kính</label><select class="select" id="f-va-odU" data-k="va.odU" data-kind="va"><option value="">Chọn mức thị lực…</option></select></div><div class="field"><label for="f-va-osU">Không kính</label><select class="select" id="f-va-osU" data-k="va.osU" data-kind="va"><option value="">Chọn mức thị lực…</option></select></div><div class="field"><label for="f-va-binoU">Không kính</label><select class="select" id="f-va-binoU" data-k="va.binoU" data-kind="va"><option value="">Chọn mức thị lực…</option></select></div>
+        <div class="field"><label for="f-va-odB">Có kính</label><select class="select" id="f-va-odB" data-k="va.odB" data-kind="va"><option value="">Chọn mức thị lực…</option></select></div><div class="field"><label for="f-va-osB">Có kính</label><select class="select" id="f-va-osB" data-k="va.osB" data-kind="va"><option value="">Chọn mức thị lực…</option></select></div><div class="field"><label for="f-va-bino">Có kính</label><select class="select" id="f-va-bino" data-k="va.bino" data-kind="va"><option value="">Chọn mức thị lực…</option></select></div>
+        <div class="field" data-if="lowOd"><label for="f-va-odPh">Lỗ kim mắt phải</label><select class="select" id="f-va-odPh" data-k="va.odPh" data-kind="va"><option value="">Chọn mức thị lực…</option></select><div class="hint">Chỉ ghi khi thị lực có kính dưới 7/10</div></div><div class="va-empty" aria-hidden="true" data-if="!lowOd"></div><div class="field" data-if="lowOs"><label for="f-va-osPh">Lỗ kim mắt trái</label><select class="select" id="f-va-osPh" data-k="va.osPh" data-kind="va"><option value="">Chọn mức thị lực…</option></select><div class="hint">Chỉ ghi khi thị lực có kính dưới 7/10</div></div><div class="va-empty" aria-hidden="true" data-if="!lowOs"></div><div class="va-empty" aria-hidden="true"></div></div></div>
+
+    <div class="block-card"><h3 class="block-title">Kết luận tự tính (từ số thử kính)</h3>
+      <div class="table-scroll"><table class="rx-table summary"><thead><tr><th>Mắt</th><th>Toa nhìn xa (trụ âm)</th><th>SE</th><th>Phân loại</th></tr></thead><tbody></tbody></table></div>
+      <div class="note note-warn" role="note" data-if="aniso">Hai mắt lệch khúc xạ từ 2.00 D: dễ chênh kích thước ảnh. Tư vấn tròng mỏng/nhẹ, báo khách thời gian làm quen.</div></div>
+
+    <div class="block-card"><h3 class="block-title">Chuyển tuyến</h3>
+      <div class="note note-err" role="note" data-if="needReferral">Thị lực có kính dưới 7/10: cần khuyến nghị khách đi khám bác sĩ nhãn khoa. <button type="button" class="btn btn-secondary btn-sm" data-act="suggest-referral">Bật và dùng lý do gợi ý</button></div>
+      <label class="chip"><input type="checkbox" data-k="referralFlag" data-kind="bool" /><span>Khuyến nghị chuyển tuyến nhãn khoa</span></label>
+      <div class="field" data-if="referralOn"><label for="f-referralReason">Lý do và khuyến nghị</label><textarea class="textarea" id="f-referralReason" data-k="referralReason" data-kind="text"></textarea></div><p class="muted-xs" data-if="!referralOn">Bật khi thị lực chưa đạt, khách đau/nhức/nhìn đôi hoặc nghi bệnh lý. Cửa hàng chỉ đo khúc xạ, không chẩn đoán bệnh.</p></div>
+
+    <div class="block-card"><h3 class="block-title">Hiệu lực và người ký</h3>
+      <div class="grid-3"><div class="field"><label for="f-validity">Hiệu lực (tháng)</label><select class="select" id="f-validity" data-k="validityMonths" data-kind="int"></select><div class="hint">Hết hạn: <span class="mono" data-bind="expires"></span>. Chỉ được rút ngắn.</div></div>
+      <div class="field"><label>Người ký</label><div class="calc-box"><span data-bind="signer"></span><div class="muted-xs mono" data-bind="license"></div></div></div>
+      <div class="field"><label for="f-note">Ghi chú</label><input class="input" id="f-note" data-k="note" data-kind="text" placeholder="Tuỳ chọn" /></div></div>
+      <div class="disclaimer-box">Kết quả đo khúc xạ, không phải chẩn đoán bệnh lý. Người ký là nhân sự có chứng chỉ khúc xạ nhãn khoa.</div></div>
+  </template>
+  <template id="tpl-summary-row"><tr><th scope="row"><span class="eye-tag" data-bind="eye"></span></th><td><span data-slot="rx"></span><div class="muted-xs" data-if="showAdd" data-bind="near"></div></td><td class="mono" data-bind="se"></td><td></td></tr></template>
+  <template id="tpl-badge"><span class="badge"></span></template>
+  <template id="tpl-no-subj"><span class="muted-xs">Chưa nhập số thử kính</span></template>
+
+  <!-- Biểu đồ SE + lịch sử -->
+  <template id="tpl-chart-empty"><h3 class="block-title">Diễn tiến SE (cầu tương đương)</h3><p class="muted-xs">Cần ít nhất 2 lần đo để vẽ biểu đồ.</p></template>
+  <template id="tpl-chart">
+    <div class="block-head"><h3 class="block-title">Diễn tiến SE (cầu tương đương)</h3><div class="legend"><span class="lg od"></span>Mắt phải <span class="lg os"></span>Mắt trái</div></div>
+    <svg class="chart" role="img" aria-label="Biểu đồ diễn tiến SE hai mắt theo thời gian"></svg>
+    <p class="muted-xs" data-bind="summary"></p>
+    <div class="note note-warn" role="note" data-if="kidFlag">Trẻ cận tăng nhanh hơn 0.50 D/năm: cân nhắc khuyến nghị bác sĩ nhãn khoa về kiểm soát cận thị (ngưỡng là giả định).</div>
+  </template>
+  <template id="tpl-history"><div class="block-head"><h3 class="block-title" data-bind="title"></h3></div><ul class="hist-list"></ul></template>
+  <template id="tpl-hist-item">
+    <li class="hist"><div class="hist-top"><strong class="mono" data-bind="id"></strong><span class="muted-xs" data-bind="date"></span><span class="badge" data-bind="status"></span><span class="badge badge-warn" data-if="expired">Hết hạn</span><span class="badge badge-err" data-if="referral">Chuyển tuyến</span></div>
+      <div class="hist-rx">OD <span data-slot="od"></span><span data-if="odAdd"> <span class="muted-xs" data-bind="odAdd"></span></span><br>OS <span data-slot="os"></span></div>
+      <div class="muted-xs" data-bind="signer"></div></li>
+  </template>
+  <template id="tpl-hist-empty"><li class="muted-xs">Chưa có lần đo nào.</li></template>
+
+  <!-- Hộp thoại xác nhận -->
+  <template id="tpl-confirm-sign"><p>Người ký: <strong data-bind="name"></strong> (<span data-bind="license"></span>). Sau khi ký, toa không sửa trực tiếp.</p></template>
+  <template id="tpl-confirm-revise"><p>Toa <strong data-bind="id"></strong> sẽ chuyển sang "Đã thay thế" sau khi bản mới được ký.</p></template>
+  <template id="tpl-ack"><label class="chip ack"><input type="checkbox" class="ack-cb" /><span></span></label></template>
+  <template id="tpl-confirm-reason"><div class="field"><label for="confirmReason" data-bind="label"></label><textarea class="textarea" id="confirmReason"></textarea></div></template>
+
+  <!-- Bản in phiếu đo -->
+  <template id="tpl-print-doc">
+    <article class="print-doc" data-testid="rx.print.doc">
+      <div class="pd-top"><div class="pd-store"><strong>Kính Mắt Minh Quang</strong><br>148 Xã Đàn, Đống Đa, Hà Nội</div>
+        <div class="pd-code">Mã toa: <strong class="mono" data-bind="rxCode"></strong><br>Ngày đo: <span class="mono" data-bind="today"></span></div></div>
+      <h2 class="pd-title">PHIẾU ĐO KHÚC XẠ &amp; TOA KÍNH</h2>
+      <div class="pd-meta">
+        <div><span>Khách hàng</span><b data-bind="customer"></b></div><div><span>Điện thoại</span><b><span class="mono" data-bind="phone"></span></b></div>
+        <div><span>Loại khám</span><b data-bind="type"></b></div><div><span>Mục đích dùng kính</span><b data-bind="purpose"></b></div>
+        <div class="span-all" data-if="external"><span>Nơi cấp toa gốc</span><b data-bind="source"></b></div>
+      </div>
+      <h3 class="pd-sec">1. Số đo máy tự động</h3>
+      <div data-if="autorefOn"><div data-slot="autoref"></div>
+        <p class="pd-line" data-if="showK">K1/K2 mắt phải <span class="mono" data-bind="kOd"></span> · mắt trái <span class="mono" data-bind="kOs"></span> (D)</p></div>
+      <p class="pd-line muted-xs" data-if="!autorefOn" data-bind="noAutoref"></p>
+      <p class="pd-line" data-if="habOn"><strong>Kính đang đeo:</strong> OD <span data-slot="habOd"></span> · OS <span data-slot="habOs"></span></p>
+      <h3 class="pd-sec">2. Toa kính (số thử kính cuối, trụ âm)</h3>
+      <div data-slot="rx"></div>
+      <div class="pd-meta pd-meta-3">
+        <div><span>PD mắt phải / trái</span><b><span class="mono" data-bind="pdPair"></span></b></div><div><span>PD xa tổng</span><b><span class="mono" data-bind="pdSum"></span></b></div>
+        <div data-if="showAdd"><span>PD nhìn gần</span><b><span class="mono" data-bind="pdNear"></span></b></div>
+        <div data-if="showAdd"><span>Độ nhìn gần (SPH + ADD)</span><b><span class="mono" data-bind="nearCalc"></span></b></div>
+        <div data-if="prismOn"><span>Lăng kính</span><b><span class="mono" data-bind="prism"></span><div class="sm" data-if="prismWhy" data-bind="prismWhy"></div></b></div>
+        <div class="span-all" data-if="showFitting"><span>Gọng / thông số lắp</span><b><span data-bind="frame"></span><div class="sm mono" data-bind="fitting"></div></b></div>
+      </div>
+      <h3 class="pd-sec">3. Thị lực <span class="pd-sec-sub" data-bind="scale"></span></h3>
+      <table class="pd-table"><thead><tr><th>Mắt</th><th>Không kính</th><th>Có kính thử cuối</th><th data-if="showPh">Lỗ kim</th></tr></thead><tbody>
+        <tr><th scope="row">Phải (OD)</th><td data-bind="odU"></td><td data-bind="odB"></td><td data-if="showPh" data-bind="odPh"></td></tr><tr><th scope="row">Trái (OS)</th><td data-bind="osU"></td><td data-bind="osB"></td><td data-if="showPh" data-bind="osPh"></td></tr><tr><th scope="row">Hai mắt (OU)</th><td data-bind="binoU"></td><td data-bind="bino"></td><td data-if="showPh">—</td></tr></tbody></table>
+      <h3 class="pd-sec">Kết luận tự tính</h3>
+      <table class="pd-table"><thead><tr><th>Mắt</th><th>Toa nhìn xa (trụ âm)</th><th>SE</th><th>Phân loại</th></tr></thead><tbody></tbody></table>
+      <p class="pd-line" data-if="aniso">Hai mắt lệch khúc xạ từ 2.00 D: dễ chênh kích thước ảnh, cần tròng mỏng/nhẹ và thời gian làm quen.</p>
+      <div class="pd-refer" data-if="referralOn"><strong>Khuyến nghị chuyển tuyến nhãn khoa:</strong> <span data-bind="referral"></span></div>
+      <div class="pd-meta pd-meta-3" style="margin-top:14px">
+        <div><span>Hiệu lực</span><b><span data-bind="validity"></span> tháng · hết hạn <span class="mono" data-bind="expires"></span></b></div>
+        <div><span>Trạng thái</span><b data-bind="status"></b></div><div data-if="hasNote"><span>Ghi chú</span><b data-bind="note"></b></div>
+      </div>
+      <div class="pd-sign pd-sign-2"><div><b>Khách hàng</b><span>(Ký, ghi rõ họ tên)</span></div><div><b>Người đo &amp; ký toa</b><span data-bind="signer"></span><span class="mono" data-bind="license"></span></div></div>
+      <div class="pd-note">Kết quả đo khúc xạ, không phải chẩn đoán bệnh lý. Trụ ghi theo quy ước âm. <span data-if="signed">Toa đã ký, không sửa trực tiếp.</span><span data-if="!signed"><strong>Bản nháp, chưa ký</strong> — chưa có giá trị để cắt kính.</span></div>
+    </article>
+  </template>
+  <template id="tpl-pd-eye-table"><table class="pd-table"><thead><tr><th>Mắt</th><th>SPH</th><th>CYL</th><th>AXIS</th><th data-add>ADD</th></tr></thead><tbody></tbody></table></template>
+  <template id="tpl-pd-eye-row"><tr><th scope="row" data-bind="eye"></th><td class="mono" data-bind="sph"></td><td class="mono" data-bind="cyl"></td><td class="mono" data-bind="axis"></td><td class="mono" data-add data-bind="add"></td></tr></template>
+  <template id="tpl-pd-summary-row"><tr><th scope="row" data-bind="eye"></th><td><span data-slot="rx"></span></td><td class="mono" data-bind="se"></td><td data-bind="cls"></td></tr></template>
+
+  <!-- Ô chọn khách -->
+  <template id="tpl-combo-opt"><div class="combo-opt" role="option"><span><strong data-bind="name"></strong> <span class="muted-xs" data-bind="meta"></span></span><span class="badge badge-neutral" data-bind="id"></span></div></template>
+  <template id="tpl-combo-empty"><div class="muted-xs combo-empty">Không tìm thấy khách. Thử số điện thoại hoặc mã khách.</div></template>
+
+  <template id="tpl-se-marks"><svg>
+    <line class="gl" data-bind-attr="x1:left,x2:right,y1:y,y2:y"/>
+    <text class="ax" data-bind-attr="x:x,y:y,text-anchor:anchor" data-bind="label"></text>
+    <polyline fill="none" data-bind-attr="points:points,class:cls"/>
+    <circle data-bind-attr="cx:x,cy:y,r:r,class:cls"><title data-bind="title"></title></circle>
+  </svg></template>
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
