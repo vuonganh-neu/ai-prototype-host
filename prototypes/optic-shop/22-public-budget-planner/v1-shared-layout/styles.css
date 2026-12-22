@@ -1,0 +1,83 @@
+
+
+.prod-thumb { height: 82px; border-radius: 7px; background: #F4F7F6; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.budget-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.combo-card {
+  background: #FFF; border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-card);
+}
+.combo-card.recommended { border-color: var(--accent-primary); background: #FCFFFE; }
+
+.criteria-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.criteria-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: #FFF; font-size: 12.5px; font-weight: 500; cursor: pointer;
+}
+
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+
+.drawer-backdrop, .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 35, 32, 0.45); z-index: 70; }
+
+@media (max-width: 1024px) {
+  .budget-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+}
+.portal-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background: #FAF9F6;
+}
+
+.portal-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.pub-main {
+  flex: 1;
+  padding: 20px 0 44px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 25, 24, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  padding: 20px;
+}
+
+@media (max-width: 520px) {
+  .portal-container {
+    padding: 0 12px;
+  }
+
+  .form-grid-3,
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

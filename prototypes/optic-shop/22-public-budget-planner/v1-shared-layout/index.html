@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tư vấn ngân sách trực tuyến · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/pub-header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-menu/portal-menu.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/otp-login.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-customer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/portal-menu/portal-menu.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <!-- Mẫu khối do app.js nhân bản -->
+    <template id="tpl-combo-info"><strong data-bind="frame"></strong><div>+ <span data-bind="lens"></span></div></template>
+    <template id="tpl-reason"><li></li></template>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="public" data-title="Tư vấn ngân sách trực tuyến">
+  <div data-part="proto-bar"></div>
+    <div class="portal-shell">
+      <div data-part="header">
+      </div>
+      <main class="pub-main">
+        <div class="portal-container">
+          <div>
+            <h1 style="margin: 0px 0px 6px; font-family: var(--font-serif); font-size: 26px;"> Tư vấn Combo Gọng + Tròng theo Ngân sách &amp; Độ khúc xạ </h1>
+            <p class="muted-xs" style="margin: 0px 0px 18px;"> Hệ thống đối chiếu tồn kho thực tế, dải độ 2 chiều (SPH × CYL) và giới hạn an toàn quang học (gọng khoan không viền) để đề xuất phương án tối ưu nhất. </p>
+            <div class="optic-budget-planner">
+              <div class="card">
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="budgetMinInput">Ngân sách tối thiểu (VNĐ)</label>
+                      <input id="budgetMinInput" type="number" min="0" step="100000" class="input mono" data-testid="budget-min-input" value="1200000">
+                    </div>
+                    <div class="field">
+                      <label for="budgetMaxInput">Ngân sách tối đa (VNĐ)</label>
+                      <input id="budgetMaxInput" type="number" min="0" step="100000" class="input mono" data-testid="budget-max-input" value="3500000">
+                    </div>
+                    <div class="field">
+                      <label for="budgetFaceSelect">Dáng khuôn mặt</label>
+                      <select id="budgetFaceSelect" class="select" data-testid="budget-face-select">
+                        <option value="">Mọi dáng mặt</option>
+                        <option value="Mặt tròn" selected="">Mặt tròn</option>
+                        <option value="Mặt vuông">Mặt vuông</option>
+                        <option value="Mặt trái xoan">Mặt trái xoan</option>
+                        <option value="Mặt trái tim">Mặt trái tim</option>
+                        <option value="Mặt kim cương">Mặt kim cương</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="budgetSphInput">Độ cầu ước tính SPH (tùy chọn)</label>
+                      <input id="budgetSphInput" type="number" step="0.25" min="-20" max="20" placeholder="VD: -2.50" class="input mono" data-testid="budget-sph-input" value="-2.5">
+                    </div>
+                    <div class="field">
+                      <label for="budgetCylInput">Độ loạn CYL (tùy chọn)</label>
+                      <input id="budgetCylInput" type="number" step="0.25" min="-8" max="8" placeholder="VD: -0.75" class="input mono" data-testid="budget-cyl-input" value="">
+                    </div>
+                    <div class="field" style="display: flex; flex-direction: column; justify-content: flex-end;">
+                      <button type="button" class="btn btn-primary" data-testid="budget-suggest-btn">Gợi ý Combo Gọng + Tròng</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Ưu tiên tính năng quang học &amp; chất liệu</label>
+                    <div class="criteria-grid">
+                      <button type="button" class="criteria-chip selected" data-testid="budget-tag-blue_cut">Lọc ánh sáng xanh (Màn hình)</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-photochromic">Tròng đổi màu đi nắng</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-ultra_thin">Tròng siêu mỏng (1.67 / 1.74)</button>
+                      <button type="button" class="criteria-chip selected" data-testid="budget-tag-titanium">Gọng Titanium siêu nhẹ</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-acetate">Gọng Acetate thời trang</button>
+                      <button type="button" class="criteria-chip" data-testid="budget-tag-myopia_control">Kiểm soát cận thị học sinh</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="budget-grid" data-testid="budget-combo-list">
+                <article class="combo-card recommended" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-teal">Đề xuất tối ưu (Phù hợp nhất)</span>
+                    <span class="mono muted-xs">Điểm khớp 90/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><circle cx="56" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><circle cx="124" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#B45309" stroke-width="2.4"></circle><path d="M78 33 Q90 26 102 33" fill="none" stroke="#B45309" stroke-width="2.2"></path><line x1="24" y1="32" x2="34" y2="32" stroke="#B45309" stroke-width="2.5"></line><line x1="146" y1="32" x2="156" y2="32" stroke="#B45309" stroke-width="2.5"></line></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng kim loại mảnh dáng đa giác vàng hồng
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.340.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <a class="btn btn-sm" data-testid="budget-tryon-link" href="../../23-virtual-try-on/v1-shared-layout/index.html?productId=PRD-05" style="flex: 1 1 0%; text-decoration: none;"> Thử gọng này </a>
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-book-btn" style="flex: 1 1 0%;"> Đặt lịch giữ combo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #2</span>
+                    <span class="mono muted-xs">Điểm khớp 90/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><path d="M28 22 L76 28 Q78 52 54 52 Q32 52 28 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M152 22 L104 28 Q102 52 126 52 Q148 52 152 22 Z" fill="rgba(15,118,110,0.06)" stroke="#7F1D1D" stroke-width="3.2"></path><path d="M76 30 Q90 25 104 30" fill="none" stroke="#7F1D1D" stroke-width="2.5"></path></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng mắt mèo mảnh thanh lịch nữ
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.430.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <a class="btn btn-sm" data-testid="budget-tryon-link" href="../../23-virtual-try-on/v1-shared-layout/index.html?productId=PRD-07" style="flex: 1 1 0%; text-decoration: none;"> Thử gọng này </a>
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-book-btn" style="flex: 1 1 0%;"> Đặt lịch giữ combo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #3</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#1E3A8A" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#1E3A8A" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#1E3A8A" stroke-width="2.6"></line></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng TR90 siêu nhẹ cho học sinh
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.070.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <a class="btn btn-sm" data-testid="budget-tryon-link" href="../../23-virtual-try-on/v1-shared-layout/index.html?productId=PRD-03" style="flex: 1 1 0%; text-decoration: none;"> Thử gọng này </a>
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-book-btn" style="flex: 1 1 0%;"> Đặt lịch giữ combo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #4</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <img src="./images/photo-30f33fa4ce.svg" alt="Gọng Acetate đồi mồi dáng vuông cổ điển">
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng Acetate đồi mồi dáng vuông cổ điển
+                    </div>
+                    <div class="muted-xs mono">
+                      Biến thể: Đồi mồi · 51-19-145
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Chemi U6 1.67 siêu mỏng
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.130.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <a class="btn btn-sm" data-testid="budget-tryon-link" href="../../23-virtual-try-on/v1-shared-layout/index.html?productId=PRD-02&amp;variantId=VAR-GK-ACE-204-TOR" style="flex: 1 1 0%; text-decoration: none;"> Thử gọng này </a>
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-book-btn" style="flex: 1 1 0%;"> Đặt lịch giữ combo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #5</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <svg width="132" height="64" viewBox="0 0 180 68" aria-hidden="true"><rect x="30" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><rect x="102" y="17" width="48" height="35" rx="8" fill="rgba(15,118,110,0.06)" stroke="#94A3B8" stroke-width="3.2"></rect><path d="M78 30 Q90 25 102 30" fill="none" stroke="#94A3B8" stroke-width="2.6"></path><line x1="20" y1="26" x2="30" y2="26" stroke="#94A3B8" stroke-width="2.6"></line><line x1="150" y1="26" x2="160" y2="26" stroke="#94A3B8" stroke-width="2.6"></line></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng Acetate trong suốt dáng vuông trẻ trung
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.540.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <a class="btn btn-sm" data-testid="budget-tryon-link" href="../../23-virtual-try-on/v1-shared-layout/index.html?productId=PRD-06" style="flex: 1 1 0%; text-decoration: none;"> Thử gọng này </a>
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-book-btn" style="flex: 1 1 0%;"> Đặt lịch giữ combo </button>
+                  </div>
+                </article>
+                <article class="combo-card" data-testid="budget-combo-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge badge-info">Phương án #6</span>
+                    <span class="mono muted-xs">Điểm khớp 89/100</span>
+                  </div>
+                  <div class="prod-thumb" style="height: 92px;">
+                    <img src="./images/photo-30f33fa4ce.svg" alt="Gọng Acetate đồi mồi dáng vuông cổ điển">
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; line-height: 1.35;">
+                      Gọng Acetate đồi mồi dáng vuông cổ điển
+                    </div>
+                    <div class="muted-xs mono">
+                      Biến thể: Đồi mồi · 51-19-145
+                    </div>
+                    <div class="muted-xs" style="margin-top: 4px;">
+                      + Phôi tròng Essilor Crizal Rock 1.60 (Lọc ánh sáng xanh)
+                    </div>
+                    <div class="muted-xs mono">
+                      Dải độ: SPH -4.00 → -1.00D
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">
+                    2.630.000đ
+                  </div>
+                  <ul style="margin: 0px; padding-left: 16px; font-size: 12px; color: var(--text-secondary);">
+                    <li>Dáng gọng hợp Mặt tròn</li>
+                    <li>Lọc ánh sáng xanh bảo vệ mắt</li>
+                  </ul>
+                  <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px;">
+                    <a class="btn btn-sm" data-testid="budget-tryon-link" href="../../23-virtual-try-on/v1-shared-layout/index.html?productId=PRD-02&amp;variantId=VAR-GK-ACE-204-TOR" style="flex: 1 1 0%; text-decoration: none;"> Thử gọng này </a>
+                    <button type="button" class="btn btn-primary btn-sm" data-testid="budget-book-btn" style="flex: 1 1 0%;"> Đặt lịch giữ combo </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer">
+      </div>
+    </div>
+    <template id="inquiry-panel">
+      <div class="modal-backdrop" data-testid="public-inquiry-modal">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+            <h3 id="inquiryModalTitle" style="margin: 0px; font-family: var(--font-serif); font-size: 20px;">Giữ mẫu / Hỏi mua từ xa</h3>
+            <button type="button" class="btn btn-sm" data-testid="inquiry-close-btn"> Đóng </button>
+          </div>
+          <form style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="field">
+              <label>Hình thức yêu cầu</label>
+              <select class="select" data-testid="inquiry-type-select">
+                <option value="ORDER_INQUIRY" selected="">Giữ mẫu / Hỏi mua &amp; Chuyển khoản từ xa</option>
+                <option value="APPOINTMENT">Đặt lịch hẹn đo mắt &amp; thử trực tiếp tại tiệm</option>
+              </select>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="inqName">Họ và tên *</label>
+                <input id="inqName" type="text" class="input" placeholder="Nguyễn Minh Anh" data-testid="inquiry-name-input" value="">
+              </div>
+              <div class="field">
+                <label for="inqPhone">Số điện thoại (Việt Nam) *</label>
+                <input id="inqPhone" type="tel" class="input mono" placeholder="0912345678" data-testid="inquiry-phone-input" value="">
+              </div>
+            </div>
+            <div class="field">
+              <label for="inqSubject">Nội dung cần tư vấn / Giữ mẫu</label><textarea id="inqSubject" rows="3" class="textarea" data-testid="inquiry-subject-input">Giữ mẫu / Tư vấn mua: Gọng Titanium Nhật Bản dáng tròn mảnh (Đen mờ)</textarea>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+              <button type="button" class="btn">Hủy</button>
+              <button type="submit" class="btn btn-primary" data-testid="inquiry-submit-btn">Gửi yêu cầu ngay</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
