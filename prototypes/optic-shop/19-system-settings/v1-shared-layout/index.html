@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cài đặt hệ thống · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <!-- Mẫu khối do app.js nhân bản -->
+    <template id="tpl-staff-actions"><button class="btn btn-xs">Sửa</button> <button class="btn btn-xs" data-bind="toggle"></button></template>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Cài đặt hệ thống">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">Cài đặt hệ thống</h1>
+                <p class="page-sub">Cấu hình thông tin cửa hàng &amp; Logo, quản lý tài khoản nhân viên và ma trận phân quyền RBAC.</p>
+              </div>
+              <button type="button" class="btn btn-sm">Khôi phục dữ liệu mẫu</button>
+            </div>
+            <div class="crud-toolbar">
+              <div class="view-toggle">
+                <button type="button" class="active" data-testid="settings-tab-store"> Thông tin Cửa hàng &amp; Logo </button>
+                <button type="button" class="" data-testid="settings-tab-staff"> Nhân viên (4) </button>
+                <button type="button" class="" data-testid="settings-tab-rbac"> Ma trận Phân quyền RBAC </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body" style="display: flex; flex-direction: column; gap: 12px; max-width: 740px;">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>Tên cửa hàng</label>
+                    <input class="input" data-testid="settings-store-name" value="Kính Mắt Minh Quang">
+                  </div>
+                  <div class="field">
+                    <label>Tên viết tắt (Sidebar)</label>
+                    <input class="input" value="Minh Quang">
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>Hotline</label>
+                    <input class="input mono" value="024 3888 9999">
+                  </div>
+                  <div class="field">
+                    <label>Email hỗ trợ</label>
+                    <input class="input" value="hotro@minhquangoptical.vn">
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Địa chỉ cửa hàng</label>
+                  <input class="input" value="148 Xã Đàn, Đống Đa, Hà Nội">
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>Giờ mở cửa</label>
+                    <input class="input" value="08:30 – 20:30 (Tất cả các ngày)">
+                  </div>
+                  <div class="field">
+                    <label>URL Logo thương hiệu (tùy chọn)</label>
+                    <input class="input" placeholder="https://..." value="">
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Thông tin tài khoản ngân hàng / VietQR</label>
+                  <input class="input mono" value="Vietcombank · 0011004567890 · CTK: VUONG ANH VU">
+                </div>
+                <div>
+                  <button type="button" class="btn btn-primary btn-sm" data-testid="settings-save-store-btn"> Lưu thông tin cửa hàng </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <div data-part="footer">
+        </div>
+      </div>
+    </div>
+    <template id="store-panel">
+      <main class="app-main">
+        <div>
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Cài đặt hệ thống</h1>
+              <p class="page-sub">Cấu hình thông tin cửa hàng &amp; Logo, quản lý tài khoản nhân viên và ma trận phân quyền RBAC.</p>
+            </div>
+            <button type="button" class="btn btn-sm">Khôi phục dữ liệu mẫu</button>
+          </div>
+          <div class="crud-toolbar">
+            <div class="view-toggle">
+              <button type="button" class="active" data-testid="settings-tab-store"> Thông tin Cửa hàng &amp; Logo </button>
+              <button type="button" class="" data-testid="settings-tab-staff"> Nhân viên (4) </button>
+              <button type="button" class="" data-testid="settings-tab-rbac"> Ma trận Phân quyền RBAC </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 12px; max-width: 740px;">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Tên cửa hàng</label>
+                  <input class="input" data-testid="settings-store-name" value="Kính Mắt Minh Quang">
+                </div>
+                <div class="field">
+                  <label>Tên viết tắt (Sidebar)</label>
+                  <input class="input" value="Minh Quang">
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Hotline</label>
+                  <input class="input mono" value="024 3888 9999">
+                </div>
+                <div class="field">
+                  <label>Email hỗ trợ</label>
+                  <input class="input" value="hotro@minhquangoptical.vn">
+                </div>
+              </div>
+              <div class="field">
+                <label>Địa chỉ cửa hàng</label>
+                <input class="input" value="148 Xã Đàn, Đống Đa, Hà Nội">
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Giờ mở cửa</label>
+                  <input class="input" value="08:30 – 20:30 (Tất cả các ngày)">
+                </div>
+                <div class="field">
+                  <label>URL Logo thương hiệu (tùy chọn)</label>
+                  <input class="input" placeholder="https://..." value="">
+                </div>
+              </div>
+              <div class="field">
+                <label>Thông tin tài khoản ngân hàng / VietQR</label>
+                <input class="input mono" value="Vietcombank · 0011004567890 · CTK: VUONG ANH VU">
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary btn-sm" data-testid="settings-save-store-btn"> Lưu thông tin cửa hàng </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </template>
+    <template id="staff-panel">
+      <main class="app-main">
+        <div>
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Cài đặt hệ thống</h1>
+              <p class="page-sub">Cấu hình thông tin cửa hàng &amp; Logo, quản lý tài khoản nhân viên và ma trận phân quyền RBAC.</p>
+            </div>
+            <button type="button" class="btn btn-sm">Khôi phục dữ liệu mẫu</button>
+          </div>
+          <div class="crud-toolbar">
+            <div class="view-toggle">
+              <button type="button" class="" data-testid="settings-tab-store"> Thông tin Cửa hàng &amp; Logo </button>
+              <button type="button" class="active" data-testid="settings-tab-staff"> Nhân viên (4) </button>
+              <button type="button" class="" data-testid="settings-tab-rbac"> Ma trận Phân quyền RBAC </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Danh sách tài khoản nhân viên</h2>
+                <div class="muted-xs">
+                  Để ký toa kính (ADR-003), tài khoản cần có vai trò <strong>OPTOMETRIST</strong> kèm số &amp; loại chứng chỉ hành nghề (CCHN).
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-testid="settings-add-staff-btn"> + Thêm nhân viên </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã</th>
+                    <th>Họ tên</th>
+                    <th>Tên đăng nhập</th>
+                    <th>SĐT</th>
+                    <th>Vai trò</th>
+                    <th>Chứng chỉ (CCHN)</th>
+                    <th>Trạng thái</th>
+                    <th>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">USR-01</td>
+                    <td>
+                      <strong>Vương Anh Vũ</strong>
+                    </td>
+                    <td class="mono">owner</td>
+                    <td class="mono">0912000001</td>
+                    <td>
+                      <span class="badge badge-teal">OWNER_ADMIN</span>
+                    </td>
+                    <td>
+                      <span class="muted-xs">—</span>
+                    </td>
+                    <td>
+                      <span class="badge badge-ok">Đang hoạt động</span>
+                    </td>
+                    <td style="text-align: right; white-space: nowrap;">
+                      <button type="button" class="btn btn-xs" data-testid="settings-edit-staff-USR-01" style="margin-right: 6px;"> Sửa </button>
+                      <button type="button" class="btn btn-xs">Khóa</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono">USR-02</td>
+                    <td>
+                      <strong>Nguyễn Thị Lan</strong>
+                    </td>
+                    <td class="mono">lan.pos</td>
+                    <td class="mono">0912000002</td>
+                    <td>
+                      <span class="badge badge-teal">SALES_CASHIER</span>
+                    </td>
+                    <td>
+                      <span class="muted-xs">—</span>
+                    </td>
+                    <td>
+                      <span class="badge badge-ok">Đang hoạt động</span>
+                    </td>
+                    <td style="text-align: right; white-space: nowrap;">
+                      <button type="button" class="btn btn-xs" data-testid="settings-edit-staff-USR-02" style="margin-right: 6px;"> Sửa </button>
+                      <button type="button" class="btn btn-xs">Khóa</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono">USR-03</td>
+                    <td>
+                      <strong>Hoàng Văn Nam</strong>
+                    </td>
+                    <td class="mono">nam.optom</td>
+                    <td class="mono">0912000003</td>
+                    <td>
+                      <span class="badge badge-teal">OPTOMETRIST</span>
+                    </td>
+                    <td>
+                      <div class="mono" style="font-size: 12px; font-weight: 600;">
+                        CCHN-KX-0412
+                      </div>
+                      <div class="muted-xs">
+                        KTV Khúc xạ
+                      </div>
+                    </td>
+                    <td>
+                      <span class="badge badge-ok">Đang hoạt động</span>
+                    </td>
+                    <td style="text-align: right; white-space: nowrap;">
+                      <button type="button" class="btn btn-xs" data-testid="settings-edit-staff-USR-03" style="margin-right: 6px;"> Sửa </button>
+                      <button type="button" class="btn btn-xs">Khóa</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono">USR-04</td>
+                    <td>
+                      <strong>Trần Tuấn Anh</strong>
+                    </td>
+                    <td class="mono">tuananh.lab</td>
+                    <td class="mono">0912000004</td>
+                    <td>
+                      <span class="badge badge-teal">LAB_TECHNICIAN</span>
+                    </td>
+                    <td>
+                      <span class="muted-xs">—</span>
+                    </td>
+                    <td>
+                      <span class="badge badge-ok">Đang hoạt động</span>
+                    </td>
+                    <td style="text-align: right; white-space: nowrap;">
+                      <button type="button" class="btn btn-xs" data-testid="settings-edit-staff-USR-04" style="margin-right: 6px;"> Sửa </button>
+                      <button type="button" class="btn btn-xs">Khóa</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </template>
+    <template id="rbac-panel">
+      <main class="app-main">
+        <div>
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Cài đặt hệ thống</h1>
+              <p class="page-sub">Cấu hình thông tin cửa hàng &amp; Logo, quản lý tài khoản nhân viên và ma trận phân quyền RBAC.</p>
+            </div>
+            <button type="button" class="btn btn-sm">Khôi phục dữ liệu mẫu</button>
+          </div>
+          <div class="crud-toolbar">
+            <div class="view-toggle">
+              <button type="button" class="" data-testid="settings-tab-store"> Thông tin Cửa hàng &amp; Logo </button>
+              <button type="button" class="" data-testid="settings-tab-staff"> Nhân viên (4) </button>
+              <button type="button" class="active" data-testid="settings-tab-rbac"> Ma trận Phân quyền RBAC </button>
+            </div>
+          </div>
+          <div class="card" data-testid="settings-rbac-table">
+            <div class="card-head">
+              <h2 class="card-title">Ma trận phân quyền RBAC theo vai trò</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vai trò</th>
+                    <th>Xem giá vốn</th>
+                    <th>Chiết khấu tối đa (%)</th>
+                    <th>Duyệt hoàn tiền</th>
+                    <th>Sửa sổ kho</th>
+                    <th>Quản trị Web CMS</th>
+                    <th>Quản lý User</th>
+                    <th>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>Chủ cửa hàng</strong>
+                      <div class="muted-xs mono">
+                        OWNER_ADMIN
+                      </div>
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on" checked="">
+                    </td>
+                    <td>
+                      <input type="number" min="0" max="100" class="input mono" style="width: 72px;" value="50">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on" checked="">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on" checked="">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on" checked="">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on" checked="">
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-xs btn-primary">Lưu</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Thu ngân / POS</strong>
+                      <div class="muted-xs mono">
+                        SALES_CASHIER
+                      </div>
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="number" min="0" max="100" class="input mono" style="width: 72px;" value="10">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-xs btn-primary">Lưu</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>KTV Khúc xạ</strong>
+                      <div class="muted-xs mono">
+                        OPTOMETRIST
+                      </div>
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="number" min="0" max="100" class="input mono" style="width: 72px;" value="5">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-xs btn-primary">Lưu</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>KTV Gia công</strong>
+                      <div class="muted-xs mono">
+                        LAB_TECHNICIAN
+                      </div>
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="number" min="0" max="100" class="input mono" style="width: 72px;" value="0">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on" checked="">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <input type="checkbox" value="on">
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-xs btn-primary">Lưu</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </template>
+    <template id="staff-form">
+      <div class="modal-backdrop">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="Thêm tài khoản nhân viên mới">
+          <div class="modal-header">
+            <h3>Thêm tài khoản nhân viên mới</h3>
+            <button class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+          <div class="modal-body">
+            <form style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Họ tên *</label>
+                  <input class="input" data-testid="settings-staff-fullname" required="" value="">
+                </div>
+                <div class="field">
+                  <label>Tên đăng nhập *</label>
+                  <input class="input mono" required="" value="">
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Số điện thoại</label>
+                  <input class="input mono" value="">
+                </div>
+                <div class="field">
+                  <label>Mật khẩu khởi tạo</label>
+                  <input type="password" class="input mono" placeholder="Nhập mật khẩu khởi tạo (&gt;= 6 ký tự)" value="">
+                </div>
+              </div>
+              <div class="field">
+                <label>Vai trò (có thể chọn nhiều vai trò kiêm nhiệm) *</label>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 6px; margin-top: 4px;">
+                  <label class="check-label" style="font-weight: 500; font-size: 12.5px;">
+                    <input type="checkbox" data-testid="settings-staff-role-OWNER_ADMIN" value="on">
+                    <span>Chủ cửa hàng (OWNER_ADMIN)</span>
+                  </label>
+                  <label class="check-label" style="font-weight: 500; font-size: 12.5px;">
+                    <input type="checkbox" checked="" data-testid="settings-staff-role-SALES_CASHIER" value="on">
+                    <span>Thu ngân / POS (SALES_CASHIER)</span>
+                  </label>
+                  <label class="check-label" style="font-weight: 500; font-size: 12.5px;">
+                    <input type="checkbox" data-testid="settings-staff-role-OPTOMETRIST" value="on">
+                    <span>KTV Khúc xạ (OPTOMETRIST)</span>
+                  </label>
+                  <label class="check-label" style="font-weight: 500; font-size: 12.5px;">
+                    <input type="checkbox" data-testid="settings-staff-role-LAB_TECHNICIAN" value="on">
+                    <span>KTV Gia công (LAB_TECHNICIAN)</span>
+                  </label>
+                </div>
+              </div>
+              <div style="border-top: 1px dashed var(--border-subtle); padding-top: 10px;">
+                <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 4px;">
+                  Chứng chỉ hành nghề (bắt buộc để ký toa kính · DEC-009)
+                </div>
+                <div class="muted-xs" style="margin-bottom: 8px;">
+                  Nhập đủ cả Số chứng chỉ và Loại chứng chỉ nếu nhân viên được phép ký toa khúc xạ (vai trò OPTOMETRIST); để trống cả hai nếu không ký toa.
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>Số chứng chỉ (CCHN)</label>
+                    <input class="input mono" placeholder="VD: CCHN-KX-001234" data-testid="settings-staff-license-no" value="">
+                  </div>
+                  <div class="field">
+                    <label>Loại chứng chỉ</label>
+                    <select class="select" data-testid="settings-staff-license-type">
+                      <option value="" selected="">— Không có —</option>
+                      <option value="OPTOMETRY_TECHNICIAN">KTV Khúc xạ (OPTOMETRY_TECHNICIAN)</option>
+                      <option value="OPHTHALMOLOGIST">Bác sĩ Nhãn khoa (OPHTHALMOLOGIST)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+                <button type="button" class="btn btn-sm">Hủy</button>
+                <button type="submit" class="btn btn-primary btn-sm" data-testid="settings-staff-submit-btn">Tạo tài khoản</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
