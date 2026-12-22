@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập nhân viên · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Đăng nhập nhân viên">
+  <div data-part="proto-bar"></div>
+    <div class="login-shell" data-testid="live-login-screen">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="sidebar-logo" style="width:42px;height:42px;background:var(--sidebar-bg);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="4"></circle><circle cx="17.5" cy="13" r="4"></circle><path d="M10.5 13h3M2.5 13l1-5h2M21.5 13l-1-5h-2"></path></svg>
+          </div>
+          <div>
+            <div style="font-size: 17px; font-weight: 700; color: var(--text-primary);">
+              Kính Mắt Minh Quang
+            </div>
+            <div class="muted-xs">
+              Chế độ mô phỏng · Dữ liệu mẫu
+            </div>
+          </div>
+        </div>
+        <form class="login-form">
+          <div class="field">
+            <label>Tên đăng nhập</label>
+            <input class="input" data-testid="live-login-username" autocomplete="username" placeholder="owner" required="" value="">
+          </div>
+          <div class="field">
+            <label>Mật khẩu</label>
+            <input type="password" class="input" data-testid="live-login-password" autocomplete="current-password" required="" value="">
+          </div>
+          <button type="submit" class="btn btn-primary" data-testid="live-login-submit" style="width: 100%;">Đăng nhập vào hệ thống</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
