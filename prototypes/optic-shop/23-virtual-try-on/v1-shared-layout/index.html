@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thử kính ảo · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/pub-header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-menu/portal-menu.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/otp-login.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/portal-customer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/portal-menu/portal-menu.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="public" data-title="Thử kính ảo">
+  <div data-part="proto-bar"></div>
+    <div class="portal-shell">
+      <div data-part="header">
+      </div>
+      <main class="pub-main">
+        <div class="portal-container">
+          <div>
+            <h1 style="margin: 0px 0px 6px; font-family: var(--font-serif); font-size: 26px;"> Phòng Thử Kính Ảo 2D (Virtual Try-On Studio) </h1>
+            <p class="muted-xs" style="margin: 0px 0px 18px;"> Ướm thử tỷ lệ dáng gọng trên 4 khuôn mặt mẫu tiêu chuẩn hoặc bật Camera trực tiếp ngay trên trình duyệt (không tải ảnh lên máy chủ). </p>
+            <div class="tryon-layout">
+              <div>
+                <div class="tryon-stage" data-testid="tryon-stage" data-face-preset="OVAL">
+                  <video autoplay="" playsinline="" class="tryon-video" style="display: none;">
+                  </video><svg viewBox="0 0 240 256" class="tryon-face-svg" role="img" aria-label="Khuôn mặt mẫu Mặt trái xoan"><path d="M120 26 C168 26 196 68 192 126 C188 184 156 226 120 228 C84 226 52 184 48 126 C44 68 72 26 120 26 Z" fill="#F5EBE0" stroke="#B08968" stroke-width="2.5"></path><path d="M74 92 Q92 84 106 90" fill="none" stroke="#6C584C" stroke-width="2.4" stroke-linecap="round"></path><path d="M134 90 Q148 84 166 92" fill="none" stroke="#6C584C" stroke-width="2.4" stroke-linecap="round"></path><circle cx="90" cy="106" r="5" fill="#3D405B"></circle><circle cx="150" cy="106" r="5" fill="#3D405B"></circle><path d="M120 104 L117 142 Q120 146 125 142" fill="none" stroke="#B08968" stroke-width="2" stroke-linecap="round"></path><path d="M100 174 Q120 186 140 174" fill="none" stroke="#9C6644" stroke-width="2.4" stroke-linecap="round"></path></svg>
+                  <div class="tryon-frame-overlay" data-testid="tryon-frame-overlay" style="transform: translate(0px, 0px) scale(1) rotate(0deg);">
+                    <svg width="184" height="64" viewBox="0 0 180 68" aria-hidden="true"><circle cx="56" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#1F2937" stroke-width="2.4"></circle><circle cx="124" cy="35" r="22" fill="rgba(15,118,110,0.06)" stroke="#1F2937" stroke-width="2.4"></circle><path d="M78 33 Q90 26 102 33" fill="none" stroke="#1F2937" stroke-width="2.2"></path><line x1="24" y1="32" x2="34" y2="32" stroke="#1F2937" stroke-width="2.5"></line><line x1="146" y1="32" x2="156" y2="32" stroke="#1F2937" stroke-width="2.5"></line></svg>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+                  <button type="button" class="cat-pill active" data-testid="face-preset-OVAL">Mặt trái xoan</button>
+                  <button type="button" class="cat-pill" data-testid="face-preset-ROUND">Mặt tròn</button>
+                  <button type="button" class="cat-pill" data-testid="face-preset-SQUARE">Mặt vuông</button>
+                  <button type="button" class="cat-pill" data-testid="face-preset-HEART">Mặt trái tim</button>
+                  <button type="button" class="btn btn-sm" data-testid="tryon-camera-toggle" style="margin-left: auto;">Bật Camera tự soi</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                  <div>
+                    <div class="muted-xs">
+                      Mẫu gọng đang thử
+                    </div>
+                    <div data-testid="tryon-selected-product" style="font-weight: 700; font-size: 16px;">
+                      Gọng Titanium Nhật Bản dáng tròn mảnh
+                    </div>
+                    <div class="mono muted-xs" data-testid="tryon-selected-variant">
+                      Màu: Đen mờ · 1.450.000đ
+                    </div>
+                    <img src="./images/med-01-blk-f.svg" alt="Gọng Titanium Nhật Bản dáng tròn mảnh" style="margin-top: 8px; height: 54px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border-subtle);">
+                  </div>
+                  <div class="field">
+                    <label for="tryonFrameSelect">Đổi mẫu gọng khác</label>
+                    <select id="tryonFrameSelect" class="select" data-testid="tryon-product-select" value="PRD-01">
+                      <option value="PRD-01" selected="">Gọng Titanium Nhật Bản dáng tròn mảnh (1.450.000đ) </option>
+                      <option value="PRD-02">Gọng Acetate đồi mồi dáng vuông cổ điển (980.000đ) </option>
+                      <option value="PRD-03">Gọng TR90 siêu nhẹ cho học sinh (420.000đ) </option>
+                      <option value="PRD-04">Gọng Titanium không viền doanh nhân (2.150.000đ) </option>
+                      <option value="PRD-05">Gọng kim loại mảnh dáng đa giác vàng hồng (690.000đ) </option>
+                      <option value="PRD-06">Gọng Acetate trong suốt dáng vuông trẻ trung (890.000đ) </option>
+                      <option value="PRD-07">Gọng mắt mèo mảnh thanh lịch nữ (780.000đ) </option>
+                      <option value="PRD-08">Gọng thể thao ôm mặt chống trượt (650.000đ) </option>
+                      <option value="PRD-09">Kính mát Polarized chống chói lái xe (1.290.000đ) </option>
+                      <option value="PRD-10">Kính mát thời trang dáng Cat-eye đen bóng (850.000đ) </option>
+                      <option value="PRD-11">Kính mát dáng vuông cổ điển chống lóa (1.150.000đ) </option>
+                      <option value="PRD-12">Gọng cận kèm Clip-on kính mát nam châm (920.000đ) </option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Màu sắc biến thể</label>
+                    <div class="swatch-row">
+                      <button type="button" class="swatch-btn active">
+                        <span class="swatch-dot" style="background: rgb(31, 41, 55);">
+                        </span>
+                        <span>Đen mờ</span>
+                      </button>
+                      <button type="button" class="swatch-btn">
+                        <span class="swatch-dot" style="background: rgb(156, 163, 175);">
+                        </span>
+                        <span>Bạc</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 10px;">
+                    <div class="field">
+                      <label class="mono">Dịch ngang X (0px)</label>
+                      <input type="range" min="-40" max="40" step="1" data-testid="slider-x" value="0">
+                    </div>
+                    <div class="field">
+                      <label class="mono">Dịch dọc Y (0px)</label>
+                      <input type="range" min="-40" max="40" step="1" data-testid="slider-y" value="0">
+                    </div>
+                    <div class="field">
+                      <label class="mono">Tỷ lệ (1.00x)</label>
+                      <input type="range" min="0.75" max="1.35" step="0.05" data-testid="slider-scale" value="1">
+                    </div>
+                    <div class="field">
+                      <label class="mono">Góc nghiêng (0°)</label>
+                      <input type="range" min="-15" max="15" step="1" data-testid="slider-rotate" value="0">
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-sm">Đặt lại vị trí</button>
+                    <button type="button" class="btn btn-primary" data-testid="tryon-book-btn" style="flex: 1 1 0%;"> Đặt lịch thử gọng này tại tiệm </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer">
+      </div>
+    </div>
+    <template id="inquiry-panel">
+      <div class="modal-backdrop" data-testid="public-inquiry-modal">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+            <h3 id="inquiryModalTitle" style="margin: 0px; font-family: var(--font-serif); font-size: 20px;">Giữ mẫu / Hỏi mua từ xa</h3>
+            <button type="button" class="btn btn-sm" data-testid="inquiry-close-btn"> Đóng </button>
+          </div>
+          <form style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="field">
+              <label>Hình thức yêu cầu</label>
+              <select class="select" data-testid="inquiry-type-select">
+                <option value="ORDER_INQUIRY" selected="">Giữ mẫu / Hỏi mua &amp; Chuyển khoản từ xa</option>
+                <option value="APPOINTMENT">Đặt lịch hẹn đo mắt &amp; thử trực tiếp tại tiệm</option>
+              </select>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="inqName">Họ và tên *</label>
+                <input id="inqName" type="text" class="input" placeholder="Nguyễn Minh Anh" data-testid="inquiry-name-input" value="">
+              </div>
+              <div class="field">
+                <label for="inqPhone">Số điện thoại (Việt Nam) *</label>
+                <input id="inqPhone" type="tel" class="input mono" placeholder="0912345678" data-testid="inquiry-phone-input" value="">
+              </div>
+            </div>
+            <div class="field">
+              <label for="inqSubject">Nội dung cần tư vấn / Giữ mẫu</label><textarea id="inqSubject" rows="3" class="textarea" data-testid="inquiry-subject-input">Giữ mẫu / Tư vấn mua: Gọng Titanium Nhật Bản dáng tròn mảnh (Đen mờ)</textarea>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+              <button type="button" class="btn">Hủy</button>
+              <button type="submit" class="btn btn-primary" data-testid="inquiry-submit-btn">Gửi yêu cầu ngay</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
