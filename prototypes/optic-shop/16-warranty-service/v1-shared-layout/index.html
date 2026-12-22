@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bảo hành và dịch vụ · Optic Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+    <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="../../00-layout/v1/mockup.js">
+    </script>
+    <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+    <script defer src="../../00-layout/v1/header/header.js">
+    </script>
+    <script defer src="../../00-layout/v1/menu/sidebar.js">
+    </script>
+    <script defer src="../../00-layout/v1/footer/footer.js">
+    </script>
+    <script defer src="./data.js">
+    </script>
+    <!-- Mẫu khối do app.js nhân bản -->
+    <template id="tpl-done-btn"><button class="btn btn-xs">Hoàn tất</button></template>
+    <script defer src="./app.js">
+    </script>
+  </head>
+  <body data-surface="staff" data-title="Bảo hành và dịch vụ">
+  <div data-part="proto-bar"></div>
+    <div class="app-layout">
+      <div data-part="sidebar">
+      </div>
+      <div class="app-body">
+        <div data-part="header">
+        </div>
+        <main class="app-main">
+          <div>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">Bảo hành &amp; Dịch vụ sau bán</h1>
+                <p class="page-sub">Gắn trực tiếp vào từng bộ kính (<code>CustomerEyewear</code>) của khách hàng.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm">+ Tiếp nhận bảo hành</button>
+            </div>
+            <div class="crud-toolbar">
+              <div class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input class="input" placeholder="Tìm mã phiếu, khách hàng, lỗi..." value="">
+              </div>
+              <div class="pill-group">
+                <button type="button" class="pill active">Tất cả</button>
+                <button type="button" class="pill">Đang xử lý</button>
+                <button type="button" class="pill">Hoàn tất</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mã phiếu</th>
+                      <th>Ngày</th>
+                      <th>Khách hàng &amp; Bộ kính</th>
+                      <th>Yêu cầu dịch vụ</th>
+                      <th>Chính sách</th>
+                      <th class="num">Phí</th>
+                      <th>Trạng thái</th>
+                      <th>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono">
+                        <strong>WRT-001</strong>
+                      </td>
+                      <td class="mono muted-xs">2026-11-19</td>
+                      <td>
+                        <strong>Bùi Thị Lan</strong>
+                        <div class="muted-xs mono">
+                          EYW-2611-03 — Gọng thể thao ôm mặt chống trượt
+                        </div>
+                      </td>
+                      <td>
+                        <strong>Chỉnh gọng ôm thái dương</strong>
+                        <div class="muted-xs">
+                          Kính hơi chật ở thái dương, khách xin chỉnh lại.
+                        </div>
+                      </td>
+                      <td>Miễn phí trọn đời</td>
+                      <td class="num mono">0đ</td>
+                      <td>
+                        <span class="badge badge-warn">Đang mở</span>
+                      </td>
+                      <td style="text-align: right;">
+                        <button type="button" class="btn btn-xs btn-primary" data-testid="warranty-complete-btn"> Hoàn tất </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="mono">
+                        <strong>WRT-002</strong>
+                      </td>
+                      <td class="mono muted-xs">2026-11-14</td>
+                      <td>
+                        <strong>Nguyễn Minh Anh</strong>
+                        <div class="muted-xs mono">
+                          EYW-2025-09 — Gọng Acetate nâu trà dáng tròn
+                        </div>
+                      </td>
+                      <td>
+                        <strong>Thay đệm mũi &amp; vệ sinh siêu âm</strong>
+                        <div class="muted-xs">
+                          Đã vệ sinh sóng siêu âm và thay cặp đệm mũi silicon.
+                        </div>
+                      </td>
+                      <td>Miễn phí trọn đời</td>
+                      <td class="num mono">0đ</td>
+                      <td>
+                        <span class="badge badge-ok">Hoàn tất</span>
+                      </td>
+                      <td style="text-align: right;">
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+        <div data-part="footer">
+        </div>
+      </div>
+    </div>
+    <template id="warranty-form">
+      <div class="modal-backdrop">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="Tiếp nhận phiếu bảo hành / sửa chữa">
+          <div class="modal-header">
+            <h3>Tiếp nhận phiếu bảo hành / sửa chữa</h3>
+            <button class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+          <div class="modal-body">
+            <form style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Khách hàng</label>
+                  <select class="select">
+                    <option value="CUS-001" selected="">Nguyễn Minh Anh (0912345678)</option>
+                    <option value="CUS-002">Trần Quốc Bảo (0987654321)</option>
+                    <option value="CUS-003">Bùi Thị Lan (0901000008)</option>
+                    <option value="CUS-004">Phạm Đức Huy (0936778899)</option>
+                    <option value="CUS-005">Đặng Hoàng Minh (0945667788)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Bộ kính liên quan</label>
+                  <select class="select">
+                    <option value="EYW-2611-01" selected="">EYW-2611-01 — Gọng Titanium Nhật Bản dáng tròn mảnh</option>
+                    <option value="EYW-2025-09">EYW-2025-09 — Gọng Acetate nâu trà dáng tròn</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Hạng mục bảo hành / sửa chữa</label>
+                <input class="input" required="" value="Cân chỉnh gọng &amp; vệ sinh siêu âm">
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Phạm vi bảo hành</label>
+                  <input class="input" value="Miễn phí trọn đời">
+                </div>
+                <div class="field">
+                  <label>Phí dịch vụ (VNĐ)</label>
+                  <input type="number" min="0" class="input mono" value="0">
+                </div>
+              </div>
+              <div class="field">
+                <label>Ghi chú</label><textarea class="textarea" rows="2"></textarea>
+              </div>
+              <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="btn btn-sm">Hủy</button>
+                <button type="submit" class="btn btn-primary btn-sm" data-testid="warranty-submit-btn">Tạo phiếu</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
