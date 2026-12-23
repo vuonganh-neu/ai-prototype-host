@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T15:32:00+07:00",
+  "updated_at": "2026-12-23T21:03:42+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -646,7 +646,7 @@
               "stage": "phase",
               "notes": "Dải giá tròng, định mức theo ô và lối mở Kho tròng kính",
               "rev": 1,
-              "sealed": false,
+              "sealed": true,
               "review": {
                 "core": null,
                 "business": null,
@@ -862,7 +862,7 @@
               "stage": "phase",
               "notes": "Liên kết ma trận tồn chiếc và phiếu tròng",
               "rev": 1,
-              "sealed": false,
+              "sealed": true,
               "review": {
                 "core": null,
                 "business": null,
@@ -920,7 +920,7 @@
               "stage": "phase",
               "notes": "Ghi nhận hỏng theo mắt và gọng",
               "rev": 1,
-              "sealed": false,
+              "sealed": true,
               "review": {
                 "core": null,
                 "business": null,
@@ -1135,10 +1135,20 @@
               "phase": "P06",
               "stage": "phase",
               "notes": "Tạo bộ kính theo toa, chọn mắt và cọc",
-              "rev": 1,
-              "sealed": false,
+              "rev": 2,
+              "sealed": true,
               "review": {
-                "core": null,
+                "core": {
+                  "round": 2,
+                  "rev": 2,
+                  "verdict": "APPROVE_WITH_NOTES",
+                  "counts": {
+                    "BLOCKER": 0,
+                    "MAJOR": 0,
+                    "NIT": 1,
+                    "IDEA": 1
+                  }
+                },
                 "business": null,
                 "stale": [],
                 "open": 0
@@ -1202,10 +1212,20 @@
               "phase": "P06",
               "stage": "phase",
               "notes": "Cấp hàng, thay thế và bàn giao từng bộ",
-              "rev": 1,
-              "sealed": false,
+              "rev": 2,
+              "sealed": true,
               "review": {
-                "core": null,
+                "core": {
+                  "round": 2,
+                  "rev": 2,
+                  "verdict": "APPROVE_WITH_NOTES",
+                  "counts": {
+                    "BLOCKER": 0,
+                    "MAJOR": 0,
+                    "NIT": 0,
+                    "IDEA": 0
+                  }
+                },
                 "business": null,
                 "stale": [],
                 "open": 0
@@ -1579,13 +1599,35 @@
               "phase": "P06",
               "stage": "phase",
               "notes": "Tra tồn theo từng độ, nhập lô ma trận, kiểm kê và tra hai mắt",
-              "rev": 1,
-              "sealed": false,
+              "rev": 4,
+              "sealed": true,
               "review": {
-                "core": null,
-                "business": null,
-                "stale": [],
-                "open": 0
+                "core": {
+                  "round": 2,
+                  "rev": 2,
+                  "verdict": "CHANGES_REQUESTED",
+                  "counts": {
+                    "BLOCKER": 0,
+                    "MAJOR": 1,
+                    "NIT": 1,
+                    "IDEA": 0
+                  }
+                },
+                "business": {
+                  "round": 2,
+                  "rev": 4,
+                  "verdict": "APPROVE_WITH_NOTES",
+                  "counts": {
+                    "BLOCKER": 0,
+                    "MAJOR": 0,
+                    "NIT": 0,
+                    "IDEA": 0
+                  }
+                },
+                "stale": [
+                  "core"
+                ],
+                "open": 1
               }
             }
           ]

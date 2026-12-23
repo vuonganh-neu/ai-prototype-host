@@ -36,10 +36,51 @@
       "phase": "P06",
       "stage": "phase",
       "notes": "Tạo bộ kính theo toa, chọn mắt và cọc",
-      "rev": 1,
-      "sealed": false,
+      "rev": 2,
+      "sealed": true,
       "business_review": "off",
-      "behavior_required": true
+      "behavior_required": true,
+      "revisions": [
+        {
+          "rev": 2,
+          "at": "2026-12-23T16:21:10+07:00",
+          "scope": "both",
+          "fixes": [
+            "C-01",
+            "C-02",
+            "C-03",
+            "C-04",
+            "C-05",
+            "C-06",
+            "C-07",
+            "C-08"
+          ],
+          "fixer": "Codex-Fixer10",
+          "done": [
+            "C-01",
+            "C-02",
+            "C-03",
+            "C-04",
+            "C-05",
+            "C-06",
+            "C-08"
+          ],
+          "skipped": {
+            "C-07": "BUG-039 cần version khung mới để sửa header ở 390 px."
+          }
+        }
+      ],
+      "layout_hash": "d2ead797e0d5582f",
+      "behavior_hash": "688dcb7400a07a2bd97371fa23702d79e38b4e40dc6d2a7ed39ba61fd9ffbd79",
+      "sealed_at": "2026-12-23T21:03:25+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-23T21:03:25+07:00",
+        "rev": 2,
+        "result": "Chốt phiên bản hiện tại cho P06 theo xác nhận của chủ dự án.",
+        "ui_hash": "f33c04f6dfa8fc73"
+      }
     }
   ],
   "promoted_at": "2026-12-22T12:05:25+07:00"

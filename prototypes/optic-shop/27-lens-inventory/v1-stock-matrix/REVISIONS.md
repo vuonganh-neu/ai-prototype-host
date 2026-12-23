@@ -28,3 +28,6 @@
 ### rev4 — kết quả sửa (2026-12-23, agent Codex-Fixer27R4)
 - Đã sửa: B-01, B-02, B-03, B-04, B-06
 - Không sửa: B-05 — Đã sửa tên người lập và thời điểm lập phiếu tại 27. Giờ in vẫn cố định trong khung 03 ngoài phạm vi hiệu chỉnh.
+
+## 🔒 Khóa rev4 — 2026-12-23 — bởi Chủ dự án
+- Snapshot: git tag `optic-shop/27-lens-inventory/v1-stock-matrix@rev4`

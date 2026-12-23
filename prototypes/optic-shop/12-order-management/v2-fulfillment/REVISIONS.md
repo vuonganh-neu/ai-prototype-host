@@ -9,3 +9,6 @@
 
 ### rev2 — kết quả sửa (2026-12-23, agent Codex-Fixer12)
 - Đã sửa: C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10
+
+## 🔒 Khóa rev2 — 2026-12-23 — bởi Chủ dự án
+- Snapshot: git tag `optic-shop/12-order-management/v2-fulfillment@rev2`

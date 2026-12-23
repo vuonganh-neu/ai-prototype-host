@@ -10,3 +10,6 @@
 ### rev2 — kết quả sửa (2026-12-23, agent Codex-Fixer10)
 - Đã sửa: C-01, C-02, C-03, C-04, C-05, C-06, C-08
 - Không sửa: C-07 — BUG-039 cần version khung mới để sửa header ở 390 px.
+
+## 🔒 Khóa rev2 — 2026-12-23 — bởi Chủ dự án
+- Snapshot: git tag `optic-shop/10-pos-sales/v2-eyewear@rev2`

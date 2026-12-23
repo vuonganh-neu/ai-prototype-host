@@ -143,9 +143,20 @@
       "stage": "phase",
       "notes": "Dải giá tròng, định mức theo ô và lối mở Kho tròng kính",
       "rev": 1,
-      "sealed": false,
+      "sealed": true,
       "business_review": "required",
-      "behavior_required": true
+      "behavior_required": true,
+      "layout_hash": "9b05b0d07c78f0a0",
+      "behavior_hash": "9204af81b602a0af5d86175ecfab596a8b7e9163e3eb42cb3fe92c4125bec3f6",
+      "sealed_at": "2026-12-23T21:03:25+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-23T21:03:25+07:00",
+        "rev": 1,
+        "result": "Chốt phiên bản hiện tại cho P06 theo xác nhận của chủ dự án.",
+        "ui_hash": "299e07357104c18b"
+      }
     }
   ],
   "promoted_at": "2026-12-22T12:05:24+07:00"

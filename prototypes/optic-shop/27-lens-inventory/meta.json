@@ -12,10 +12,87 @@
       "phase": "P06",
       "stage": "phase",
       "notes": "Tra tồn theo từng độ, nhập lô ma trận, kiểm kê và tra hai mắt",
-      "rev": 1,
-      "sealed": false,
+      "rev": 4,
+      "sealed": true,
       "business_review": "required",
-      "behavior_required": true
+      "behavior_required": true,
+      "revisions": [
+        {
+          "rev": 2,
+          "at": "2026-12-23T15:52:44+07:00",
+          "scope": "both",
+          "fixes": [
+            "C-01",
+            "C-02",
+            "C-04",
+            "C-05",
+            "C-06",
+            "C-07",
+            "C-08"
+          ],
+          "fixer": "Codex-Fixer27",
+          "done": [
+            "C-01",
+            "C-02",
+            "C-05",
+            "C-06",
+            "C-07",
+            "C-08"
+          ],
+          "skipped": {
+            "C-04": "cần version mới"
+          }
+        },
+        {
+          "rev": 3,
+          "at": "2026-12-23T16:21:15+07:00",
+          "scope": "ui",
+          "fixes": [
+            "C-06"
+          ],
+          "fixer": "Codex-Fixer27",
+          "done": [
+            "C-06"
+          ],
+          "skipped": {}
+        },
+        {
+          "rev": 4,
+          "at": "2026-12-23T20:49:10+07:00",
+          "scope": "both",
+          "fixes": [
+            "B-01",
+            "B-02",
+            "B-03",
+            "B-04",
+            "B-05",
+            "B-06"
+          ],
+          "extra": "Được phép do có 2 tầng review",
+          "fixer": "Codex-Fixer27R4",
+          "done": [
+            "B-01",
+            "B-02",
+            "B-03",
+            "B-04",
+            "B-06"
+          ],
+          "skipped": {
+            "B-05": "Đã sửa tên người lập và thời điểm lập phiếu tại 27. Giờ in vẫn cố định trong khung 03 ngoài phạm vi hiệu chỉnh."
+          }
+        }
+      ],
+      "layout_hash": "d2ead797e0d5582f",
+      "behavior_hash": "e6b374b20ae63638f1786f5082b2e9713ae906c71f3a3fb3941e5b52b4b08436",
+      "sealed_at": "2026-12-23T21:03:26+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-23T21:03:26+07:00",
+        "rev": 4,
+        "result": "Chốt phiên bản hiện tại cho P06 theo xác nhận của chủ dự án.",
+        "ui_hash": "f1072efce543431e"
+      }
     }
   ]
 }
