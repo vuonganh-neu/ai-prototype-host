@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#475569" width="280" height="140" viewBox="0 0 280 140">
+  <rect width="280" height="140" fill="#F7F9F9"/>
+  <rect x="44" y="32" width="76" height="46" rx="14" fill="rgba(15,118,110,0.06)" stroke="currentColor" stroke-width="2.4"/>
+  <rect x="160" y="32" width="76" height="46" rx="14" fill="rgba(15,118,110,0.06)" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M120 52 Q140 42 160 52" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <line x1="44" y1="96" x2="120" y2="96" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="82" y="114" text-anchor="middle" font-size="12" font-family="monospace" fill="#0F766E">A (Mắt)</text><line x1="122" y1="96" x2="158" y2="96" stroke="#B45309" stroke-width="1.6"/>
+  <text x="140" y="114" text-anchor="middle" font-size="12" font-family="monospace" fill="#B45309">DBL</text>
+  <text x="140" y="132" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#5F706D" data-label="">49-20-145 · B44 · ED52</text>
+</svg>

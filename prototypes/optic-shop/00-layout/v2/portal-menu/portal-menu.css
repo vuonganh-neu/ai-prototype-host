@@ -1,0 +1,36 @@
+.pub-nav-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--border-subtle);
+  scrollbar-width: none;
+}
+
+.pub-nav-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.pub-nav-link {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pub-nav-link:hover {
+  background: #EFF4F3;
+  color: var(--text-primary);
+}
+
+.pub-nav-link.router-link-exact-active,
+.pub-nav-link.active {
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+  font-weight: 600;
+}

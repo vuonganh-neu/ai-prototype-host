@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T12:05:26+07:00",
+  "updated_at": "2026-12-23T15:32:00+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -436,7 +436,8 @@
       "phases": [
         "P00A",
         "P01D",
-        "P05"
+        "P05",
+        "P06"
       ],
       "features": [
         {
@@ -519,7 +520,8 @@
           "approved_version": "v5-shared-layout",
           "phases": [
             "P01D",
-            "P05"
+            "P05",
+            "P06"
           ],
           "versions": [
             {
@@ -630,6 +632,21 @@
               "notes": "Đồng bộ Quản lý sản phẩm, ảnh và mô tả Website từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
               "rev": 1,
               "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v6-lens-inventory",
+              "created_at": "2026-12-22T16:04:03+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Dải giá tròng, định mức theo ô và lối mở Kho tròng kính",
+              "rev": 1,
+              "sealed": false,
               "review": {
                 "core": null,
                 "business": null,
@@ -784,12 +801,13 @@
         },
         {
           "slug": "03-inventory-transactions",
-          "title": "Kho hàng và giao dịch kho",
+          "title": "Kho hàng và giao dịch",
           "domain": "02-management-saas",
           "persona": "operator-admin",
           "approved_version": "v3-shared-layout",
           "phases": [
-            "P05"
+            "P05",
+            "P06"
           ],
           "versions": [
             {
@@ -836,17 +854,33 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v4-piece-stock",
+              "created_at": "2026-12-22T16:32:51+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Liên kết ma trận tồn chiếc và phiếu tròng",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
         {
           "slug": "04-lab-production-qc",
-          "title": "Sản xuất Lab và QC",
+          "title": "Sản xuất Lab và kiểm tra QC",
           "domain": "02-management-saas",
           "persona": "operator-admin",
           "approved_version": "v2-shared-layout",
           "phases": [
-            "P05"
+            "P05",
+            "P06"
           ],
           "versions": [
             {
@@ -872,6 +906,21 @@
               "notes": "Đồng bộ Sản xuất Lab và kiểm tra QC từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
               "rev": 1,
               "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v3-lens-rework",
+              "created_at": "2026-12-22T16:36:48+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Ghi nhận hỏng theo mắt và gọng",
+              "rev": 1,
+              "sealed": false,
               "review": {
                 "core": null,
                 "business": null,
@@ -1061,7 +1110,9 @@
           "domain": "02-management-saas",
           "persona": "operator-admin",
           "approved_version": "v1-shared-layout",
-          "phases": [],
+          "phases": [
+            "P06"
+          ],
           "versions": [
             {
               "version": "v1-shared-layout",
@@ -1071,6 +1122,21 @@
               "notes": "Đồng bộ Bán hàng POS từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
               "rev": 1,
               "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v2-eyewear",
+              "created_at": "2026-12-22T16:33:50+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Tạo bộ kính theo toa, chọn mắt và cọc",
+              "rev": 1,
+              "sealed": false,
               "review": {
                 "core": null,
                 "business": null,
@@ -1111,7 +1177,9 @@
           "domain": "02-management-saas",
           "persona": "operator-admin",
           "approved_version": "v1-shared-layout",
-          "phases": [],
+          "phases": [
+            "P06"
+          ],
           "versions": [
             {
               "version": "v1-shared-layout",
@@ -1121,6 +1189,21 @@
               "notes": "Đồng bộ Quản lý đơn hàng và thanh toán từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
               "rev": 1,
               "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v2-fulfillment",
+              "created_at": "2026-12-22T16:35:26+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Cấp hàng, thay thế và bàn giao từng bộ",
+              "rev": 1,
+              "sealed": false,
               "review": {
                 "core": null,
                 "business": null,
@@ -1471,6 +1554,33 @@
               "notes": "Đồng bộ Trang giới thiệu và chính sách từ optic-shop 4635dcf. Dùng khung 00-layout/v1 và bổ sung ui-behavior.md.",
               "rev": 1,
               "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            }
+          ]
+        },
+        {
+          "slug": "27-lens-inventory",
+          "title": "Kho tròng kính",
+          "domain": "02-management-saas",
+          "persona": "operator-admin",
+          "approved_version": "",
+          "phases": [
+            "P06"
+          ],
+          "versions": [
+            {
+              "version": "v1-stock-matrix",
+              "created_at": "2026-12-22T16:27:55+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Tra tồn theo từng độ, nhập lô ma trận, kiểm kê và tra hai mắt",
+              "rev": 1,
+              "sealed": false,
               "review": {
                 "core": null,
                 "business": null,

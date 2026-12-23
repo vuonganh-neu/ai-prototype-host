@@ -1,0 +1,17 @@
+/* Modal backdrop + card */
+
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid var(--border-subtle);
+}
+.modal-head h3 { margin: 0; font-size: 16px; }
+.modal-foot, .modal-actions {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 12px 18px; border-top: 1px solid var(--border-subtle);
+}
+.modal-actions { border-top: none; padding: 0; margin-top: 4px; }
+
+@media print {
+  .modal-backdrop { position: static; background: none; padding: 0; }
+  .modal-card { border: none; max-height: none; width: 100%; }
+}

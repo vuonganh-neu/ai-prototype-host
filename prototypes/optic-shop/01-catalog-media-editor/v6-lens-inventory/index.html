@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kính Mắt Minh Quang — Sản phẩm (Web &amp; Ảnh) · Thêm/sửa sản phẩm (v6-lens-inventory)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../00-layout/v1/tokens.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/shell.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/menu/sidebar.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/header/header.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/footer/footer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/forms.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/confirm.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/modal.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/drawer.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/components/toast.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/base.css" />
+  <link rel="stylesheet" href="../../00-layout/v1/proto-bar/proto-bar.css" />
+  <link rel="stylesheet" href="./product-list/product-list.css" />
+  <link rel="stylesheet" href="./editor/editor.css?p06=feedback" />
+  <link rel="stylesheet" href="./editor/specs/specs.css" />
+  <link rel="stylesheet" href="./editor/media/media.css" />
+  <link rel="stylesheet" href="./editor/web-description/web-description.css" />
+  <link rel="stylesheet" href="./preview/preview.css" />
+  <link rel="stylesheet" href="./styles.css?p06=store" />
+  <script defer src="../../00-layout/v1/mockup.js"></script>
+  <script defer src="../../00-layout/v1/proto-bar/proto-bar.js"></script>
+  <script defer src="../../00-layout/v1/header/header.js"></script>
+  <script defer src="../../00-layout/v1/menu/sidebar.js"></script>
+  <script defer src="../../00-layout/v1/footer/footer.js"></script>
+</head>
+<body data-surface="staff" data-title="Sản phẩm (Web &amp; Ảnh)">
+  <!-- Thanh menu mockup: lối tắt xem mẫu, CHỈ có trong mockup -->
+  <div data-part="proto-bar">
+    <span class="proto-lbl">Xem mẫu:</span>
+    <button type="button" class="btn btn-sm" id="quickDemoLensBtn">Sửa mẫu Tròng kính</button>
+    <button type="button" class="btn btn-sm" id="quickDemoContactBtn">Xem mẫu Kính áp tròng</button>
+    <button type="button" class="btn btn-sm" id="quickDemoRimlessBtn">Xem mẫu Gọng không viền</button>
+    <button type="button" class="btn btn-sm" id="quickDemoNewLensBtn">Thêm tròng mới</button>
+    <button type="button" class="btn btn-sm" id="quickDemoOverlapBtn">Xem mẫu dải độ chồng lấn</button>
+  </div>
+  <div class="app-layout" id="appLayout">
+    <div data-part="sidebar" class="no-print"></div>
+
+    <div class="app-body">
+      <div data-part="header" class="no-print"></div>
+
+      <main class="app-main">
+        <template data-section="./product-list/product-list.html"></template>
+      </main>
+
+      <div data-part="footer" data-variant="staff" class="no-print"></div>
+    </div>
+  </div>
+
+  <template data-section="./editor/editor.html"></template>
+  <template data-section="./editor/specs/specs.html?p06=store"></template>
+  <template data-section="./editor/media/media.html"></template>
+  <template data-section="./editor/web-description/web-description.html"></template>
+  <template data-section="./preview/preview.html"></template>
+
+  <!-- Toast with Optional Undo Action (C-06) -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <template id="tpl-toast"><span data-bind="msg"></span><button type="button" class="toast-undo-btn" id="toastUndoBtn">Hoàn tác</button></template>
+
+  <script type="module" src="./app.js?p06=store"></script>
+</body>
+</html>

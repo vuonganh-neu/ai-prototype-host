@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho tròng kính — v1-stock-matrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../00-layout/v2/tokens.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/shell.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/menu/sidebar.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/header/header.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/footer/footer.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/forms.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/confirm.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/modal.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/drawer.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/toast.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/base.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/proto-bar/proto-bar.css" />
+  <link rel="stylesheet" href="./styles.css?p06=store" />
+  <script defer src="../../00-layout/v2/mockup.js"></script>
+  <script defer src="../../00-layout/v2/proto-bar/proto-bar.js"></script>
+  <script defer src="../../00-layout/v2/header/header.js"></script>
+  <script defer src="../../00-layout/v2/menu/sidebar.js"></script>
+  <script defer src="../../00-layout/v2/footer/footer.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js?p06=counter"></script>
+</head>
+<body data-surface="staff" data-title="Kho tròng kính">
+  <div data-part="proto-bar">
+      <div class="proto-switch-group" role="tablist">
+        <button class="proto-switch-btn active" role="tab" data-testid="shell.surface.store">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Quản lý Cửa hàng &amp; Lab</span>
+        </button>
+        <button class="proto-switch-btn" role="tab" id="pubBtn" data-testid="shell.surface.public">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Website &amp; Sổ Kính</span>
+        </button>
+      </div>
+        <span class="proto-ver-pill" data-slot-meta>v1-stock-matrix</span>
+        <button class="proto-reset-btn" data-slot-meta id="resetDemoBtn" data-testid="shell.reset" title="Khôi phục dữ liệu mẫu ban đầu">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+  </div>
+
+  <div id="storeSurface" class="app-layout" data-screen="store" data-testid="store.screen">
+    <div data-part="sidebar" class="no-print"></div>
+
+    <div class="app-body" id="appBody">
+      <div data-part="header" class="no-print"></div>
+      <main class="app-main" id="storeMain">
+        <div class="page-head"><div><h1 class="page-title">Kho tròng kính</h1><p class="page-sub">Dải độ và giá bán theo đôi lấy từ Sản phẩm. Tồn kho tính theo chiếc tại từng độ SPH × CYL.</p></div></div>
+<div class="kpi-grid" id="stats"></div><details id="audit27" hidden><summary id="auditTitle"></summary><ul id="flags27"></ul></details>
+<div class="sheet"><nav class="views" aria-label="Tra cứu kho"><button data-view="overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4v16h17M9 16v-5M14 16V5M19 16V8"/></svg>Tổng quan</button><button data-view="map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h18v18H3z M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Ma trận tồn</button><button data-view="rx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 14A7 7 0 0 0 10 3M15 15l6 6"/></svg>Tra theo toa</button><button data-view="need"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3L2 20h20zM12 9v5M12 16v1"/></svg>Cần nhập <b id="num"></b></button><button data-view="history"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h15v16H5a2 2 0 0 1 0-4h15M3 18V6a2 2 0 0 1 2-2"/></svg>Sổ giao dịch</button></nav>
+<section id="map"><div class="line"><span id="readonly" hidden>Chỉ xem</span><button class="btn btn-primary" id="add">＋ Lập phiếu kho</button></div>
+<div class="filters"><div class="chooser"><label>Sản phẩm<button class="select" id="picked" type="button" aria-expanded="false"></button></label><div id="picker" hidden><input type="search" id="product" class="input" autocomplete="off" placeholder="Tìm tên hoặc SKU…" aria-controls="matches" aria-label="Tìm tròng"><div id="matches"></div></div></div><label>Dải giá · SPH / CYL<select id="tier" class="select"></select></label><label id="sideWrap">Bên<select id="side" class="select"><option value="R">Mắt phải</option><option value="L">Mắt trái</option></select></label><label>Trạng thái<select class="select" id="status"><option value="">Tất cả</option><option value="short">Thiếu hàng</option><option value="out">Hết hàng</option><option value="low">Dưới mức</option><option value="ok">Đủ hàng</option></select></label></div>
+
+<div class="line apart"><div><h2 id="sku"></h2><p class="hint"><span id="price"></span> <a class="jump" id="catalog">Xem dải giá trong Sản phẩm →</a></p></div><div class="legend"><span class="ok">Đủ</span><span class="low">Dưới mức</span><span class="out">Hết</span><span class="ask">Theo yêu cầu</span><span class="off">Không bán</span></div></div>
+<div class="scroll" id="heat"></div>
+<div class="line apart caption"><span>Hàng ngang là độ cầu SPH · Hàng dọc là độ loạn CYL</span><span id="levels"></span></div>
+</section>
+<section id="lists" hidden><div class="line apart"><div id="specFilter" class="line"><input class="input" type="search" id="brand27" placeholder="Tên tròng, nhãn hàng…" aria-label="Tên tròng hoặc nhãn hàng"><select id="side27" class="select" aria-label="Phân loại theo bên"><option value="">Mọi bên</option><option value="U">Dùng chung hai mắt</option><option value="R">Mắt phải</option><option value="L">Mắt trái</option></select><select class="select" id="index27" aria-label="Chiết suất"><option value="">Mọi chiết suất</option><option>1.56</option><option>1.60</option><option>1.67</option></select><details class="multi" id="coat27"><summary class="select">Lớp phủ</summary><div><label><input type="checkbox" value="Chống phản quang">Chống phản quang</label><label><input type="checkbox" value="Chống trầy">Chống trầy</label><label><input type="checkbox" value="Chống bám nước">Chống bám nước</label></div></details><details class="multi" id="use27"><summary class="select">Công năng</summary><div><label><input type="checkbox" value="Hằng ngày">Hằng ngày</label><label><input type="checkbox" value="Siêu mỏng">Siêu mỏng</label><label><input type="checkbox" value="Chống UV">Chống UV</label></div></details></div>
+<select id="priority" class="select" aria-label="Ưu tiên nhập"><option value="">Tất cả nhu cầu</option><option value="wait">Có đơn chờ</option><option value="out">Hết hàng</option><option value="low">Dưới mức</option></select>
+<input type="search" id="search27" class="input" placeholder="Mã phiếu, lý do, tên tròng…" aria-label="Tìm trong danh sách"><button id="restock" class="btn btn-primary">Lập phiếu từ dòng chọn</button></div>
+<form id="rxForm" class="line" hidden><label>OD · SPH<input class="input" id="rs" type="number" required step=".25" value="-2.5"></label><label>CYL phải<input class="input" id="rc" type="number" max="0" required step=".25" value="-0.75"></label><label>OS · SPH<input class="input" id="ls" type="number" required step=".25" value="-3"></label><label>CYL trái<input class="input" id="lc" type="number" max="0" required step=".25" value="-1"></label><button class="btn btn-primary">Tra hai mắt</button><button type="button" class="btn" id="plus27">Thử toa viễn</button></form>
+<details id="coverage"><summary>Độ phủ toàn cửa hàng · Gộp các mã tròng</summary><p id="coverText" class="hint"></p><div class="table-wrap" id="bands"></div><p class="hint">Mỗi SPH × CYL tính một lần. Có sẵn nếu có ít nhất một chiếc ở bất kỳ mã hoặc bên nào trong bộ lọc. Tra theo toa để kiểm tra đủ hai mắt. Mốc SPH dùng để xem kho, chưa phản ánh tần suất đơn.</p></details><h2 id="heading"></h2><p id="explain" class="hint"></p><div class="scroll" id="results"></div><div class="pagination-bar" id="pages"></div></section>
+</div></main><div data-part="footer" data-variant="staff"></div></div></div>
+<dialog id="panel" aria-labelledby="dtitle"><div class="drawer-head"><div><strong id="eyebrow"></strong><h2 id="dtitle" tabindex="-1"></h2></div><button id="close27" class="btn" aria-label="Đóng">×</button></div><p id="error27" class="drawer-error-banner" role="alert"></p><p id="context27" class="hint"></p>
+<div id="detail"><p id="advice27" class="error-banner"></p><div class="stats" id="cellStats"></div><div class="line"><label>Chính sách<select class="select" id="policy"><option value="keep">Giữ tồn thường xuyên</option><option value="ask">Nhập khi cần</option><option value="off">Không kinh doanh</option></select></label><label>Mức riêng (chiếc)<input class="input" id="limit" type="number" min="0" placeholder="Kế thừa"></label><button class="btn" id="applyLevel">Lưu định mức</button></div><p id="policyHelp" class="hint" aria-live="polite"></p><p id="last" class="hint"></p><div class="line"><button class="btn btn-primary" id="oneAdd">Lập phiếu</button></div></div>
+<div id="edit27"><div class="formBody"><div class="field"><span class="lbl">Loại phiếu</span><div class="seg mode" role="tablist"><button type="button" data-mode="IN" data-testid="slip.mode.IN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Nhập kho</button><button type="button" data-mode="OUT" data-testid="slip.mode.OUT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>Xuất kho</button><button type="button" data-mode="ADJ" data-testid="slip.mode.ADJ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M4 8h8M12 16h8"/></svg>Điều chỉnh</button></div></div><p class="hint" id="tip27"></p><div class="line" id="source"><label>Lý do<select class="select" id="reason"><option>Nhập hàng từ nhà cung cấp</option><option>Nhập tồn đầu kỳ</option><option>Nhận hàng hoàn</option></select></label><label>Số chứng từ / PO<input class="input" id="reference" placeholder="VD: PO-ES-1207"></label><label>Diễn giải<input class="input" id="note" placeholder="Không bắt buộc"></label></div><div class="line"><label>Phạm vi<select id="scope" class="select"><option value="tier">Theo dải giá</option><option value="one">Một độ</option><option value="range">Khoảng tùy chọn</option></select></label><div id="range" class="line"></div><button class="btn" id="excel">Dán từ Excel</button></div>
+<div class="line fill"><label id="fillLabel">Số chiếc mỗi ô<input type="number" id="quantity" value="2" min="0" class="input"></label><button class="btn" id="fillAll">Điền toàn bảng</button><button class="btn" id="clear27">Nhập lại cả bảng</button></div>
+<p class="hint" id="guide27"></p><div class="scroll" id="entry"></div>
+<aside id="popFill" hidden><b id="zoneSize"></b><label>Số chiếc mỗi ô<input type="number" class="input" id="zoneQty" min="1"></label><button class="btn btn-primary" id="applyZone">Điền vùng</button><button class="btn" id="resetZone">Nhập lại vùng</button><button class="btn" id="stopZone">Hủy</button></aside><p id="effect" aria-live="polite"></p>
+<div id="whyWrap" class="field"><label for="why">Lý do kiểm kê <span class="req">*</span></label><input aria-describedby="whyError" class="input" id="why" placeholder="Ví dụ: Đếm cuối ngày"><span class="field-error" id="whyError"></span></div>
+</div><div class="modal-foot line"><strong id="sum27"></strong><button class="btn" id="cancelSlip">Hủy phiếu</button><button id="review27" class="btn btn-primary">Kiểm tra &amp; xem lại phiếu</button></div></div>
+<div id="check27"><div class="drawer-body" id="confirmBody"><div id="sumCards"></div><div class="table-wrap" id="summary"></div><div class="guide warn" style="margin-top:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>Sau khi ghi, các dòng <strong>không sửa hoặc xoá được</strong>. Nếu nhập nhầm, lập phiếu Điều chỉnh mới để đưa tồn về đúng.</div></div>
+      <label class="ack chk"><input id="ack" type="checkbox"><span id="ackLabel"></span></label></div><div class="modal-foot line apart"><button id="back27" class="btn">← Quay lại sửa</button><strong id="confirmSum"></strong><button id="save27" class="btn btn-primary">Xác nhận ghi sổ</button></div></div>
+</dialog>
+<dialog id="ask27" aria-labelledby="askTitle"><div class="modal-head"><h3 id="askTitle"></h3></div><p class="confirm-message" id="message27"></p><div class="modal-foot confirm-actions"><button class="btn" id="stay" autofocus>Quay lại</button><button class="btn btn-danger" id="discard"></button></div></dialog>
+<template id="kpi27"><div data-bind-attr="class:cls"><div class="kpi-label" data-bind="label"></div><div class="kpi-val mono" data-bind="value"></div><div class="kpi-sub" data-bind="sub"></div></div></template><template id="metric"><div><span data-bind="label"></span><strong data-bind="value"></strong></div></template>
+<template id="coord"><label><span data-bind="label"></span><input type="number" class="input" step=".25"></label></template>
+<template id="matrix"><table class="matrix"><thead></thead><tbody></tbody></table></template>
+<template id="row"><table><tbody><tr></tr></tbody></table></template>
+<template id="square"><button class="square" type="button"></button></template>
+<template id="qinput"><input type="number" min="0" class="qinput" inputmode="numeric"></template>
+<template id="choose"><input type="checkbox"></template>
+<template id="cards27"><div class="confirm-sum">
+        <div class="c"><div class="k">Loại · Lý do</div><div class="v" style="font-size:13.5px" data-bind="kind"></div></div>
+        <div class="c"><div class="k">Chứng từ / PO</div><div class="v mono" style="font-size:13.5px" data-bind="ref"></div></div>
+        <div class="c"><div class="k">Tổng nhập / xuất</div><div class="v"><span class="delta pos" data-el="in" data-bind="in"></span> <span class="delta neg" data-el="out" data-bind="out"></span></div></div>
+        <div class="c"><div class="k" data-bind="lastK"></div><div class="v"><span data-el="val" data-bind-attr="class:valCls" data-bind="val"></span><span data-el="count" data-bind="count"></span></div></div>
+      </div>
+      <div class="muted" style="margin-bottom:12px;font-size:13px" data-el="note"><strong>Diễn giải:</strong> <span data-bind="note"></span></div>
+      </template></body></html>

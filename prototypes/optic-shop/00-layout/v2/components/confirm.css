@@ -1,0 +1,7 @@
+/* Confirm dialog */
+.confirm-modal { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.confirm-message { margin: 0 0 16px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+
+/* Solid danger for destructive confirm (overrides soft btn-danger when needed) */
+.confirm-actions .btn-danger { background: var(--err-text); border-color: var(--err-text); color: #FFFFFF; }
+.confirm-actions .btn-danger:hover { background: #991B1B; border-color: #991B1B; }

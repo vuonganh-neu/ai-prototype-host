@@ -1,0 +1,284 @@
+<template id="staff">
+  <header class="app-header">
+    <div class="app-header-left">
+      <button type="button" class="mobile-menu-btn" aria-label="Mở menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"></path></svg></button>
+      <span class="header-crumb" data-testid="header-crumb">Khung quản trị</span>
+    </div>
+    <div class="app-header-center">
+      <button type="button" class="global-search-trigger" data-testid="global-search-btn" title="Tìm nhanh khách hàng, SĐT, đơn hàng, SKU (⌘K)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Tra cứu nhanh khách, SĐT, đơn hàng, mã kính...</span>
+      <kbd>⌘K</kbd>
+    </button>
+  </div>
+  <div class="app-header-right">
+    <button type="button" class="btn btn-primary btn-sm" data-testid="header-new-order-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Đơn mới</span>
+  </button>
+  <button type="button" class="header-zalo-btn" data-testid="header-zalo-btn" title="Zalo OA Outbox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span class="header-zalo-count" data-testid="zalo-count">2</span>
+</button>
+<div class="role-switcher-box">
+  <div class="role-avatar">
+    Q
+  </div>
+  <select class="header-role-select" data-testid="role-switcher" aria-label="Chọn vai trò nhân viên" value="OWNER_ADMIN">
+    <option value="OWNER_ADMIN" selected="">Chủ cửa hàng · ADMIN</option>
+    <option value="SALES_CASHIER">Thu ngân / Tư vấn · POS</option>
+    <option value="OPTOMETRIST">KTV Khúc xạ · ĐO MẮT</option>
+    <option value="LAB_TECHNICIAN">KTV Gia công · LAB</option>
+  </select>
+</div>
+</div>
+</header>
+<template id="search-panel">
+  <div class="modal-backdrop">
+    <div class="cmdk-card" data-testid="cmdk-modal" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
+      <div class="cmdk-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input data-testid="cmdk-input" placeholder="Gõ tên khách, SĐT, mã đơn (ORD...), mã phiếu Lab (JOB...) hoặc SKU..." autofocus="" value="">
+        <button type="button" class="icon-close-btn">Esc</button>
+      </div>
+      <div class="cmdk-results">
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Nguyễn Minh Anh
+            </div>
+            <div class="muted-xs">
+              0912345678 · KH-0001
+            </div>
+          </div>
+          <span class="badge badge-neutral">Khách hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Trần Quốc Bảo
+            </div>
+            <div class="muted-xs">
+              0987654321 · KH-0002
+            </div>
+          </div>
+          <span class="badge badge-neutral">Khách hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Bùi Thị Lan
+            </div>
+            <div class="muted-xs">
+              0901000008 · KH-0003
+            </div>
+          </div>
+          <span class="badge badge-neutral">Khách hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Phạm Đức Huy
+            </div>
+            <div class="muted-xs">
+              0936778899 · KH-0004
+            </div>
+          </div>
+          <span class="badge badge-neutral">Khách hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Đặng Hoàng Minh
+            </div>
+            <div class="muted-xs">
+              0945667788 · KH-0005
+            </div>
+          </div>
+          <span class="badge badge-neutral">Khách hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              ORD-2611-001
+            </div>
+            <div class="muted-xs">
+              Trạng thái: CONFIRMED
+            </div>
+          </div>
+          <span class="badge badge-neutral">Đơn hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              ORD-2611-002
+            </div>
+            <div class="muted-xs">
+              Trạng thái: CONFIRMED
+            </div>
+          </div>
+          <span class="badge badge-neutral">Đơn hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              ORD-2611-003
+            </div>
+            <div class="muted-xs">
+              Trạng thái: COMPLETED
+            </div>
+          </div>
+          <span class="badge badge-neutral">Đơn hàng</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              JOB-2611-001
+            </div>
+            <div class="muted-xs">
+              Gọng Titanium Nhật Bản dáng tròn mảnh · CUT_MOUNT
+            </div>
+          </div>
+          <span class="badge badge-neutral">Phiếu Lab</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              JOB-2611-002
+            </div>
+            <div class="muted-xs">
+              Gọng Acetate đồi mồi dáng vuông cổ điển · QC
+            </div>
+          </div>
+          <span class="badge badge-neutral">Phiếu Lab</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              JOB-2611-003
+            </div>
+            <div class="muted-xs">
+              Gọng thể thao ôm mặt chống trượt · READY
+            </div>
+          </div>
+          <span class="badge badge-neutral">Phiếu Lab</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Gọng Titanium Nhật Bản dáng tròn mảnh
+            </div>
+            <div class="muted-xs">
+              GK-TIT-018 · Tồn 7
+            </div>
+          </div>
+          <span class="badge badge-neutral">Sản phẩm</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Gọng Acetate đồi mồi dáng vuông cổ điển
+            </div>
+            <div class="muted-xs">
+              GK-ACE-204 · Tồn 11
+            </div>
+          </div>
+          <span class="badge badge-neutral">Sản phẩm</span>
+        </div>
+        <div class="cmdk-item">
+          <div>
+            <div style="font-weight: 600;">
+              Gọng TR90 siêu nhẹ cho học sinh
+            </div>
+            <div class="muted-xs">
+              GK-TR9-055 · Tồn 2
+            </div>
+          </div>
+          <span class="badge badge-neutral">Sản phẩm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<template id="outbox-panel">
+  <aside class="side-drawer" role="dialog" aria-modal="true" aria-label="Nhật ký gửi thông báo Zalo OA">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-eyebrow">
+          TRANSACTIONAL OUTBOX · ZALO OA
+        </div>
+        <h2 class="drawer-title">Nhật ký gửi thông báo Zalo OA</h2>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <p class="muted-xs" style="margin-top: 0px;"> Mọi thông báo được đẩy bất đồng bộ qua PostgreSQL Transactional Outbox — lỗi gửi Zalo không bao giờ chặn giao dịch POS hay Lab. </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="card">
+          <div class="card-body" style="padding: 12px 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <div>
+                <strong>Nguyễn Minh Anh</strong>
+                <span class="muted-xs mono" style="margin-left: 6px;">0912345678</span>
+              </div>
+              <span class="badge badge-ok">Đã gửi</span>
+            </div>
+            <div style="margin-top: 6px; font-size: 12.5px;">
+              Minh Quang Optical xác nhận cọc 1.500.000đ cho đơn ORD-2611-001.
+            </div>
+            <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <span class="muted-xs mono">ORDER_DEPOSIT_CONFIRMED · 2026-11-18 10:19</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="padding: 12px 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <div>
+                <strong>Bùi Thị Lan</strong>
+                <span class="muted-xs mono" style="margin-left: 6px;">0901000008</span>
+              </div>
+              <span class="badge badge-err">Lỗi / Chưa liên kết</span>
+            </div>
+            <div style="margin-top: 6px; font-size: 12.5px;">
+              Kính mã JOB-2611-003 đã hoàn tất QC và sẵn sàng bàn giao. (Lỗi: Khách chưa liên kết Zalo OA)
+            </div>
+            <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <span class="muted-xs mono">LAB_JOB_READY · 2026-11-18 16:05</span>
+              <button type="button" class="btn btn-xs" data-testid="zalo-retry-btn"> Gửi lại </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</template>
+</template>
+<template id="public">
+  <header class="pub-header" data-testid="portal-header">
+    <div class="portal-container">
+      <div class="pub-topbar">
+        <a href="../../20-public-storefront/v1-shared-layout/index.html" class="pub-brand">
+          <span class="pub-brand-mark">M</span>
+          <div>
+            <div class="pub-brand-title">
+              Kính Mắt Minh Quang
+            </div>
+            <div class="pub-brand-tag">
+              OPTICAL STUDIO · 148 XÃ ĐÀN
+            </div>
+          </div>
+        </a>
+        <div class="pub-top-right">
+          <span class="pub-hotline mono">Hotline: 024 3888 9999</span>
+          <a href="../../24-public-booking/v1-shared-layout/index.html" class="btn btn-primary btn-sm" style="text-decoration: none">Đặt lịch đo mắt</a>
+          <div class="who-box" id="whoBox" data-testid="header.whoBox">
+            <a href="../../05-customer-login-otp/v2-shared-layout/index.html" class="btn btn-primary" id="loginBtn" data-testid="header.login" style="text-decoration: none">Đăng nhập</a>
+            <span class="who-chip" id="whoChip" data-testid="header.whoChip" hidden>
+              <span class="avatar" data-bind="init"></span>
+              <span style="min-width: 0"><span class="nm" data-bind="name"></span><span class="ph" data-bind="masked"></span></span>
+              <button type="button" class="who-out" id="logoutBtn" data-testid="header.logout">Đăng xuất</button>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div data-part="portal-menu">
+      </div>
+    </div>
+  </header>
+</template>

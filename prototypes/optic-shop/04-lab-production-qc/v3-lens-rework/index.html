@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sản xuất Lab và QC — v3-lens-rework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../00-layout/v2/tokens.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/shell.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/menu/sidebar.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/header/header.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/footer/footer.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/forms.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/confirm.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/modal.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/drawer.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/toast.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/base.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/proto-bar/proto-bar.css" />
+  <link rel="stylesheet" href="./styles.css?p06=feedback" />
+  <script defer src="../../00-layout/v2/mockup.js"></script>
+  <script defer src="../../00-layout/v2/proto-bar/proto-bar.js"></script>
+  <script defer src="../../00-layout/v2/header/header.js"></script>
+  <script defer src="../../00-layout/v2/menu/sidebar.js"></script>
+  <script defer src="../../00-layout/v2/footer/footer.js"></script>
+</head>
+<body data-surface="staff" data-title="Sản xuất Lab &amp; QC">
+  <div data-part="proto-bar">
+      <div class="proto-switch-group" role="tablist">
+        <button class="proto-switch-btn active" role="tab" data-testid="shell.surface.store">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Quản lý Cửa hàng &amp; Lab</span>
+        </button>
+        <a class="proto-switch-btn" href="../../20-public-storefront/v1-shared-layout/index.html" data-testid="shell.surface.public">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Website &amp; Sổ Kính</span>
+        </a>
+      </div>
+        <span class="proto-ver-pill" data-slot-meta>v3-lens-rework</span>
+        <button class="proto-reset-btn" data-slot-meta id="resetDemoBtn" data-testid="shell.reset" title="Khôi phục dữ liệu mẫu ban đầu">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+  </div>
+
+  <!-- ==================== SURFACE 1: STORE OPERATIONS & LAB ==================== -->
+  <div id="storeSurface" class="app-layout" data-screen="store" data-testid="store.screen">
+    <div data-part="sidebar" class="no-print"></div>
+
+    <div class="app-body" id="appBody">
+      <div data-part="header" class="no-print"></div>
+
+      <main class="app-main" id="storeMain">
+        <div class="page-head"><div><h1 class="page-title" data-testid="lab.screen">Sản xuất Lab &amp; Kiểm tra QC</h1><p class="page-sub">Kéo thẻ sang cột khác để đổi công đoạn, hoặc dùng nút ‹ › trên thẻ. Qua cổng QC cần đủ 4/4 tiêu chí.</p></div><span class="demo-clock mono" title="Đồng hồ mẫu của prototype để thử 'trễ hạn'">Giờ mẫu: 15:00 19/11/2026</span></div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Phiếu đang sản xuất</div><div class="kpi-val mono" data-bind="kpiActive"></div><div class="kpi-sub">Trên Kanban và bảng</div></div>
+          <div class="kpi-card amber"><div class="kpi-label">Trễ hạn giao</div><div class="kpi-val mono" data-bind="kpiOver"></div><div class="kpi-sub">So với hạn hẹn khách</div></div>
+          <div class="kpi-card blue"><div class="kpi-label">Đang chờ QC</div><div class="kpi-val mono" data-bind="kpiQc"></div><div class="kpi-sub">Cần tích đủ 4 tiêu chí</div></div>
+          <div class="kpi-card slate"><div class="kpi-label">Sẵn sàng giao khách</div><div class="kpi-val mono" data-bind="kpiReady"></div><div class="kpi-sub">Đã báo Zalo khi qua QC</div></div>
+        </div>
+        <div class="lab-tabs" role="tablist" aria-label="Đơn Lab" data-testid="lab.tabs">
+          <button type="button" class="tab-btn" role="tab" data-labtab="active" data-testid="lab.tab.active">Đang sản xuất <span class="tab-count" data-testid="lab.tab.active.count" data-bind="kpiActive"></span></button>
+          <button type="button" class="tab-btn" role="tab" data-labtab="done" data-testid="lab.tab.done">Đã hoàn thành <span class="tab-count" data-testid="lab.tab.done.count" data-bind="doneCount"></span></button>
+        </div>
+        <div class="crud-toolbar lab-toolbar">
+          <div class="search-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="labSearch" class="input" data-testid="lab.search" placeholder="Tìm mã JOB, mã đơn, tên khách, SĐT, gọng..." aria-label="Tìm phiếu Lab" /></div>
+          <select id="labTech" class="select lab-tech-select" data-testid="lab.tech" aria-label="Lọc theo người phụ trách">
+            <option value="ALL">Tất cả người phụ trách</option>
+            <option value="KTV Tuấn Anh">KTV Tuấn Anh</option>
+            <option value="KTV Hoàng Nam">KTV Hoàng Nam</option>
+            <option value="KTV Thu Hà">KTV Thu Hà</option>
+            <option value="NONE">Chưa phân công</option>
+          </select>
+          <label class="chip-check" id="labOverdueChip" data-tab-only="active"><input type="checkbox" id="labOverdue" /><span>Chỉ phiếu trễ hạn</span></label>
+          <div class="view-toggle lab-view-toggle" role="tablist" aria-label="Chế độ xem" data-tab-only="active"><button role="tab" data-labview="kanban" data-testid="lab.view.kanban">Kanban</button><button role="tab" data-labview="table" data-testid="lab.view.table">Bảng</button></div>
+        </div>
+        <div class="crud-toolbar lab-status-bar" id="labStatusBar">
+          <span class="muted-xs lab-bar-label">Trạng thái:</span>
+          <div class="pill-group" id="labStatusPills">
+            <button class="pill" data-labstatus="ALL">Tất cả <span class="pill-count" data-pillcount="ALL"></span></button>
+            <button class="pill" data-labstatus="CONFIRMED">Chờ chuẩn bị <span class="pill-count" data-pillcount="CONFIRMED"></span></button>
+            <button class="pill" data-labstatus="PREP">Chuẩn bị phôi <span class="pill-count" data-pillcount="PREP"></span></button>
+            <button class="pill" data-labstatus="PRE_INSPECT">Kiểm phôi <span class="pill-count" data-pillcount="PRE_INSPECT"></span></button>
+            <button class="pill" data-labstatus="CUT_MOUNT">Cắt mài &amp; Lắp <span class="pill-count" data-pillcount="CUT_MOUNT"></span></button>
+            <button class="pill" data-labstatus="QC">Kiểm tra QC <span class="pill-count" data-pillcount="QC"></span></button>
+            <button class="pill" data-labstatus="READY">Sẵn sàng giao <span class="pill-count" data-pillcount="READY"></span></button>
+          </div>
+          <select id="labSort" class="select lab-sort" aria-label="Sắp xếp"><option value="due">Sắp xếp: Hạn giao gần nhất</option><option value="stage">Sắp xếp: Công đoạn</option><option value="id">Sắp xếp: Mã JOB mới nhất</option></select>
+        </div>
+        <div class="lab-kb-hint muted-xs" id="labKbHint"><strong>Bàn phím / tablet:</strong> Tab chọn thẻ · Shift + ←/→ chuyển công đoạn · Enter mở phiếu · hoặc bấm nút ‹ › trên thẻ (kéo thả không cần thiết).</div>
+        <div id="labBody" data-tab-only="active"></div>
+        <div class="card lab-done-card" data-testid="lab.done" role="tabpanel" id="labDoneCard" data-tab-only="done">
+          <div class="card-head"><div><h2 class="card-title">Đơn Lab đã hoàn thành</h2><div class="muted-xs" id="labDoneSub"></div></div>
+            <div class="pill-group"><button class="pill" data-labdone="ALL">Tất cả</button><button class="pill" data-labdone="TODAY">Hôm nay</button><button class="pill" data-labdone="7D">7 ngày</button></div></div>
+          <div id="labDoneBody"></div>
+        </div>
+      </main>
+
+      <div data-part="footer" class="no-print"></div>
+    </div>
+  </div>
+
+
+  <!-- Slide-over Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden no-print"></div>
+  <aside id="sideDrawer" class="side-drawer hidden no-print" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-eyebrow" id="drawerEyebrow">CHI TIẾT</div>
+        <h2 class="drawer-title" id="drawerTitle">Tiêu đề</h2>
+      </div>
+      <button class="icon-close-btn" id="closeDrawerBtn" aria-label="Đóng">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop drawer-wrap hidden" data-testid="shell.modal">
+    <div class="modal-card drawer" id="modalCard">
+      <div class="modal-header no-print">
+        <h3 id="modalTitle" data-testid="shell.modalTitle">Modal</h3>
+        <button class="icon-close-btn" id="closeModalBtn" data-testid="shell.modalClose" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== Mẫu khối của màn Lab (app.js nhân bản và điền dữ liệu) ===== -->
+  <template id="tpl-tech-select">
+    <select class="select select-sm" data-assign aria-label="Người phụ trách"><option value="">Chưa phân công</option><option>KTV Tuấn Anh</option><option>KTV Hoàng Nam</option><option>KTV Thu Hà</option></select>
+  </template>
+  <template id="tpl-qc-dots"><span class="qc-dots"><i data-qc-dot="pdMatch"></i><i data-qc-dot="powerMatch"></i><i data-qc-dot="noScratch"></i><i data-qc-dot="frameAligned"></i></span></template>
+  <template id="tpl-due"><span class="mono" data-bind="due"></span><span class="badge badge-err" data-over-only>Trễ hạn</span></template>
+
+  <template id="tpl-lab-col">
+    <div class="kanban-col lab-col" data-dropstage>
+      <div class="kanban-col-head"><span><span class="lab-col-no" data-bind="no"></span> <span data-bind="label"></span></span><span class="badge" data-bind="count"></span></div>
+      <div class="lab-col-hint muted-xs" data-bind="hint"></div>
+      <div class="lab-col-scroll"><div class="lab-col-empty muted-xs" data-empty>Trống. Kéo thẻ vào đây.</div></div>
+      <div class="lab-drop-msg" aria-hidden="true"></div>
+    </div>
+  </template>
+  <template id="tpl-lab-card">
+    <div class="kanban-card lab-card" draggable="true" tabindex="0" role="group">
+      <div class="lab-card-top"><strong class="mono" data-bind="id"></strong><span class="lab-card-badges"><span class="badge badge-err" data-rework></span><span class="badge badge-err" data-over-only>Trễ hạn</span></span></div>
+      <div class="lab-card-name" data-bind="customer"></div>
+      <div class="muted-xs lab-card-frame" data-bind="frame"></div>
+      <div class="muted-xs lab-card-frame" data-bind="lens"></div>
+      <div class="lab-card-meta"><span class="mono muted-xs">Hạn <span data-bind="due"></span></span><span data-slot="qc"></span></div>
+      <div class="lab-card-tech" data-slot="tech"></div>
+      <div class="lab-card-actions">
+        <button class="btn btn-xs" data-mv-dir="-1" aria-label="Lùi công đoạn" title="Lùi một công đoạn">‹ Lùi</button>
+        <button class="btn btn-xs btn-primary" data-handover-btn>Bàn giao</button>
+        <button class="btn btn-xs btn-primary" data-mv-dir="1" aria-label="Tiến công đoạn" title="Tiến một công đoạn">Tiến ›</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-lab-table">
+    <div class="card"><div class="lab-scroll lab-scroll-main"><table class="data-table lab-table" data-testid="lab.table"><thead><tr><th>Mã JOB / Đơn</th><th>Khách hàng</th><th>Gọng · Tròng</th><th>Công đoạn</th><th>QC</th><th>Hạn giao</th><th>Người phụ trách</th><th>Chuyển công đoạn</th></tr></thead><tbody></tbody></table></div><div class="lab-table-foot muted-xs">Hiển thị <span data-bind="count"></span> phiếu đang sản xuất. Cuộn trong bảng để xem thêm.</div></div>
+  </template>
+  <template id="tpl-lab-row">
+    <tr class="clickable">
+      <td><strong class="mono" data-bind="id"></strong> <span class="badge badge-err" data-rework></span><div class="muted-xs mono" data-bind="orderId"></div></td>
+      <td><strong data-bind="customer"></strong><div class="muted-xs mono" data-bind="phone"></div></td>
+      <td class="lab-td-frame"><div data-bind="frame"></div><div class="muted-xs" data-bind="lens"></div></td>
+      <td><span class="badge" data-stage-badge></span></td>
+      <td><span data-slot="qc"></span> <span class="mono muted-xs"><span data-bind="qc"></span>/4</span></td>
+      <td class="lab-td-due" data-slot="due"></td>
+      <td data-slot="tech"></td>
+      <td class="lab-td-act"><div class="lab-act-row"><button class="btn btn-xs" data-mv-dir="-1" aria-label="Lùi công đoạn">‹</button><button class="btn btn-xs btn-primary" data-handover-btn>Bàn giao</button><button class="btn btn-xs btn-primary" data-mv-dir="1" aria-label="Tiến công đoạn">›</button><select class="select select-sm" data-moveto><option value="">Chuyển tới…</option><option value="CONFIRMED">1. Chờ chuẩn bị</option><option value="PREP">2. Chuẩn bị phôi</option><option value="PRE_INSPECT">3. Kiểm phôi</option><option value="CUT_MOUNT">4. Cắt mài &amp; Lắp</option><option value="QC">5. Kiểm tra QC</option><option value="READY">6. Sẵn sàng giao</option></select></div></td>
+    </tr>
+  </template>
+  <template id="tpl-lab-table-empty"><tr><td colspan="8" class="lab-empty">Không có phiếu nào khớp bộ lọc. Thử xoá từ khoá hoặc chọn «Tất cả» trạng thái.</td></tr></template>
+
+  <template id="tpl-lab-done-table">
+    <div class="lab-scroll lab-scroll-done"><table class="data-table lab-table" data-testid="lab.done.table"><thead><tr><th>Mã JOB / Đơn</th><th>Khách hàng</th><th>Bộ kính</th><th>Kết quả</th><th>Người phụ trách</th><th>Hoàn thành lúc</th><th class="num">Rework</th><th>QC</th></tr></thead><tbody></tbody></table></div>
+  </template>
+  <template id="tpl-lab-done-row">
+    <tr class="clickable"><td><strong class="mono" data-bind="id"></strong><div class="muted-xs mono" data-bind="orderId"></div></td><td><strong data-bind="customer"></strong><div class="muted-xs mono" data-bind="phone"></div></td><td class="lab-td-frame"><div data-bind="frame"></div><div class="muted-xs" data-bind="lens"></div></td><td><span class="badge" data-stage-badge></span></td><td data-bind="tech"></td><td class="mono" data-bind="completed"></td><td class="num mono" data-bind="rework"></td><td class="mono"><span data-bind="qc"></span>/4</td></tr>
+  </template>
+  <template id="tpl-lab-done-empty"><tr><td colspan="8" class="lab-empty">Chưa có phiếu hoàn thành trong phạm vi này.</td></tr></template>
+
+  <template id="tpl-move-path"><div class="move-path"><span class="badge badge-neutral" data-bind="from"></span><span class="move-arrow">→</span><span class="badge badge-teal" data-bind="to"></span></div></template>
+
+  <template id="tpl-gate-modal">
+    <div class="gate-modal" data-testid="lab.gate">
+      <div class="muted-xs" data-bind="who"></div>
+      <div data-slot="path"></div>
+      <div class="gate-box warn" data-skip-box><strong>Bạn đang bỏ qua <span data-bind="skipCount"></span> công đoạn:</strong> <span data-bind="skipList"></span>.<label class="check-row"><input type="checkbox" id="gSkipOk" /><span>Tôi xác nhận các công đoạn này đã được thực hiện xong.</span></label></div>
+      <div class="gate-box gate" data-qc-box><strong>Phiếu chưa đạt QC. Tích đủ 4/4 tiêu chí để cho qua cổng.</strong>
+        <div class="gate-checks">
+          <label class="check-row"><input type="checkbox" data-gqc="pdMatch" /><span>Đúng tâm PD và chiều cao lắp</span></label>
+          <label class="check-row"><input type="checkbox" data-gqc="powerMatch" /><span>Đúng số độ trên máy đo tròng (Lensometer)</span></label>
+          <label class="check-row"><input type="checkbox" data-gqc="noScratch" /><span>Không trầy xước, bong lớp váng phủ</span></label>
+          <label class="check-row"><input type="checkbox" data-gqc="frameAligned" /><span>Cân chỉnh gọng, siết ốc đều hai bên</span></label>
+        </div>
+        <div class="muted-xs gate-count" id="gCount"></div>
+        <details class="gate-override" data-owner-only><summary>Chủ cửa hàng: cho qua không đủ QC</summary><div class="field"><label for="gReason">Lý do (bắt buộc, sẽ ghi vào lịch sử)</label><input id="gReason" class="input" placeholder="VD: Khách đồng ý nhận kính, sẽ chỉnh gọng khi lấy" /></div></details>
+      </div>
+      <div class="modal-actions"><button class="btn" id="gCancel">Huỷ</button><button class="btn btn-primary" id="gOk" data-testid="lab.gate.confirm" data-bind="okLabel"></button></div>
+    </div>
+  </template>
+  <template id="tpl-back-modal">
+    <div class="gate-modal" data-testid="lab.back">
+      <div class="muted-xs" data-bind="who"></div>
+      <div data-slot="path"></div>
+      <div class="gate-box warn">Trả về làm lại sẽ <strong>xoá kết quả QC hiện tại</strong> (<span data-bind="qc"></span>/4). Chọn lý do để KTV biết cần sửa gì.</div>
+      <div class="field"><label for="bReason">Lý do trả về</label><select id="bReason" class="select"><option value="">Chọn lý do…</option><option value="PD">Lệch tâm PD / lệch trục</option><option value="SCRATCH">Trầy xước hoặc bong lớp váng phủ</option><option value="FRAME">Gọng chưa cân chỉnh / lắp lỏng</option><option value="BROKEN">Mài hỏng phôi, cần cắt lại phôi mới</option><option value="FRAME_BROKEN">Gãy, hỏng gọng</option><option value="WRONG_INPUT">Nhập nhầm công đoạn trước đó</option></select></div>
+      <div id="bSpoil" class="gate-box err hidden">
+        <div id="whichEye"><strong>Chọn tròng cần làm lại</strong>
+        <label><input id="od4" type="checkbox"> Mắt phải · OD</label>
+        <label><input id="os4" type="checkbox"> Mắt trái · OS</label>
+        <p id="rx4"></p></div>
+        <strong id="impact4" aria-live="polite"></strong>
+      </div>
+      <div class="field"><label for="bNote">Ghi chú thêm (không bắt buộc)</label><input id="bNote" class="input" placeholder="VD: mắt phải lệch trục 3°" /></div>
+      <div class="modal-actions"><button class="btn" id="bCancel">Huỷ</button><button class="btn btn-danger" id="bOk" disabled data-bind="okLabel"></button></div>
+    </div>
+  </template>
+  <template id="tpl-handover-modal">
+    <div class="gate-modal"><div class="muted-xs" data-bind="who"></div>
+      <div class="gate-box ok">Phiếu đã đạt QC <span data-bind="qc"></span>/4. Sau khi bàn giao, phiếu chuyển sang tab «Đã hoàn thành» và không kéo lại được.</div>
+      <label class="check-row"><input type="checkbox" id="hPaid" /><span>Đơn đã thanh toán đủ</span></label>
+      <label class="check-row"><input type="checkbox" id="hTry" /><span>Khách đã đeo thử, xác nhận nhìn rõ và vừa vặn</span></label>
+      <div class="modal-actions"><button class="btn" id="hCancel">Huỷ</button><button class="btn btn-primary" id="hOk" disabled>Xác nhận bàn giao</button></div></div>
+  </template>
+
+  <template id="tpl-job-drawer">
+    <div class="lab-drawer">
+      <div class="gate-box" data-done-only><span data-bind="doneLabel"></span> lúc <span class="mono" data-bind="completed"></span>. Phiếu chỉ để xem.</div>
+      <div class="stepper lab-stepper" data-active-only>
+        <div class="step-pill" data-step="CONFIRMED">Chờ chuẩn bị</div><div class="step-pill" data-step="PREP">Chuẩn bị phôi</div><div class="step-pill" data-step="PRE_INSPECT">Kiểm phôi</div><div class="step-pill" data-step="CUT_MOUNT">Cắt mài &amp; Lắp</div><div class="step-pill" data-step="QC">Kiểm tra QC</div><div class="step-pill" data-step="READY">Sẵn sàng giao</div>
+      </div>
+      <div class="card" style="padding:12px"><div class="kv-list"><div class="kv-k">Khách hàng</div><div class="kv-v"><span data-bind="customer"></span> (<span data-bind="phone"></span>)</div><div class="kv-k">Gọng kính</div><div class="kv-v" data-bind="frame"></div><div class="kv-k">Tròng kính</div><div class="kv-v" data-bind="lens"></div><div class="kv-k">Thông số</div><div class="kv-v mono" data-bind="rx"></div><div class="kv-k">Hạn giao</div><div class="kv-v" data-slot="due"></div><div class="kv-k">Phụ trách</div><div class="kv-v" data-slot="tech"></div><div class="kv-k">Ghi chú</div><div class="kv-v muted" data-bind="notes"></div></div></div>
+      <div class="card" style="padding:12px"><div class="qc-head"><strong>Checklist QC 4 bước</strong><span class="badge" id="qcBadge"></span></div><div class="gate-checks">
+        <label class="check-row"><input type="checkbox" data-qc="pdMatch" /><span>Đúng tâm PD và chiều cao lắp</span></label>
+        <label class="check-row"><input type="checkbox" data-qc="powerMatch" /><span>Đúng số độ trên máy đo tròng (Lensometer)</span></label>
+        <label class="check-row"><input type="checkbox" data-qc="noScratch" /><span>Không trầy xước, bong lớp váng phủ</span></label>
+        <label class="check-row"><input type="checkbox" data-qc="frameAligned" /><span>Cân chỉnh gọng, siết ốc đều hai bên</span></label>
+      </div></div>
+      <div class="card" style="padding:12px" data-history><div style="font-weight:700;margin-bottom:8px">Lịch sử công đoạn</div><div class="lab-history"></div></div>
+      <div class="lab-drawer-actions" data-active-only>
+        <button class="btn" id="jobPrevBtn">‹ Lùi công đoạn</button>
+        <button class="btn btn-primary" id="jobHandBtn">Bàn giao cho khách</button>
+        <button class="btn btn-primary" id="jobNextBtn" data-bind="nextLabel"></button>
+      </div>
+    </div>
+  </template>
+  <template id="tpl-history-item"><div><span class="mono muted-xs" data-bind="t"></span> <span data-bind="from"></span> → <strong data-bind="to"></strong> <span class="muted-xs">· <span data-bind="by"></span><span data-bind="note"></span></span></div></template>
+
+  <!-- Toast -->
+  <div id="toastContainer" class="toast-container no-print" data-testid="shell.toast"></div>
+
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

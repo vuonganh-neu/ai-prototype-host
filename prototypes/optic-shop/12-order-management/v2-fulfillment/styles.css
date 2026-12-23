@@ -1,0 +1,110 @@
+.page-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+
+.input, .select {
+  width: 100%; font-family: var(--font-sans); font-size: 13px; padding: 8px 11px;
+  border: 1px solid var(--border-strong); border-radius: 8px; background: #FFF; color: var(--text-primary);
+}
+.input:focus, .select:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+
+.crud-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 14px;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 10px 12px;
+}
+
+.search-box { position: relative; flex: 1; min-width: 210px; max-width: 320px; }
+.search-box svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.search-box .input { padding-left: 32px; }
+
+.pagination-bar {
+  display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+  border-top: 1px solid var(--border-subtle); font-size: 12.5px; color: var(--text-secondary); flex-wrap: wrap; gap: 8px;
+}
+
+table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data-table th { text-align: left; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); background: #F8FAFA; padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+table.data-table th.num, table.data-table td.num { text-align: right; }
+table.data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+table.data-table tbody tr:last-child td { border-bottom: none; }
+table.data-table tbody tr:hover { background: #F9FBFB; }
+table.data-table tbody tr.clickable { cursor: pointer; }
+
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+
+.drawer-backdrop, .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 35, 32, 0.45); z-index: 70; }
+.side-drawer { position: fixed; top: 0; right: 0; width: min(650px, 100vw); height: 100vh; background: #FFF; z-index: 80; box-shadow: var(--shadow-drawer); display: flex; flex-direction: column; }
+.drawer-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); flex-shrink: 0; }
+.drawer-title { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+
+.icon-close-btn { border: 1px solid var(--border-subtle); background: #FFF; color: var(--text-secondary); min-width: 30px; height: 30px; padding: 0 8px; border-radius: 7px; cursor: pointer; font-size: 13px; }
+
+@media (max-width: 640px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+  .drawer-header, .drawer-body { padding-left: 14px; padding-right: 14px; }
+}
+
+#workOrder{width:min(740px,96vw);max-height:92vh;margin:auto;padding:22px;border:0;border-radius:14px;font-size:13px;line-height:1.65;color:var(--text-primary)}
+#workOrder::backdrop{background:#082b2680}.bar12{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#workOrder h2,#workOrder p{margin:5px 0}#workOrder h3{margin:16px 0 8px}
+#workOrder section,#balance12{padding:14px;border:1px solid var(--border-strong);border-radius:10px;margin:10px 0}
+#workOrder .bar12 span{margin-right:auto;font-weight:600;color:#0d655e}#workOrder section p{white-space:pre-line;color:var(--text-secondary);font-size:12px}
+#workOrder .bar12 .input,#workOrder .bar12 .select{flex:1 1 125px;min-width:0;font-size:12px}#balance12{background:#eaf7f3;font-weight:600}#swap12{background:#fff8e6}#alert12{color:#a52b23}#history12{padding-left:20px}
+
+/* Native dialog dùng khung drawer của kit, cuộn nội dung trên tablet. */
+dialog.drawer:not([open]){display:none}
+dialog.drawer[open]{inset:0 0 0 auto;margin:0;width:min(800px,100vw);height:100dvh;max-height:none;max-width:100vw;padding:0;border:0;border-radius:0;overflow:auto;color:var(--text-primary)}
+dialog.drawer::backdrop{background:rgba(15,35,32,.45)}
+dialog.drawer>.drawer-head{background:white;position:sticky;top:0;z-index:2}
+dialog.drawer .btn{min-height:42px}
+dialog.drawer [hidden]{display:none!important}
+body:has(dialog.drawer[open]){overflow:hidden}
+
+
+
+#workOrder.drawer{width:min(840px,100vw)}
+#flow12{padding:12px 0;color:var(--text-secondary)}
+#swap12 .bar12{margin:10px 0}#swap12 label{flex:1 1 130px;min-width:0}
+#swap12 input{width:100%}#alert12:not(:empty){position:sticky;bottom:0;background:#fff0ed;padding:12px}
+
+#steps12{flex:none}#steps12 button{min-height:44px}
+#paper12{display:none}
+#previewBill{border:1px solid var(--border-subtle);background:white;margin-top:16px;padding:20px}
+#previewBill,#paper12{white-space:pre-line;line-height:1.6}
+#previewBill p,#paper12 p{padding-block:10px;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+#dueHelp,#window12,#result12{padding:12px;background:var(--bg-subtle);border-radius:8px}
+#payment12 .bar12{margin-bottom:14px}#payment12 .bar12>*{min-height:42px}
+/* Leave no page margin for browser headers. Keep the invoice inset inside the sheet. */
+@page{size:A4;margin:0}
+@media print{
+ body.printing12{display:block!important;height:auto!important;overflow:visible!important}
+ body.printing12>:not(#paper12),body.printing12 #workOrder::backdrop{display:none!important}
+ body.printing12 #paper12{box-sizing:border-box;padding:14mm!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;display:block!important;position:static!important;visibility:visible!important}
+ body.printing12 #paper12 *{visibility:visible!important}
+}
+
+:is(#paper12,#previewBill) .pd-top { display: flex; justify-content: space-between; gap: 16px; font-size: 12.5px; line-height: 1.55; }
+:is(#paper12,#previewBill) .pd-code { text-align: right; }
+:is(#paper12,#previewBill) .pd-title { margin: 16px 0 14px; text-align: center; font-size: 19px; letter-spacing: .04em; }
+:is(#paper12,#previewBill) .pd-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-bottom: 14px; }
+:is(#paper12,#previewBill) .pd-meta > div { display: flex; flex-direction: column; gap: 1px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-strong); }
+:is(#paper12,#previewBill) .pd-meta .span-all { grid-column: 1 / -1; }
+:is(#paper12,#previewBill) .pd-meta span { font-size: 11.5px; color: var(--text-muted); }
+:is(#paper12,#previewBill) .pd-meta b { font-weight: 600; }
+:is(#paper12,#previewBill) .pd-table { width: 100%; border-collapse: collapse; }
+:is(#paper12,#previewBill) .pd-table th, :is(#paper12,#previewBill) .pd-table td { border: 1px solid #B8C4C2; padding: 6px 8px; text-align: left; vertical-align: top; }
+:is(#paper12,#previewBill) .pd-table th { background: #F1F5F4; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; }
+:is(#paper12,#previewBill) .pd-table .num { text-align: right; white-space: nowrap; }
+:is(#paper12,#previewBill) .pd-table .sm { font-size: 11px; color: var(--text-muted); }
+:is(#paper12,#previewBill) .pd-table tfoot td { font-weight: 600; background: #FAFBFB; }
+:is(#paper12,#previewBill) .pd-sign { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; text-align: center; min-height: 110px; }
+:is(#paper12,#previewBill) .pd-sign b { display: block; font-size: 12.5px; } :is(#paper12,#previewBill) .pd-sign span { font-size: 11px; color: var(--text-muted); }
+:is(#paper12,#previewBill) .pd-note { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-muted); }
+:is(#paper12,#previewBill){font-size:13px;color:#111;white-space:normal;overflow-wrap:anywhere}
+:is(#paper12,#previewBill) td small{display:block;white-space:pre-line;margin-top:4px}
+:is(#paper12,#previewBill) :is(tr,.pd-sign){break-inside:avoid}
+:is(#paper12,#previewBill) tfoot{display:table-row-group}
+#lossWrap label{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:600}
+#swap12 #loss12{width:18px;height:18px;flex:none;accent-color:var(--accent-primary)}
+#swap12 #rate12{width:88px}
+#previewBill{overflow:auto}
+
