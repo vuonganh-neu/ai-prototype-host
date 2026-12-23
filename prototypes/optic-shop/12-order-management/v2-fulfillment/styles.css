@@ -21,7 +21,7 @@
 }
 
 table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.data-table th { text-align: left; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); background: #F8FAFA; padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+table.data-table th { text-align: left; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary); background: #F8FAFA; padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
 table.data-table th.num, table.data-table td.num { text-align: right; }
 table.data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
 table.data-table tbody tr:last-child td { border-bottom: none; }
@@ -97,8 +97,8 @@ body:has(dialog.drawer[open]){overflow:hidden}
 :is(#paper12,#previewBill) .pd-table .sm { font-size: 11px; color: var(--text-muted); }
 :is(#paper12,#previewBill) .pd-table tfoot td { font-weight: 600; background: #FAFBFB; }
 :is(#paper12,#previewBill) .pd-sign { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; text-align: center; min-height: 110px; }
-:is(#paper12,#previewBill) .pd-sign b { display: block; font-size: 12.5px; } :is(#paper12,#previewBill) .pd-sign span { font-size: 11px; color: var(--text-muted); }
-:is(#paper12,#previewBill) .pd-note { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-muted); }
+:is(#paper12,#previewBill) .pd-sign b { display: block; font-size: 12.5px; } :is(#paper12,#previewBill) .pd-sign span { font-size: 11px; color: var(--text-secondary); }
+:is(#paper12,#previewBill) .pd-note { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-secondary); }
 :is(#paper12,#previewBill){font-size:13px;color:#111;white-space:normal;overflow-wrap:anywhere}
 :is(#paper12,#previewBill) td small{display:block;white-space:pre-line;margin-top:4px}
 :is(#paper12,#previewBill) :is(tr,.pd-sign){break-inside:avoid}
@@ -108,3 +108,14 @@ body:has(dialog.drawer[open]){overflow:hidden}
 #swap12 #rate12{width:88px}
 #previewBill{overflow:auto}
 
+
+.order-code{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.order-code:focus-visible{outline:2px solid var(--accent-primary);outline-offset:3px}
+.payment-history{display:grid;gap:6px;margin-bottom:16px}
+.payment-history>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--bg-subtle);border-radius:7px;overflow-wrap:anywhere}
+.payment-history .mono{white-space:nowrap}
+.side-drawer .field[hidden]{display:none!important}
+.cost-error:not(:empty){display:block;color:#a52b23}
+#previewBill .pd-table{min-width:540px}
+#previewBill .pd-table th:nth-child(2),#previewBill .pd-table tbody td:nth-child(2){min-width:190px}
+@media (max-width:600px){main .pill{min-height:44px}}

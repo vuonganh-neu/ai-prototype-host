@@ -2,6 +2,7 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%230f766e%22/%3E%3Cg%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%226.5%22%20cy=%2213%22%20r=%224%22/%3E%3Ccircle%20cx=%2217.5%22%20cy=%2213%22%20r=%224%22/%3E%3Cpath%20d=%22M10.5%2013h3M2.5%2013l1-5h2M21.5%2013l-1-5h-2%22/%3E%3C/g%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Quản lý đơn hàng · Optic Shop</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -222,24 +223,14 @@
             </tbody>
           </table>
           <h4 style="margin: 16px 0px 8px;">Lịch sử thanh toán (Independent Transactions)</h4>
-          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
-              <div>
-                <strong>Đặt cọc</strong> · Chuyển khoản
-                <div class="muted-xs">
-                  2026-11-18 10:18 · Xác nhận: Thu ngân Lan
-                </div>
-              </div>
-              <strong class="mono">1.500.000đ</strong>
-            </div>
-          </div>
+          <div class="payment-history"></div>
           <div class="card" style="background: var(--bg-subtle);">
             <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
               <h4 style="margin: 0px;">Ghi nhận thanh toán / Hoàn tiền</h4>
               <div class="form-grid-2">
                 <div class="field">
-                  <label>Loại giao dịch</label>
-                  <select class="select">
+                  <label for="payment-0-type">Loại giao dịch</label>
+                  <select id="payment-0-type" class="select">
                     <option value="DEPOSIT">Đặt cọc</option>
                     <option value="PARTIAL">Thu thêm</option>
                     <option value="FINAL" selected="">Tất toán</option>
@@ -247,16 +238,20 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label>Phương thức</label>
-                  <select class="select">
+                  <label for="payment-0-method">Phương thức</label>
+                  <select id="payment-0-method" class="select">
                     <option value="CASH" selected="">Tiền mặt</option>
                     <option value="BANK_TRANSFER">Chuyển khoản</option>
                   </select>
                 </div>
               </div>
               <div class="field">
-                <label>Số tiền (VNĐ)</label>
-                <input type="number" min="0" step="50000" class="input mono" value="1450000">
+                <label for="payment-0-amount">Số tiền (VNĐ)</label>
+                <input id="payment-0-amount" type="number" min="0" step="50000" class="input mono" value="1450000">
+              </div>
+              <div class="field">
+                <label for="payment-0-reason">Lý do hoàn tiền (bắt buộc)</label>
+                <input id="payment-0-reason" type="text" class="input" placeholder="VD: Khách đổi mẫu / Thu thừa tiền..." data-testid="payment-reason-input" value="">
               </div>
               <button type="button" class="btn btn-primary btn-sm" data-testid="payment-submit-btn">Ghi nhận giao dịch</button>
             </div>
@@ -335,24 +330,14 @@
             </tbody>
           </table>
           <h4 style="margin: 16px 0px 8px;">Lịch sử thanh toán (Independent Transactions)</h4>
-          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
-              <div>
-                <strong>Đặt cọc</strong> · Tiền mặt
-                <div class="muted-xs">
-                  2026-11-17 15:42 · Xác nhận: Chủ cửa hàng
-                </div>
-              </div>
-              <strong class="mono">1.000.000đ</strong>
-            </div>
-          </div>
+          <div class="payment-history"></div>
           <div class="card" style="background: var(--bg-subtle);">
             <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
               <h4 style="margin: 0px;">Ghi nhận thanh toán / Hoàn tiền</h4>
               <div class="form-grid-2">
                 <div class="field">
-                  <label>Loại giao dịch</label>
-                  <select class="select">
+                  <label for="payment-1-type">Loại giao dịch</label>
+                  <select id="payment-1-type" class="select">
                     <option value="DEPOSIT">Đặt cọc</option>
                     <option value="PARTIAL">Thu thêm</option>
                     <option value="FINAL" selected="">Tất toán</option>
@@ -360,16 +345,20 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label>Phương thức</label>
-                  <select class="select">
+                  <label for="payment-1-method">Phương thức</label>
+                  <select id="payment-1-method" class="select">
                     <option value="CASH" selected="">Tiền mặt</option>
                     <option value="BANK_TRANSFER">Chuyển khoản</option>
                   </select>
                 </div>
               </div>
               <div class="field">
-                <label>Số tiền (VNĐ)</label>
-                <input type="number" min="0" step="50000" class="input mono" value="1130000">
+                <label for="payment-1-amount">Số tiền (VNĐ)</label>
+                <input id="payment-1-amount" type="number" min="0" step="50000" class="input mono" value="1130000">
+              </div>
+              <div class="field">
+                <label for="payment-1-reason">Lý do hoàn tiền (bắt buộc)</label>
+                <input id="payment-1-reason" type="text" class="input" placeholder="VD: Khách đổi mẫu / Thu thừa tiền..." data-testid="payment-reason-input" value="">
               </div>
               <button type="button" class="btn btn-primary btn-sm" data-testid="payment-submit-btn">Ghi nhận giao dịch</button>
             </div>
@@ -448,33 +437,14 @@
             </tbody>
           </table>
           <h4 style="margin: 16px 0px 8px;">Lịch sử thanh toán (Independent Transactions)</h4>
-          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
-              <div>
-                <strong>Đặt cọc</strong> · Tiền mặt
-                <div class="muted-xs">
-                  2026-11-16 11:08 · Xác nhận: Thu ngân Lan
-                </div>
-              </div>
-              <strong class="mono">1.000.000đ</strong>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
-              <div>
-                <strong>Tất toán</strong> · Chuyển khoản
-                <div class="muted-xs">
-                  2026-11-17 17:20 · Xác nhận: Thu ngân Lan
-                </div>
-              </div>
-              <strong class="mono">1.300.000đ</strong>
-            </div>
-          </div>
+          <div class="payment-history"></div>
           <div class="card" style="background: var(--bg-subtle);">
             <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
               <h4 style="margin: 0px;">Ghi nhận thanh toán / Hoàn tiền</h4>
               <div class="form-grid-2">
                 <div class="field">
-                  <label>Loại giao dịch</label>
-                  <select class="select">
+                  <label for="payment-2-type">Loại giao dịch</label>
+                  <select id="payment-2-type" class="select">
                     <option value="DEPOSIT">Đặt cọc</option>
                     <option value="PARTIAL">Thu thêm</option>
                     <option value="FINAL">Tất toán</option>
@@ -482,20 +452,20 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label>Phương thức</label>
-                  <select class="select">
+                  <label for="payment-2-method">Phương thức</label>
+                  <select id="payment-2-method" class="select">
                     <option value="CASH" selected="">Tiền mặt</option>
                     <option value="BANK_TRANSFER">Chuyển khoản</option>
                   </select>
                 </div>
               </div>
               <div class="field">
-                <label>Số tiền (VNĐ)</label>
-                <input type="number" min="0" step="50000" class="input mono" value="0">
+                <label for="payment-2-amount">Số tiền (VNĐ)</label>
+                <input id="payment-2-amount" type="number" min="0" step="50000" class="input mono" value="0">
               </div>
               <div class="field">
-                <label>Lý do hoàn tiền (bắt buộc)</label>
-                <input type="text" class="input" placeholder="VD: Khách đổi mẫu / Thu thừa tiền..." data-testid="payment-reason-input" value="">
+                <label for="payment-2-reason">Lý do hoàn tiền (bắt buộc)</label>
+                <input id="payment-2-reason" type="text" class="input" placeholder="VD: Khách đổi mẫu / Thu thừa tiền..." data-testid="payment-reason-input" value="">
               </div>
               <button type="button" class="btn btn-primary btn-sm" data-testid="payment-submit-btn">Ghi nhận giao dịch</button>
             </div>
