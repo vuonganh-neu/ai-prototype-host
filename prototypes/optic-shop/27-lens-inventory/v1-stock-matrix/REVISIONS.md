@@ -18,3 +18,13 @@
 
 ### rev3 — kết quả sửa (2026-12-23, agent Codex-Fixer27)
 - Đã sửa: C-06
+
+## rev4 — 2026-12-23
+- Sửa theo finding: B-01, B-02, B-03, B-04, B-05, B-06
+- Phạm vi: both (review lại: Tầng 1, Tầng 2)
+- Snapshot trước khi sửa: git tag `optic-shop/27-lens-inventory/v1-stock-matrix@rev3`
+- Vượt rev3: người đã xác nhận — Được phép do có 2 tầng review
+
+### rev4 — kết quả sửa (2026-12-23, agent Codex-Fixer27R4)
+- Đã sửa: B-01, B-02, B-03, B-04, B-06
+- Không sửa: B-05 — Đã sửa tên người lập và thời điểm lập phiếu tại 27. Giờ in vẫn cố định trong khung 03 ngoài phạm vi hiệu chỉnh.

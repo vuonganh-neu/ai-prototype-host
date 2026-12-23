@@ -7,7 +7,13 @@ const fmt=n=>(n>0?'+':'')+Number(n).toFixed(2), label=r=>fmt(r[0])+' … '+fmt(r
 const eye=c=>({R:'Phải',L:'Trái',U:'Chung'})[c.side], name=c=>products[c.i].name,coord=c=>fmt(c.s)+' / '+fmt(c.y)+' · '+eye(c);
 const min=c=>c.limit??(c.i===0&&c.t===1?2:products[c.i].min);
 const state=c=>c.policy!=='keep'?c.policy:c.qty<=0?'out':c.qty<min(c)?'low':'ok';
-const need=c=>c.policy==='off'?0:Math.max(0,(c.policy==='keep'?min(c):0)+c.wait-c.qty);
+const orders=new Map();
+const demand=c=>c.wait+(orders.get(c.id)?.length||0);
+const held=c=>Math.min(Math.max(c.qty,0),demand(c));
+const free=c=>Math.max(0,c.qty-held(c));
+const allocation=c=>'Tồn '+c.qty+' · Giữ mềm '+held(c)+' · Còn cấp '+free(c)+' · Thiếu cho đơn '+(demand(c)-held(c))+
+ (can()&&orders.has(c.id)?' · '+[...new Set(orders.get(c.id))].join(', '):'');
+const need=c=>c.policy==='off'?0:Math.max(0,(c.policy==='keep'?min(c):0)+demand(c)-c.qty);
 const total=(rows,fn)=>rows.reduce((a,c)=>a+fn(c),0);
 const stock=()=>cells.filter(c=>c.i===i&&c.side===side), current=()=>stock().filter(c=>c.t===t);
 const item=id=>clone(id).firstElementChild;
@@ -21,9 +27,18 @@ function select(pid,tr=0,e){
 }
 function switchView(v){chosen.clear();page=1;view=v;$('search27').value='';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));render()}
 function audit(){
- const entries=[];
+ const entries=[];orders.clear();
  for(const o of [...get('pos-orders-p06',[]),get('example12',null)].filter(o=>o&&!o.draft)){
-  for(const line of o.items)if(!o.cancelled&&!line.cancelled&&line.state==='Chờ hàng')entries.push(o.code+' · Đang chờ · '+line.name+' · '+(line.details||''));
+  for(const line of o.items){
+   if(o.cancelled||line.cancelled||['Đã giao','Đã hủy'].includes(line.state)||line.lab&&line.state==='Sẵn sàng giao')continue;
+   if(line.state==='Chờ hàng')entries.push(o.code+' · Đang chờ · '+line.name+' · '+(line.details||''));
+   for(const lens of [line.od,line.os]){
+    if(lens?.cell==null||!cells[lens.cell])continue;
+    const id=cells[lens.cell].id;
+    if(!orders.has(id))orders.set(id,[]);
+    for(let n=0;n<(line.qty??1);n++)orders.get(id).push(o.code)
+   }
+  }
   for(const msg of o.log||[])if(msg.includes('Đối chiếu kho')||msg.includes('Giải phóng'))entries.push(o.code+' · '+msg)
  }
  for(const x of cells)if(x.qty<0)entries.push(name(x)+' · '+coord(x)+' · Âm '+(-x.qty)+' chiếc');
@@ -31,7 +46,12 @@ function audit(){
  $('auditTitle').textContent='Đơn chờ và nhật ký đối chiếu POS / Lab · '+entries.length+' mục';
  $('flags27').replaceChildren(...entries.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))
 }
-window.addEventListener('storage',audit);
+window.addEventListener('storage',e=>{
+ if(!['optic-mockup:pos-orders-p06','optic-mockup:example12'].includes(e.key)&&e.key!==null)return;
+ render();
+ if(panel.open&&!$('detail').hidden)detail(focusCell);
+ if(panel.open&&!$('check27').hidden&&mode==='out')check(pending)
+});
 function render(){
  audit();
  const map=view==='map';$('map').hidden=!map;$('lists').hidden=map;
@@ -72,7 +92,7 @@ function locate(c){
  target.classList.add('located');
  target.scrollIntoView({block:'center',inline:'center'})
 }
-const numericColumns={bands:[1,2,3,4],overview:[2,3,4,5],rx:[1,2],need:[4,5,6,7],history:[4,5,6],summary:[0,3,4,5]};
+const numericColumns={bands:[1,2,3,4],overview:[2,3,4,5],rx:[1,2],need:[4,5,6,7],history:[4,5,6],summary:[0,3,4,5],entry:[2,3]};
 function table(id,headers,rows){
  const el=item('matrix');el.className='data-table';const head=el.tHead.insertRow();
  headers.forEach(h=>{const th=document.createElement('th');th.textContent=h;head.append(th)});
@@ -100,7 +120,7 @@ function list(){
  $('search27').hidden=!hist;$('priority').hidden=!re;$('specFilter').hidden=hist;
  $('heading').textContent=({overview:'Dải nào cần bổ sung trước?',need:'Kế hoạch nhập tròng',rx:'Tra tồn theo toa kính',history:'Sổ giao dịch · Tròng kính'})[view];
  $('rxForm').hidden=!rx;$('restock').hidden=!re||!can();
- $('explain').textContent=({overview:'Độ phủ tính trên các ô giữ thường xuyên. Bấm dải để xem ma trận, bấm số thiếu để lập phiếu. Thông số lọc là dữ liệu mẫu.',need:'Cần nhập = mức tối thiểu + số chiếc chờ − tồn. Ưu tiên đơn chờ. Chỉ ghi sổ sau khi nhận hàng.',rx:'Hai mắt cùng độ cần 2 chiếc nếu dùng chung. Chưa giữ hàng. Thông số lớp phủ là mẫu.',history:'Chọn mã phiếu để xem chi tiết và in tại Kho hàng. Chỉ gồm các phiếu đã ghi trong bản nháp.'})[view];
+ $('explain').textContent=({overview:'Tỷ lệ có hàng tính riêng từng ô giữ tồn theo mã, độ và bên trong bộ lọc. Bấm dải để xem ma trận, bấm số thiếu để lập phiếu. Thông số lọc là dữ liệu mẫu.',need:'Cần nhập = mức tối thiểu + số chiếc chờ − tồn. Ưu tiên đơn chờ. Chỉ ghi sổ sau khi nhận hàng.',rx:'Tra theo số còn cấp sau giữ mềm. Hai mắt cùng độ dùng chung cần 2 chiếc. Tra cứu không giữ thêm hàng.',history:'Chọn mã phiếu để xem chi tiết và in tại Kho hàng. Chỉ gồm các phiếu đã ghi trong bản nháp.'})[view];
  const filters=['coat27','use27'].map((id,k)=>{
   const chosen=[...$(id).querySelectorAll(':checked')].map(n=>n.value);
   $(id).querySelector('summary').textContent=['Lớp phủ','Công năng'][k]+(chosen.length?' · '+chosen.length:'');
@@ -114,6 +134,8 @@ function list(){
  const match=j=>(!overview||norm(products[j].name).includes(norm($('brand27').value.trim())))&&(!$('index27').value||features[j][0]===$('index27').value)&&filters.every((arr,k)=>arr.every(v=>attrs[j][k].includes(v))),rows=[];
  $('coverage').hidden=view!=='overview';
  if(view==='overview'){
+  const filtered=$('brand27').value.trim()||$('side27').value||$('index27').value||filters.some(a=>a.length);
+  $('coverage').querySelector('summary').textContent='Độ phủ danh mục · '+(filtered?'Theo bộ lọc':'Toàn cửa hàng');
   const powers=new Map();
   for(const c of cells)if(match(c.i)&&sideFits(c.side)&&c.policy!=='off'){
    const key=c.s+','+c.y;const entry=powers.get(key)||{s:c.s,qty:0};
@@ -136,13 +158,13 @@ function list(){
    const a=cells.filter(x=>x.i===j&&x.t===k&&x.side===e),u=a.filter(x=>x.policy==='keep');
    const coverage=document.createElement('div'),meter=document.createElement('meter'),stocked=u.filter(x=>x.qty>0).length;
    meter.max=u.length||1;meter.value=stocked;coverage.append(u.length?stocked+' / '+u.length:'Theo yêu cầu',meter);
-   const qty=total(a,need),wait=total(a,x=>x.wait);
+   const qty=total(a,need),wait=total(a,demand);
    const jump=btn(qty+' chiếc',()=>{focusGroup={j,k,e};$('priority').value='';switchView('need')});
    groups.push({qty,wait,row:[p.name+' · '+eye(a[0]),btn(label(r),()=>select(j,k,e)),coverage,u.filter(x=>x.qty<=0).length+' / '+u.filter(x=>state(x)==='low').length,wait,qty?jump:'Đủ']})
   }}))
   groups.sort((a,b)=>b.wait-a.wait||b.qty-a.qty).forEach(g=>rows.push(g.row));
   const selected=cells.filter(c=>match(c.i)&&sideFits(c.side)&&c.policy==='keep');
-  $('heading').textContent='Có sẵn '+selected.filter(c=>c.qty>0).length+' / '+selected.length+' độ giữ tồn · Cần nhập '+total(groups,g=>g.qty)+' chiếc';
+  $('heading').textContent='Có sẵn '+selected.filter(c=>c.qty>0).length+' / '+selected.length+' ô giữ tồn · Cần nhập '+total(groups,g=>g.qty)+' chiếc';
  }else if(rx){
   if(rxDirty||!$('rxForm').checkValidity()){
    $('results').replaceChildren('Nhập đủ bốn thông số hợp lệ rồi bấm “Tra hai mắt” để cập nhật kết quả.');
@@ -153,27 +175,29 @@ function list(){
   products.forEach((p,j)=>{
    if(!match(j))return;
    function find(prefix){return cells.find(c=>c.i===j&&c.s===+$(prefix+'s').value&&c.y===+$(prefix+'c').value&&(!p.sided||c.side===prefix.toUpperCase())&&c.policy!=='off')}
-   let r=find('r'),l=find('l');const open=c=>c?btn(c.qty+' chiếc',()=>locate(c)):'Ngoài danh mục';
-   rows.push([p.name+' · '+features[j][1],open(r),open(l),r?.qty>0&&l?.qty>0&&(r!==l||r.qty>=2)?'Đủ hai mắt':r&&r===l&&r.qty===1?'Thiếu 1 chiếc':!(r?.qty>0)&&!(l?.qty>0)?'Thiếu cả hai':!(r?.qty>0)?'Thiếu phải':'Thiếu trái'])
+   const r=find('r'),l=find('l'),right=r?free(r):0,left=l?free(l):0;
+   const open=c=>c?btn(allocation(c),()=>locate(c)):'Ngoài danh mục';
+   rows.push([p.name+' · '+features[j][1],open(r),open(l),right&&left&&(r!==l||right>=2)?'Đủ hai mắt':r===l&&right===1?'Thiếu 1 chiếc':!right&&!left?'Thiếu cả hai':!right?'Thiếu phải':'Thiếu trái'])
   })
  }else if(re){
   headers=['Chọn','Sản phẩm · Dải','SPH / CYL · Bên','Tình trạng','Tồn','Mức','Chờ','Nhập'];
+  for(const id of chosen)if(!need(cells[id]))chosen.delete(id);
   const filter=$('priority').value;
-  const filtered=cells.filter(c=>need(c)&&match(c.i)&&(!focusGroup||(c.i===focusGroup.j&&c.t===focusGroup.k&&c.side===focusGroup.e))&&(!filter||(filter==='wait'?c.wait:state(c)===filter))).sort((a,b)=>b.wait-a.wait||need(b)-need(a));
-  $('heading').textContent=filtered.length+' ô · '+total(filtered,c=>c.wait)+' chiếc đang chờ · Đề xuất nhập '+total(filtered,need)+' chiếc';
+  const filtered=cells.filter(c=>need(c)&&match(c.i)&&(!focusGroup||(c.i===focusGroup.j&&c.t===focusGroup.k&&c.side===focusGroup.e))&&(!filter||(filter==='wait'?demand(c):state(c)===filter))).sort((a,b)=>demand(b)-demand(a)||need(b)-need(a));
+  $('heading').textContent=filtered.length+' ô · '+total(filtered,demand)+' chiếc đang chờ · Đề xuất nhập '+total(filtered,need)+' chiếc';
   if(focusGroup)$('heading').append(' ',btn('Bỏ lọc dải',()=>{focusGroup=null;page=1;list()}));
   for(const c of filtered){
    const ck=item('choose');ck.checked=chosen.has(c.id);ck.disabled=!can();ck.setAttribute('aria-label','Chọn '+name(c)+' '+coord(c));
    ck.onchange=()=>{chosen[ck.checked?'add':'delete'](c.id);selection()};
    const hit=document.createElement('label');hit.className='choose-cell';hit.append(ck);
-   rows.push([hit,name(c)+' · '+(c.t+1),btn(coord(c),()=>detail(c)),c.wait?'Đơn chờ':c.qty>0?'Dưới mức':'Hết hàng',c.qty,c.policy==='keep'?min(c):0,c.wait,need(c)])
+   rows.push([hit,name(c)+' · '+(c.t+1),btn(coord(c),()=>detail(c)),demand(c)?allocation(c):c.qty>0?'Dưới mức':'Hết hàng',c.qty,c.policy==='keep'?min(c):0,demand(c),need(c)])
   }
   selection()
  }else{
   headers=['Phiếu','Loại','Sản phẩm','SPH / CYL · Bên','Trước','+/−','Sau','Lý do'];
   db.log.filter(l=>l.text.toLowerCase().includes(q)).forEach(l=>{
    const [code,...rest]=l.parts;
-   rows.push([btn(code,()=>showSlip27(code)),({OUTBOUND:'Xuất',STOCKTAKE:'Kiểm kê',ADJUSTMENT:'Điều chỉnh'})[l.type]||'Nhập',...rest])
+   rows.push([btn(code,()=>showSlip27(code)),({RETURN_IN:'Nhận hàng hoàn',OUTBOUND:'Xuất',STOCKTAKE:'Kiểm kê',ADJUSTMENT:'Điều chỉnh'})[l.type]||'Nhập',...rest])
   })
  }
  paginate(rows,headers)
@@ -219,23 +243,23 @@ function show(id,title,context){
  panel.scrollTop=0;$('dtitle').focus()
 }
 function detail(c){
- $('advice27').textContent=c.policy==='off'?'Đã ngừng kinh doanh.':need(c)?'Cần thêm '+need(c)+' chiếc · '+Math.max(0,c.wait-c.qty)+' chiếc thiếu cho đơn chờ. Ưu tiên cấp cho khách rồi bù dự trữ.':c.policy==='ask'?'Chỉ đặt khi có nhu cầu. Hiện đã đủ cho đơn chờ.':'Đủ hàng · Sau khi cấp đơn chờ còn '+(c.qty-c.wait)+' chiếc.';
+ $('advice27').textContent=c.policy==='off'?'Đã ngừng kinh doanh.':allocation(c)+(need(c)?' · Cần nhập '+need(c)+' chiếc.':'');
  focusCell=c;show('detail',name(c),coord(c));
- metrics('cellStats',[['Tồn',c.qty],['Tối thiểu',c.policy==='keep'?min(c):'—'],['Đơn chờ',c.wait],['Cần nhập',need(c)]]);
+ metrics('cellStats',[['Tồn',c.qty],['Tối thiểu',c.policy==='keep'?min(c):'—'],['Chờ (chiếc)',demand(c)],['Cần nhập',need(c)]]);
  $('policy').value=c.policy;$('limit').value=c.limit??'';
  $('last').textContent=db.log.find(l=>l.id===c.id)?.text||'Chưa có giao dịch mới tại ô này.';
  for(const x of ['limit','policy','applyLevel','oneAdd'])$(x).disabled=!can()||(x.startsWith('one')&&c.policy==='off');
  $('policy').onchange=$('limit').oninput=()=>{
   const keep=$('policy').value==='keep',base=min({...c,limit:null});
   $('limit').disabled=!can()||!keep;
-  $('policyHelp').textContent=keep?'Để trống dùng mức của dải hoặc sản phẩm ('+base+' chiếc). Nhập mức tối thiểu riêng cho đúng độ này. Với tồn hiện tại và '+c.wait+' chiếc chờ, cần nhập '+Math.max(0,Number($('limit').value||base)+c.wait-c.qty)+' chiếc.':$('policy').value==='ask'?'Chỉ nhập bù khi có đơn chờ. Không yêu cầu dự trữ tối thiểu.':'Loại độ này khỏi danh mục. Chỉ áp dụng khi hết tồn và không còn đơn chờ.'
+  $('policyHelp').textContent=keep?'Để trống dùng mức của dải hoặc sản phẩm ('+base+' chiếc). Nhập mức tối thiểu riêng cho đúng độ này. Với tồn hiện tại và '+demand(c)+' chiếc chờ, cần nhập '+Math.max(0,Number($('limit').value||base)+demand(c)-c.qty)+' chiếc.':$('policy').value==='ask'?'Chỉ nhập bù khi có đơn chờ. Không yêu cầu dự trữ tối thiểu.':'Loại độ này khỏi danh mục. Chỉ áp dụng khi hết tồn và không còn đơn chờ.'
  };$('policy').onchange()
 }
 $('applyLevel').onclick=()=>{
  const c=focusCell,n=$('limit');
  if(JSON.stringify(get(key,db))!==JSON.stringify(db))return error('Tải lại để nhận thay đổi từ cửa sổ khác.');
  if(!can()||($('policy').value==='keep'&&!n.validity.valid))return error('Định mức phải là số nguyên không âm.');
- if($('policy').value==='off'&&(c.qty||c.wait))return error('Ô còn hàng hoặc đơn chờ. Không thể ngừng kinh doanh.');
+ if($('policy').value==='off'&&(c.qty||demand(c)))return error('Ô còn hàng hoặc đơn chờ. Không thể ngừng kinh doanh.');
  c.policy=$('policy').value;c.limit=c.policy!=='keep'||n.value===''?null:+n.value;save(key,db);render();detail(c);$('last').textContent='Đã lưu định mức.'
 };
 const types={IN:'add',OUT:'out',ADJ:'count'};
@@ -251,7 +275,7 @@ modes.forEach(b=>b.onclick=()=>{
  if(filled()||$('why').value||$('note').value||$('reference').value)confirmAction('Đổi loại phiếu?','Nhập lại thông tin phiếu. Tồn kho chưa thay đổi.','Đổi loại',change);else change()
 });
 function start(kind,cell){
- if(!can())return;mode=kind;prepared=false;panel.dataset.kind=kind;
+ if(!can())return;mode=kind;prepared=false;draftControls(false);panel.dataset.kind=kind;
  modes.forEach(b=>{const active=types[b.dataset.mode]===kind;b.classList.toggle('active',active);b.setAttribute('aria-selected',active);b.setAttribute('role','tab')});
  $('tip27').textContent={add:'Nhập kho · Cộng số chiếc đã nhận vào tồn.',out:'Xuất kho · Trừ số chiếc xuất khỏi tồn. Phiếu thủ công không được vượt tồn.',count:'Điều chỉnh · Nhập số chiếc thực đếm sau kiểm kê, kể cả 0. Hệ thống tự tính chênh lệch.'}[mode];
  $('why').required=mode==='count';
@@ -343,47 +367,67 @@ function fill(match){
  inputs().forEach(n=>{if(match(cells[n.dataset.id]))n.value=q.value});sum()
 }
 function sum(){
- const ns=inputs().filter(n=>n.value!=='');error('');
+ const ns=inputs().filter(n=>n.value!==''&&(!prepared||+n.value>0));error('');
  const before=total(ns,n=>cells[n.dataset.id].qty),amount=total(ns,n=>+n.value);
  const after=mode==='count'?amount:before+(mode==='out'?-amount:amount);
- $('effect').textContent=ns.length?names[mode]+' · '+ns.length+' ô có số liệu · Tồn trước '+before+' → Sau phiếu '+after+' chiếc ('+(after>before?'+':'')+(after-before)+')':area.length===1?'Đang có '+area[0].qty+' chiếc. Nhập số lượng để xem tồn sau phiếu.':'Chưa có ô nào được điền.';
+ $('effect').textContent=ns.length?names[mode]+' · '+ns.length+' ô có số liệu · Tồn trước '+before+' → Sau phiếu '+after+' chiếc ('+(after>before?'+':'')+(after-before)+')':prepared?'Chưa có ô nhận hàng.':area.length===1?'Đang có '+area[0].qty+' chiếc. Nhập số lượng để xem tồn sau phiếu.':'Chưa có ô nào được điền.';
  $('sum27').textContent=ns.length+' ô · '+total(ns,n=>+n.value)+' chiếc '+(mode==='count'?'thực đếm':mode==='out'?'xuất':'nhập')
 }
+const operator=()=>({OWNER_ADMIN:'Nguyễn Văn Quản',LAB_TECHNICIAN:'Lê Thị Hạnh (Lab)'})[get('role','OWNER_ADMIN')];
 function check(rows){
  const minus=total(rows,r=>Math.max(0,-r.delta)),plus=total(rows,r=>Math.max(0,r.delta));
- const ack=mode==='count'&&minus>0;
+ const conflicts=mode==='out'?rows.filter(({c,delta})=>free(c)<-delta):[];
+ const ack=mode==='count'&&minus>0||conflicts.length>0;
  $('ack').checked=false;$('ack').parentElement.hidden=!ack;$('save27').disabled=ack;
- $('ackLabel').textContent='Tôi đã kiểm đếm thực tế và đồng ý giảm tồn '+minus+' chiếc';
+ $('ackLabel').textContent=conflicts.length?'Tôi đã đối chiếu đơn chờ và đồng ý xuất vào phần giữ mềm.':'Tôi đã kiểm đếm thực tế và đồng ý giảm tồn '+minus+' chiếc';
  const type=mode==='count'?'điều chỉnh':mode==='out'?'xuất kho':'nhập kho';
  pending=rows;show('check27','Xem lại phiếu '+type,prepared?'Chỉ ghi sổ khi đã nhận hàng.':'Tròng kính · Đơn vị tính theo chiếc');
  $('eyebrow').textContent='Xác nhận trước khi ghi sổ';
  $('sumCards').replaceChildren(bind(clone('cards27'),{kind:names[mode]+' · '+(mode==='count'?$('why').value:prepared?'Nhập bổ sung':$('reason').value),ref:mode==='count'||prepared?'—':$('reference').value||'—',in:plus?'+'+plus:'',out:minus?'−'+minus:'',lastK:'Số dòng',count:String(rows.length),val:'',valCls:'',note:prepared||mode==='count'?'—':$('note').value||'—'}));
- table('summary',['#','Hàng hoá','SPH / CYL · Bên','Tồn trước','+/−','Tồn sau'],rows.map(({c,delta},k)=>[k+1,name(c),coord(c),c.qty,delta>0?'+'+delta:delta,c.qty+delta]));
+ table('summary',['#','Hàng hoá','SPH / CYL · Bên','Tồn trước','+/−','Tồn sau'],rows.map(({c,delta},k)=>[k+1,name(c),coord(c),mode==='out'?allocation(c)+(free(c)<-delta?' · Xuất vào phần giữ mềm '+(-delta-free(c)):''):c.qty,delta>0?'+'+delta:delta,c.qty+delta]));
  $('summary').querySelectorAll('tbody tr').forEach((tr,k)=>tr.cells[4].classList.add('delta',rows[k].delta>0?'pos':'neg'));
- const roleName=Mockup.field('role-switcher')?.selectedOptions[0]?.textContent.split('·')[0].trim();
+ const roleName=operator();
  $('confirmSum').textContent=rows.length+' dòng'+(roleName?' · '+roleName:'')
 }
 $('review27').onclick=()=>{
  closeZone();const ns=inputs();if(!ns.length)return error('Chọn độ hợp lệ.');
- if(ns.some(n=>!n.validity.valid))return error('Nhập số nguyên dương. Kiểm kê cho phép 0.');
+ if(ns.some(n=>!n.validity.valid))return error(prepared?'Nhập số nguyên từ 0 cho từng ô.':'Nhập số nguyên dương. Kiểm kê cho phép 0.');
  if(mode==='count'&&!$('why').value.trim())return error('Cần ghi lý do kiểm kê.',$('why'));
  const rows=ns.filter(n=>n.value!=='').map(n=>{const c=cells[n.dataset.id];return {c,delta:(mode==='out'?-1:1)*n.value-(mode==='count'?c.qty:0)}}).filter(r=>r.delta);
  if(mode==='out'&&rows.some(r=>r.c.qty+r.delta<0))return error('Xuất vượt tồn tại '+coord(rows.find(r=>r.c.qty+r.delta<0).c));
- if(!rows.length)return error('Chưa nhập số lượng hoặc tồn không thay đổi.');check(rows)
+ if(!rows.length)return error(prepared?'Chưa có ô nhận hàng để ghi sổ.':'Chưa nhập số lượng hoặc tồn không thay đổi.');check(rows)
 };
+function draftControls(active){
+ for(const el of [modes[0].closest('.field'),$('source'),$('scope').parentElement.parentElement,$('fillLabel').parentElement,$('guide27'),$('whyWrap')])el.hidden=active;
+}
+function editReceipt(){
+ show('edit27','Nhập bổ sung','Kiểm tra số thực nhận theo từng ô trước khi ghi sổ.');
+ $('tip27').textContent='Sửa số chiếc thực nhận. Nhập 0 nếu chưa nhận ô đó.';
+ $('edit27').querySelector('.formBody').scrollTop=0;
+}
 $('restock').onclick=()=>{
  const rows=[...chosen].map(id=>({c:cells[id],delta:need(cells[id])}));
  if(!rows.length)return notice('Chọn ít nhất một dòng cần nhập.');
- mode='add';prepared=true;panel.dataset.kind=mode;check(rows)
+ mode='add';prepared=true;panel.dataset.kind=mode;
+ draftControls(true);closeZone();$('entry').classList.remove('single');
+ area=rows.map(r=>r.c);
+ table('entry',['Sản phẩm','SPH / CYL · Bên','Đề xuất','Thực nhận'],rows.map(({c,delta})=>{
+  const n=item('qinput');n.dataset.id=c.id;n.required=true;n.value=delta;n.oninput=sum;
+  n.setAttribute('aria-label','Thực nhận '+name(c)+' '+coord(c));
+  return [name(c),coord(c),delta,n]
+ }));
+ editReceipt();sum()
 };
-$('back27').onclick=()=>{if(prepared)panel.close();else show('edit27',mode==='count'?'Điều chỉnh theo kiểm kê':mode==='out'?'Xuất tròng kính':'Nhập tròng kính',products[i].name+' · '+eye(current()[0]))};
+$('back27').onclick=()=>{if(prepared)editReceipt();else show('edit27',mode==='count'?'Điều chỉnh theo kiểm kê':mode==='out'?'Xuất tròng kính':'Nhập tròng kính',products[i].name+' · '+eye(current()[0]))};
 $('save27').onclick=()=>{
  if((!$('ack').parentElement.hidden&&!$('ack').checked)||!pending.length||!panel.open||!can())return;
  if(JSON.stringify(get(key,db))!==JSON.stringify(db))return error('Tồn đã đổi ở cửa sổ khác. Tải lại trước khi ghi.');
+ const now=new Date(),at=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,19).replace('T',' ');
+ const type=mode==='count'?'STOCKTAKE':mode==='out'?'OUTBOUND':!prepared&&$('reason').value==='Nhận hàng hoàn'?'RETURN_IN':'INBOUND';
  const code='PK-'+String(db.log.length+1).padStart(4,'0');
  for(const {c,delta} of pending){
   const parts=[code,name(c),coord(c),c.qty,delta,c.qty+delta,reasonText()];
-  c.qty+=delta;db.log.unshift({id:c.id,at:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,19).replace('T',' '),ref:prepared||mode==='count'?'':$('reference').value,type:mode==='count'?'STOCKTAKE':mode==='out'?'OUTBOUND':'INBOUND',by:get('role','OWNER_ADMIN'),parts,text:parts.join(' · ')})
+  c.qty+=delta;db.log.unshift({id:c.id,at,ref:prepared||mode==='count'?'':$('reference').value.trim(),type,by:operator(),parts,text:parts.join(' · ')})
  }
  chosen.clear();pending=[];save(key,db);panel.close();render();notice('Đã ghi phiếu '+code)
 };
