@@ -2,6 +2,7 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%230f766e%22/%3E%3Cg%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%226.5%22%20cy=%2213%22%20r=%224%22/%3E%3Ccircle%20cx=%2217.5%22%20cy=%2213%22%20r=%224%22/%3E%3Cpath%20d=%22M10.5%2013h3M2.5%2013l1-5h2M21.5%2013l-1-5h-2%22/%3E%3C/g%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>POS bán hàng · Optic Shop</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,7 +37,7 @@
     </script>
     <!-- Mẫu khối do app.js nhân bản -->
     <template id="tpl-pos-compact"><thead><tr><th>SKU</th><th>Sản phẩm</th><th>Giá bán</th><th>Tồn</th></tr></thead><tbody></tbody></template>
-    <template id="tpl-cart-line"><p><span data-bind="name"></span> · <span data-bind="price"></span> <button class="btn btn-xs" data-delta="-1">−</button> <span data-bind="qty"></span> <button class="btn btn-xs" data-delta="1">+</button></p></template>
+    <template id="tpl-cart-line"><p><span data-bind="name"></span> · <span data-bind="price"></span> <span class="cart-qty"><button class="btn btn-xs" data-delta="-1">−</button> <span data-bind="qty"></span> <button class="btn btn-xs" data-delta="1">+</button></span></p></template>
     <template id="tpl-transfer-verify"><label><input type="checkbox"> Đã xác nhận nhận tiền chuyển khoản</label></template>
     <script defer src="./app.js?p06=counter">
     </script>
@@ -70,16 +71,16 @@
           <div class="card">
             <div class="crud-toolbar" style="margin: 0px; border-top-width: medium; border-right-width: medium; border-bottom: 1px solid var(--border-subtle); border-left-width: medium; border-top-style: none; border-right-style: none; border-left-style: none; border-top-color: currentcolor; border-right-color: currentcolor; border-left-color: currentcolor; border-image: none; border-radius: 0px;">
               <div class="search-box">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input class="input" data-testid="pos-search-input" placeholder="Tìm tên, SKU, mã vạch..." value="">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input class="input" aria-label="Tìm sản phẩm theo tên, SKU hoặc mã vạch" data-testid="pos-search-input" placeholder="Tìm tên, SKU, mã vạch..." value="">
               </div>
-              <select class="select" data-testid="pos-price-filter" style="width: auto;">
+              <select class="select" aria-label="Lọc theo khoảng giá" data-testid="pos-price-filter" style="width: auto;">
                 <option value="ALL" selected="">Mọi khoảng giá</option>
                 <option value="UNDER_500">Dưới 500k</option>
                 <option value="500_1000">500k – 1 triệu</option>
                 <option value="1000_2000">1 – 2 triệu</option>
                 <option value="OVER_2000">Trên 2 triệu</option>
               </select>
-              <select class="select" data-testid="pos-sort-select" style="width: auto;">
+              <select class="select" aria-label="Sắp xếp sản phẩm" data-testid="pos-sort-select" style="width: auto;">
                 <option value="name_asc" selected="">Tên A → Z</option>
                 <option value="name_desc">Tên Z → A</option>
                 <option value="price_asc">Giá tăng dần</option>
@@ -266,8 +267,8 @@
                 </select>
               </div>
               <div class="field">
-                <label>Gợi ý toa cho bộ mới</label>
-                <select class="select">
+                <label for="suggestRx">Gợi ý toa cho bộ mới</label>
+                <select id="suggestRx" class="select">
                   <option value="" selected="">Chọn toa khi thêm bộ kính</option>
                   <option value="EXM-2026-014">EXM-2026-014 (2026-11-18) · OD -2.75 / OS -2.25</option>
                   <option value="EXM-2025-088">EXM-2025-088 (2025-05-10) · OD -2.5 / OS -2.25</option>
@@ -283,8 +284,8 @@
               </div>
               <div class="form-grid-2">
                 <div class="field">
-                  <label>Chiết khấu % (Tối đa 50%)</label>
-                  <input type="number" min="0" max="50" class="input mono" value="0">
+                  <label for="discount10">Chiết khấu % (Tối đa 50%)</label>
+                  <input id="discount10" type="number" min="0" max="50" class="input mono" value="0">
                 </div>
                 <div class="field">
                   <label>Tổng thanh toán</label>
@@ -295,15 +296,16 @@
               </div>
               <div class="form-grid-2">
                 <div class="field">
-                  <label>Tiền mặt (VNĐ)</label>
-                  <input type="number" min="0" step="50000" class="input mono" data-testid="pos-cash-input" value="0">
+                  <label for="cash10">Tiền mặt (VNĐ)</label>
+                  <input id="cash10" type="number" min="0" step="50000" class="input mono" data-testid="pos-cash-input" value="0">
                 </div>
                 <div class="field">
-                  <label>Chuyển khoản (VNĐ)</label>
-                  <input type="number" min="0" step="50000" class="input mono" data-testid="pos-transfer-input" value="0">
+                  <label for="transfer10">Chuyển khoản (VNĐ)</label>
+                  <input id="transfer10" type="number" min="0" step="50000" class="input mono" data-testid="pos-transfer-input" value="0">
                 </div>
               </div>
               <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 8px 10px; background: var(--bg-subtle); border-radius: 7px;">
+                <span id="excess10" role="status" hidden></span>
                 <span>Còn lại (Công nợ):</span>
                 <strong class="mono">0đ</strong>
               </div>

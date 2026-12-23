@@ -78,19 +78,31 @@ function showProducts(){
     activate(row,p);
   }
   compact.hidden=!listMode; grid.hidden=listMode;
+  for (const [mode,active] of [['grid',!listMode],['list',listMode]]) {
+    const button=field('pos-view-'+mode);
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  }
   matching=rows.length;
  foot.textContent='Hiển thị '+Math.min(limit,matching)+' / '+matching+(matching>limit?' · Cuộn để xem thêm':' sản phẩm');
  if(limit===9)scroll.scrollTop=0;
  requestAnimationFrame(()=>{if(limit<matching&&scroll.scrollHeight<=scroll.clientHeight+2){limit+=9;showProducts()}});
 }
 function total() { return Math.round(cart.reduce((sum,l)=>sum+l.qty*l.price,0)*(1-Number(discount.value)/100)); }
+function debt(){return total()-raw(cash)-raw(transfer)}
+function excessMessage(){
+  const balance=debt();
+  return balance<0?'Thu vượt '+money(-balance)+'. Hãy giảm số tiền thu trước khi ghi nhận.':'';
+}
 function drawCart() {
   save('cart-p06',cart);
   if (cart.length) cartBox.replaceChildren(...cart.map((l,i)=>{if(l.pair)return pairRow(l,i);const p=bind(clone('tpl-cart-line'),{name:l.name,price:money(l.price),qty:l.qty});all('[data-delta]',p).forEach(b=>b.dataset.line=i);return p;}));
   else cartBox.textContent='Chọn sản phẩm để xem chi tiết trước khi thêm.';
   all('[data-line]',cartBox).forEach(b=>b.onclick=()=>{cart[+b.dataset.line].qty+=Number(b.dataset.delta);cart=cart.filter(l=>l.qty>0);drawCart();});
   field('pos-grand-total').textContent=money(total());
-  one('strong',field('pos-checkout-btn').previousElementSibling).textContent=money(Math.max(0,total()-raw(cash)-raw(transfer)));
+  byId('excess10').textContent=excessMessage();
+  byId('excess10').hidden=debt()>=0;
+  one('strong',field('pos-checkout-btn').previousElementSibling).textContent=money(Math.max(0,debt()));
   byId('depositBox').hidden=!deposit();
   byId('depositBox').textContent='Cọc 30% · '+money(deposit())+' · Còn thiếu '+money(Math.max(0,deposit()-raw(cash)-raw(transfer)));
   field('pos-checkout-btn').disabled=!cart.length;
@@ -106,6 +118,7 @@ if (get('pos-customer-p06','')) customer.value=get('pos-customer-p06','');
 customer.onchange=()=>{
   const before=get('pos-customer-p06','');
   if(before&&before!==customer.value&&cart.some(l=>l.pair)){customer.value=before;notice('Bỏ bộ kính gắn toa trước khi đổi khách.');return}
+  if(before!==customer.value)byId('undoPair')?.remove();
   save('pos-customer-p06',customer.value);
   const select=all('select',cartBox.parentElement)[1];
   select.replaceChildren(new Option('Chọn toa khi thêm bộ kính',''));
@@ -219,7 +232,15 @@ byId('pairForm').onsubmit=e=>{e.preventDefault();calculatePair();if(byId('savePa
 };
 function pairRow(l,i){
  const row=bind(clone('pairRow'),{...l,price:money(l.price)}),[edit,remove]=all('button',row);
- edit.onclick=()=>openPair(i);remove.onclick=()=>{cart.splice(i,1);drawCart()};return row
+ edit.onclick=()=>openPair(i);
+ remove.onclick=()=>{
+  cart.splice(i,1);drawCart();
+  const undo=document.createElement('button');
+  undo.id='undoPair';undo.type='button';undo.className='btn';undo.textContent='Hoàn tác bỏ bộ';
+  undo.onclick=()=>{cart.splice(i,0,l);drawCart()};
+  cartBox.prepend(undo);undo.focus()
+ };
+ return row
 }
 const deposit=()=>cart.some(l=>l.pair&&(l.lab||l.od.product>=3||l.os.product>=3))?Math.ceil(total()*.3):0;
 
@@ -263,8 +284,10 @@ field('pos-checkout-btn').onclick=()=>{
  if(!discount.checkValidity())return notice('Kiểm tra chiết khấu.');
  byId('customer10').textContent=customer.selectedOptions[0].textContent;
  byId('bill10').replaceChildren(...cart.map(l=>{const p=document.createElement('p');p.className='pairLine';p.textContent=l.qty+' × '+l.name+' · '+money(l.price*l.qty)+(l.details?'\n'+l.details:'')+(l.waiting?'\nChờ nhập hàng':'')+(l.conflict?'\nCùng gọng với '+l.conflict+' · Cần đối chiếu':'');return p}));
- byId('sum10').textContent='Giảm '+(+discount.value)+'% · Tổng '+money(total())+' · Cọc tối thiểu '+money(deposit())+'\nTiền mặt '+money(raw(cash))+' · Chuyển khoản '+money(raw(transfer))+' · Còn '+money(total()-raw(cash)-raw(transfer));
- byId('error10').textContent='';review.showModal()
+ byId('sum10').textContent='Giảm '+(+discount.value)+'% · Tổng '+money(total())+' · Cọc tối thiểu '+money(deposit())+'\nTiền mặt '+money(raw(cash))+' · Chuyển khoản '+money(raw(transfer))+' · Còn '+money(Math.max(0,debt()));
+ byId('error10').textContent=excessMessage();
+ byId('accept10').disabled=debt()<0;
+ review.showModal()
 };
 function submit10(draft){
  const fail=s=>byId('error10').textContent=s,paid=draft?0:raw(cash)+raw(transfer);
