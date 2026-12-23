@@ -19,7 +19,7 @@ function select(pid,tr=0,e){
  dismiss();options($('tier'),products[i].tiers.map((r,n)=>(n+1)+' · '+label(r)),t);
  $('sideWrap').hidden=side==='U';$('side').value=side;$('status').value='';switchView('map')
 }
-function switchView(v){if(v!=='need'||view==='need')focusGroup=null;chosen.clear();page=1;view=v;$('search27').value='';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));render()}
+function switchView(v){chosen.clear();page=1;view=v;$('search27').value='';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));render()}
 function audit(){
  const entries=[];
  for(const o of [...get('pos-orders-p06',[]),get('example12',null)].filter(o=>o&&!o.draft)){
@@ -52,7 +52,7 @@ function render(){
    b.classList.add(st);b.textContent=st==='off'?'—':c.qty;
    b.title=coord(c)+' · '+c.qty+' chiếc · '+({ok:'Đủ',out:'Hết',low:'Dưới mức',ask:'Theo yêu cầu',off:'Không bán'})[st];
    b.setAttribute('aria-label',b.title);b.disabled=!!filter&&(filter==='short'?!need(c):st!==filter);
-   b.onclick=()=>detail(c);return b
+   b.dataset.cell=c.id;b.onclick=()=>detail(c);return b
  })
 }
 function matrix(id,[a,b,c,d],rows,make,fill){
@@ -66,10 +66,18 @@ function matrix(id,[a,b,c,d],rows,make,fill){
  }
  $(id).replaceChildren(table)
 }
+function locate(c){
+ select(c.i,c.t,c.side);
+ const target=$('heat').querySelector('[data-cell="'+c.id+'"]');
+ target.classList.add('located');
+ target.scrollIntoView({block:'center',inline:'center'})
+}
+const numericColumns={bands:[1,2,3,4],overview:[2,3,4,5],rx:[1,2],need:[4,5,6,7],history:[4,5,6],summary:[0,3,4,5]};
 function table(id,headers,rows){
  const el=item('matrix');el.className='data-table';const head=el.tHead.insertRow();
  headers.forEach(h=>{const th=document.createElement('th');th.textContent=h;head.append(th)});
  for(const row of rows){const tr=el.tBodies[0].insertRow();row.forEach(v=>tr.insertCell().append(v))}
+ for(const tr of el.rows)for(const col of numericColumns[id==='results'?view:id])tr.cells[col]?.classList.add('numeric');
  $(id).replaceChildren(rows.length?el:'Không có dữ liệu phù hợp.')
 }
 let page=1;
@@ -136,11 +144,16 @@ function list(){
   const selected=cells.filter(c=>match(c.i)&&sideFits(c.side)&&c.policy==='keep');
   $('heading').textContent='Có sẵn '+selected.filter(c=>c.qty>0).length+' / '+selected.length+' độ giữ tồn · Cần nhập '+total(groups,g=>g.qty)+' chiếc';
  }else if(rx){
+  if(rxDirty||!$('rxForm').checkValidity()){
+   $('results').replaceChildren('Nhập đủ bốn thông số hợp lệ rồi bấm “Tra hai mắt” để cập nhật kết quả.');
+   $('pages').replaceChildren();
+   return
+  }
   headers=['Sản phẩm','OD · Phải','OS · Trái','Đáp ứng'];
   products.forEach((p,j)=>{
    if(!match(j))return;
    function find(prefix){return cells.find(c=>c.i===j&&c.s===+$(prefix+'s').value&&c.y===+$(prefix+'c').value&&(!p.sided||c.side===prefix.toUpperCase())&&c.policy!=='off')}
-   let r=find('r'),l=find('l');const open=c=>c?btn(c.qty+' chiếc',()=>select(j,c.t,c.side)):'Ngoài danh mục';
+   let r=find('r'),l=find('l');const open=c=>c?btn(c.qty+' chiếc',()=>locate(c)):'Ngoài danh mục';
    rows.push([p.name+' · '+features[j][1],open(r),open(l),r?.qty>0&&l?.qty>0&&(r!==l||r.qty>=2)?'Đủ hai mắt':r&&r===l&&r.qty===1?'Thiếu 1 chiếc':!(r?.qty>0)&&!(l?.qty>0)?'Thiếu cả hai':!(r?.qty>0)?'Thiếu phải':'Thiếu trái'])
   })
  }else if(re){
@@ -152,7 +165,8 @@ function list(){
   for(const c of filtered){
    const ck=item('choose');ck.checked=chosen.has(c.id);ck.disabled=!can();ck.setAttribute('aria-label','Chọn '+name(c)+' '+coord(c));
    ck.onchange=()=>{chosen[ck.checked?'add':'delete'](c.id);selection()};
-   rows.push([ck,name(c)+' · '+(c.t+1),btn(coord(c),()=>detail(c)),c.wait?'Đơn chờ':c.qty>0?'Dưới mức':'Hết hàng',c.qty,c.policy==='keep'?min(c):0,c.wait,need(c)])
+   const hit=document.createElement('label');hit.className='choose-cell';hit.append(ck);
+   rows.push([hit,name(c)+' · '+(c.t+1),btn(coord(c),()=>detail(c)),c.wait?'Đơn chờ':c.qty>0?'Dưới mức':'Hết hàng',c.qty,c.policy==='keep'?min(c):0,c.wait,need(c)])
   }
   selection()
  }else{
@@ -183,10 +197,10 @@ function showSlip27(code){
  };
  dialog.showModal()
 }
-let focusGroup=null;
+let focusGroup=null,rxDirty=false;
 $('brand27').oninput=()=>{page=1;list()};
-$('plus27').onclick=()=>{for(const [id,n] of Object.entries({rs:1.5,rc:-.5,ls:1,lc:0}))$(id).value=n;page=1;list()};
-for(const id of ['side27','priority','index27','coat27','use27'])$(id).onchange=()=>{page=1;focusGroup=null;chosen.clear();list()};
+$('plus27').onclick=()=>{for(const [id,n] of Object.entries({rs:1.5,rc:-.5,ls:1,lc:0}))$(id).value=n;$('rxForm').requestSubmit()};
+for(const id of ['side27','priority','index27','coat27','use27'])$(id).onchange=()=>{page=1;chosen.clear();list()};
 const panel=$('panel'),error=(msg,el)=>{
  $('error27').textContent=msg;
  for(const x of panel.querySelectorAll('[aria-invalid]'))x.removeAttribute('aria-invalid');
@@ -345,8 +359,9 @@ function check(rows){
  $('eyebrow').textContent='Xác nhận trước khi ghi sổ';
  $('sumCards').replaceChildren(bind(clone('cards27'),{kind:names[mode]+' · '+(mode==='count'?$('why').value:prepared?'Nhập bổ sung':$('reason').value),ref:mode==='count'||prepared?'—':$('reference').value||'—',in:plus?'+'+plus:'',out:minus?'−'+minus:'',lastK:'Số dòng',count:String(rows.length),val:'',valCls:'',note:prepared||mode==='count'?'—':$('note').value||'—'}));
  table('summary',['#','Hàng hoá','SPH / CYL · Bên','Tồn trước','+/−','Tồn sau'],rows.map(({c,delta},k)=>[k+1,name(c),coord(c),c.qty,delta>0?'+'+delta:delta,c.qty+delta]));
- $('summary').querySelectorAll('tbody tr').forEach((tr,k)=>tr.cells[4].className='delta '+(rows[k].delta>0?'pos':'neg'));
- $('confirmSum').textContent=rows.length+' dòng · '+get('role','OWNER_ADMIN')
+ $('summary').querySelectorAll('tbody tr').forEach((tr,k)=>tr.cells[4].classList.add('delta',rows[k].delta>0?'pos':'neg'));
+ const roleName=Mockup.field('role-switcher')?.selectedOptions[0]?.textContent.split('·')[0].trim();
+ $('confirmSum').textContent=rows.length+' dòng'+(roleName?' · '+roleName:'')
 }
 $('review27').onclick=()=>{
  closeZone();const ns=inputs();if(!ns.length)return error('Chọn độ hợp lệ.');
@@ -425,7 +440,9 @@ product.closest('.chooser').onkeydown=e=>{
 };
 $('tier').onchange=e=>select(i,+e.target.value,side);
 $('side').onchange=e=>select(i,t,e.target.value);$('status').onchange=render;
-$('search27').oninput=()=>{page=1;list()};$('rxForm').onsubmit=e=>{e.preventDefault();list()};
+$('search27').oninput=()=>{page=1;list()};
+$('rxForm').oninput=()=>{rxDirty=true;page=1;list()};
+$('rxForm').onsubmit=e=>{e.preventDefault();rxDirty=false;page=1;list()};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 document.addEventListener('mockup-role',e=>{e.preventDefault();panel.close();render()});
 $('resetDemoBtn').onclick=()=>confirmAction('Đặt lại kho tròng mẫu?','Toàn bộ thay đổi và giao dịch tròng trên trình duyệt này sẽ bị xóa.','Đặt lại',()=>{save(key,makeCells());location.reload()});

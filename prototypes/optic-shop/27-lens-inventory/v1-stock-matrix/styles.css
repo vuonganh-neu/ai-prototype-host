@@ -67,6 +67,12 @@ body:has(#panel[open]){overflow:hidden}
 #lists .data-table,#summary .data-table{min-width:680px}
 #lists th:last-child,#summary th:last-child{width:auto}
 #lists td,#summary td{font-size:12px;padding:10px}
+#lists .numeric,#summary .numeric{text-align:right;font-variant-numeric:tabular-nums}
+#results .numeric meter{margin-left:auto}
+#results td:has(.choose-cell){position:relative;padding:0;min-width:44px;height:44px}
+#results .choose-cell{position:absolute;inset:0;place-items:center;cursor:pointer}
+@media(pointer:coarse),(max-width:700px){.matrix .square,.matrix .qinput{min-height:44px}}
+#heat .located{outline:3px solid var(--accent-primary);outline-offset:-3px;scroll-margin:40px 0 0 84px}
 #results{max-height:none}#summary{margin:0;max-height:none}
 #check27{flex:1}#check27 .guide,#policyHelp{padding:12px;background:#fff7e5;border-radius:8px;font-size:13px;line-height:1.6}
 #check27 .guide svg{float:left;margin-right:6px}
