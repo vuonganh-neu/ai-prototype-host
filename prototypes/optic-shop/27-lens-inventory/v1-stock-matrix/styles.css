@@ -69,7 +69,7 @@ body:has(#panel[open]){overflow:hidden}
 #lists td,#summary td{font-size:12px;padding:10px}
 #lists .numeric,#summary .numeric{text-align:right;font-variant-numeric:tabular-nums}
 #results .numeric meter{margin-left:auto}
-#results td:has(.choose-cell){position:relative;padding:0;min-width:44px;height:44px}
+#results td:has(.choose-cell){position:relative;padding:0;min-width:44px;height:45px}
 #results .choose-cell{position:absolute;inset:0;place-items:center;cursor:pointer}
 @media(pointer:coarse),(max-width:700px){.matrix .square,.matrix .qinput{min-height:44px}}
 #heat .located{outline:3px solid var(--accent-primary);outline-offset:-3px;scroll-margin:40px 0 0 84px}

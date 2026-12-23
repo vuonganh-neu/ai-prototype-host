@@ -10,3 +10,11 @@
 ### rev2 — kết quả sửa (2026-12-23, agent Codex-Fixer27)
 - Đã sửa: C-01, C-02, C-05, C-06, C-07, C-08
 - Không sửa: C-04 — cần version mới
+
+## rev3 — 2026-12-23
+- Sửa theo finding: C-06
+- Phạm vi: ui (review lại: Tầng 1)
+- Snapshot trước khi sửa: git tag `optic-shop/27-lens-inventory/v1-stock-matrix@rev2`
+
+### rev3 — kết quả sửa (2026-12-23, agent Codex-Fixer27)
+- Đã sửa: C-06
