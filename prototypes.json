@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T09:39:25+07:00",
+  "updated_at": "2026-12-24T09:43:00+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -517,7 +517,7 @@
           "title": "Thêm/sửa sản phẩm",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v5-shared-layout",
+          "approved_version": "v6-lens-inventory",
           "phases": [
             "P01D",
             "P05",
@@ -804,7 +804,7 @@
           "title": "Kho hàng và giao dịch",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v3-shared-layout",
+          "approved_version": "v5-tablet-slip",
           "phases": [
             "P05",
             "P06"
@@ -892,7 +892,7 @@
           "title": "Sản xuất Lab và kiểm tra QC",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v2-shared-layout",
+          "approved_version": "v3-lens-rework",
           "phases": [
             "P05",
             "P06"
@@ -1124,7 +1124,7 @@
           "title": "Bán hàng POS",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v1-shared-layout",
+          "approved_version": "v2-eyewear",
           "phases": [
             "P06"
           ],
@@ -1201,7 +1201,7 @@
           "title": "Quản lý đơn hàng và thanh toán",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "v1-shared-layout",
+          "approved_version": "v2-fulfillment",
           "phases": [
             "P06"
           ],
@@ -1603,7 +1603,7 @@
           "title": "Kho tròng kính",
           "domain": "02-management-saas",
           "persona": "operator-admin",
-          "approved_version": "",
+          "approved_version": "v2-filter-layout",
           "phases": [
             "P06"
           ],

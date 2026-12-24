@@ -4,7 +4,7 @@
   "title": "Kho tròng kính",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "",
+  "approved_version": "v2-filter-layout",
   "versions": [
     {
       "version": "v1-stock-matrix",
@@ -114,7 +114,10 @@
         "rev": 1,
         "result": "Chốt bản v2-filter-layout cho P06 theo xác nhận của chủ dự án.",
         "ui_hash": "6bbf0c89cd835cf3"
-      }
+      },
+      "promoted_at": "2026-12-24T09:40:57+07:00",
+      "promoted_to": "phase/optic-p06-mockups"
     }
-  ]
+  ],
+  "promoted_at": "2026-12-24T09:40:57+07:00"
 }

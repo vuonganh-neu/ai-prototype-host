@@ -4,7 +4,7 @@
   "title": "Thêm/sửa sản phẩm",
   "domain": "02-management-saas",
   "persona": "operator-admin",
-  "approved_version": "v5-shared-layout",
+  "approved_version": "v6-lens-inventory",
   "versions": [
     {
       "version": "v1-dynamic-studio",
@@ -156,8 +156,10 @@
         "rev": 1,
         "result": "Chốt phiên bản hiện tại cho P06 theo xác nhận của chủ dự án.",
         "ui_hash": "299e07357104c18b"
-      }
+      },
+      "promoted_at": "2026-12-24T09:40:57+07:00",
+      "promoted_to": "phase/optic-p06-mockups"
     }
   ],
-  "promoted_at": "2026-12-22T12:05:24+07:00"
+  "promoted_at": "2026-12-24T09:40:57+07:00"
 }
