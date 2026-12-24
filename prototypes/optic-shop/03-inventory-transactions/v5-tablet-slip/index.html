@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%230f766e%22/%3E%3Cg%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%226.5%22%20cy=%2213%22%20r=%224%22/%3E%3Ccircle%20cx=%2217.5%22%20cy=%2213%22%20r=%224%22/%3E%3Cpath%20d=%22M10.5%2013h3M2.5%2013l1-5h2M21.5%2013l-1-5h-2%22/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho hàng và giao dịch kho — v5-tablet-slip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../00-layout/v2/tokens.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/shell.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/menu/sidebar.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/header/header.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/footer/footer.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/forms.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/confirm.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/modal.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/drawer.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/components/toast.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/base.css" />
+  <link rel="stylesheet" href="../../00-layout/v2/proto-bar/proto-bar.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="../../00-layout/v2/mockup.js"></script>
+  <script defer src="../../00-layout/v2/proto-bar/proto-bar.js"></script>
+  <script defer src="../../00-layout/v2/header/header.js"></script>
+  <script defer src="../../00-layout/v2/menu/sidebar.js"></script>
+  <script defer src="../../00-layout/v2/footer/footer.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js?p06=feedback"></script>
+</head>
+<body data-surface="staff" data-title="Kho hàng &amp; Sổ giao dịch">
+  <div data-part="proto-bar">
+      <div class="proto-switch-group" role="tablist">
+        <button class="proto-switch-btn active" role="tab" data-testid="shell.surface.store">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Quản lý Cửa hàng &amp; Lab</span>
+        </button>
+        <button class="proto-switch-btn" role="tab" id="pubBtn" data-testid="shell.surface.public">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Website &amp; Sổ Kính</span>
+        </button>
+      </div>
+        <span class="proto-ver-pill" data-slot-meta>v5-tablet-slip</span>
+        <button class="proto-reset-btn" data-slot-meta id="resetDemoBtn" data-testid="shell.reset" title="Khôi phục dữ liệu mẫu ban đầu">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+  </div>
+
+  <div id="storeSurface" class="app-layout" data-screen="store" data-testid="store.screen">
+    <div data-part="sidebar" class="no-print"></div>
+
+    <div class="app-body" id="appBody">
+      <div data-part="header" class="no-print"></div>
+      <main class="app-main" id="storeMain">
+        <div class="page-head">
+          <div><h1 class="page-title">Kho hàng &amp; Sổ giao dịch kho</h1>
+            <p class="page-sub">Lập phiếu cho gọng, kính mát, phụ kiện và vật tư. Tròng kính chỉ tra cứu tồn và giao dịch.</p></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="role-note" id="roleNote" hidden>Vai trò này chỉ được xem. Lập phiếu: Chủ cửa hàng hoặc KTV Lab.</span>
+            <button class="btn btn-primary" id="newSlipBtn" data-testid="inv.newSlip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span>Lập phiếu kho</span></button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Mã đang theo dõi tồn</div><div class="kpi-val mono" data-bind="kpiCodes"></div><div class="kpi-sub" data-bind="kpiCodesSub"></div></div>
+          <div class="kpi-card amber"><div class="kpi-label">Sắp hết</div><div class="kpi-val mono" data-bind="kpiLow"></div><div class="kpi-sub">Tổng tồn ≤ định mức tối thiểu</div></div>
+          <div class="kpi-card slate" style="border-left-color:var(--err-text)"><div class="kpi-label">Hết hàng</div><div class="kpi-val mono" data-bind="kpiOut"></div><div class="kpi-sub" data-bind="kpiOutSub"></div></div>
+          <div class="kpi-card blue"><div class="kpi-label">Giao dịch hôm nay</div><div class="kpi-val mono" data-bind="kpiToday"></div><div class="kpi-sub" data-bind="kpiTodaySub"></div></div>
+        </div>
+        <div class="card">
+          <div style="padding:0 16px"><div class="tabs" role="tablist" style="margin:0;border:none">
+            <button class="tab" data-tab="stock" role="tab" data-testid="inv.tab.stock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>Tồn kho hiện tại <span class="count" data-bind="countStock"></span></button>
+            <button class="tab" data-tab="ledger" role="tab" data-testid="inv.tab.ledger"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>Sổ giao dịch kho <span class="count" data-bind="countLedger"></span></button>
+            <button class="tab" data-tab="slips" role="tab" data-testid="inv.tab.slips"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Phiếu kho <span class="count" data-bind="countSlips"></span></button>
+          </div></div>
+          <div id="tabBody" style="border-top:1px solid var(--border-subtle)">
+            <!-- Tab Tồn kho -->
+            <div data-panel="stock" hidden>
+              <div class="toolbar">
+                <input id="qInp" class="input search" placeholder="Tìm tên, SKU, màu…" aria-label="Tìm hàng hoá" />
+                <div class="pill-group"><button class="pill" data-cat="ALL">Tất cả</button><button class="pill" data-cat="FRAME">Gọng</button><button class="pill" data-cat="SUNGLASSES">Kính mát</button><button class="pill" data-cat="LENS">Tròng</button><button class="pill" data-cat="OTHER">Phụ kiện &amp; vật tư</button></div>
+                <select id="stSel" class="select" aria-label="Lọc tồn kho"><option value="ALL">Mọi tồn kho</option><option value="LOW">Sắp hết / hết hàng</option><option value="OUT">Hết hàng (0)</option></select>
+                <span class="grow"></span>
+                <label class="chk"><input type="checkbox" id="optOnly" />Chỉ mã có biến thể / dải độ</label>
+                <button class="btn btn-sm" id="expAll"></button>
+              </div>
+              <div class="table-wrap"><table class="data-table" data-testid="inv.stockTable">
+                <thead><tr><th></th><th>SKU</th><th>Hàng hoá / Vật tư</th><th>Nhóm</th><th class="num" data-col="cost">Giá vốn</th><th class="num">Tồn</th><th class="num">Định mức</th><th>Cảnh báo</th><th></th></tr></thead>
+                <tbody id="stockRows"></tbody></table></div>
+              <div class="pager" data-testid="inv.pager.spage" data-pager="spage"><span class="muted-xs" data-el="info"></span><div class="page-btns"></div></div>
+              <div style="padding:10px 16px;border-top:1px solid var(--border-subtle)" class="muted-xs">Tồn của sản phẩm có biến thể / dải độ = tổng tồn các biến thể / dải · Định mức cảnh báo áp dụng trên tổng. Tròng kính chỉ hiển thị số tổng theo dải và lịch sử giao dịch.</div>
+            </div>
+            <!-- Tab Sổ giao dịch -->
+            <div data-panel="ledger" hidden>
+              <div class="toolbar">
+                <input id="lqInp" class="input search" placeholder="Tìm sản phẩm, chứng từ/PO, mã phiếu, diễn giải…" aria-label="Tìm trong sổ" />
+                <select id="ltSel" class="select" aria-label="Loại giao dịch"><option value="ALL">Mọi loại giao dịch</option><option value="INBOUND">Nhập kho NCC</option><option value="RETURN_IN">Khách trả hàng</option><option value="OUTBOUND">Xuất tròng</option><option value="SALE_OUT">Bán hàng (POS)</option><option value="LAB_CONSUME">Xuất cho Lab</option><option value="LAB_SPOILAGE">Hao hụt / hỏng</option><option value="ADJUSTMENT">Điều chỉnh</option><option value="STOCKTAKE">Kiểm kê</option></select>
+                <select id="lcSel" class="select" aria-label="Nhóm hàng"><option value="ALL">Mọi nhóm hàng</option><option value="FRAME">Gọng</option><option value="SUNGLASSES">Kính mát</option><option value="LENS">Tròng</option><option value="OTHER">Phụ kiện &amp; vật tư</option></select>
+                <select id="lrSel" class="select" aria-label="Thời gian"><option value="ALL">Toàn bộ thời gian</option><option value="TODAY">Hôm nay</option><option value="7D">7 ngày qua</option><option value="30D">30 ngày qua</option></select>
+                <span class="grow"></span>
+                <label class="chk"><input type="checkbox" id="loOnly" />Chỉ dòng có biến thể / dải độ</label>
+              </div>
+              <div class="table-wrap"><table class="data-table" data-testid="inv.ledgerTable">
+                <thead><tr><th>Thời gian</th><th>Phiếu</th><th>Loại</th><th>Hàng hoá</th><th>Biến thể / SPH × CYL · Bên</th><th class="num">+/−</th><th class="num">Tồn sau</th><th>Chứng từ / PO</th><th>Diễn giải</th><th>Người lập</th></tr></thead>
+                <tbody id="ledgerRows"></tbody></table></div>
+              <div class="pager" data-testid="inv.pager.lpage" data-pager="lpage" data-unit="dòng" data-note="Sổ bất biến: sai sót được sửa bằng phiếu Điều chỉnh mới"><span class="muted-xs" data-el="info"></span><div class="page-btns"></div></div>
+            </div>
+            <!-- Tab Phiếu kho -->
+            <div data-panel="slips" hidden>
+              <div class="toolbar">
+                <input id="pqInp" class="input search" placeholder="Tìm mã phiếu, chứng từ/PO, diễn giải, người lập…" aria-label="Tìm phiếu kho" />
+                <select id="ptSel" class="select" aria-label="Loại phiếu"><option value="ALL">Mọi loại phiếu</option><option value="IN">Nhập kho</option><option value="OUT">Xuất kho</option><option value="ADJ">Điều chỉnh</option></select>
+                <span class="grow"></span><span class="muted-xs">Mỗi phiếu gom các dòng cùng mã · xem lại, in hoặc lưu PDF để lưu trữ</span>
+              </div>
+              <div class="table-wrap"><table class="data-table" data-testid="inv.slipTable">
+                <thead><tr><th>Mã phiếu</th><th>Thời gian</th><th>Loại phiếu</th><th>Chứng từ / PO</th><th class="num">Số dòng</th><th class="num">Nhập</th><th class="num">Xuất</th><th>Người lập</th><th>Diễn giải</th><th></th></tr></thead>
+                <tbody id="slipRows"></tbody></table></div>
+              <div class="pager" data-testid="inv.pager.ppage" data-pager="ppage" data-unit="phiếu" data-note="Phiếu đã ghi sổ không sửa/xoá được"><span class="muted-xs" data-el="info"></span><div class="page-btns"></div></div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-part="footer" data-variant="staff" class="no-print"></div>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div class="toast-container" id="toastBox"></div>
+
+  <!-- ===================== TEMPLATE ===================== -->
+  <!-- Biểu tượng dùng lại trong dòng/phiếu -->
+  <template id="ico-plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></template>
+  <template id="ico-minus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg></template>
+  <template id="ico-adj"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M4 8h8M12 16h8"/></svg></template>
+  <template id="ico-print"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></template>
+
+  <template id="tpl-page-btn"><button class="page-btn"></button></template>
+  <template id="tpl-empty-row"><tr><td class="empty" data-bind-attr="colspan:span" data-bind="text"></td></tr></template>
+  <template id="tpl-dash"><span class="muted-xs">—</span></template>
+
+  <!-- Dòng tồn kho (sản phẩm) -->
+  <template id="tpl-stock-row"><tr data-bind-attr="class:cls,data-pid:pid">
+    <td style="width:34px"><button data-el="chev" data-bind-attr="class:chevCls,data-open:pid,aria-label:chevLabel,aria-expanded:open"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 6 15 12 9 18"/></svg></button></td>
+    <td class="mono" data-bind="sku"></td>
+    <td><div style="font-weight:600;line-height:1.35" data-bind="name"></div><div style="margin-top:3px"><span data-el="tag" data-bind-attr="class:tagCls" data-bind="tag"></span></div></td>
+    <td><span class="muted" data-bind="cat"></span></td>
+    <td class="num mono" data-col="cost" data-bind="cost"></td>
+    <td class="num mono" style="font-weight:700"><span data-bind="total"></span> <span class="muted-xs" style="font-weight:400" data-bind="unit"></span></td>
+    <td class="num mono muted" data-bind="min"></td>
+    <td><span data-bind-attr="class:badgeCls" data-bind="badge"></span></td>
+    <td style="white-space:nowrap" data-el="acts"><button class="btn btn-xs" data-slip="IN" data-bind-attr="data-p:pid">Nhập</button> <button class="btn btn-xs" data-slip="OUT" data-bind-attr="data-p:pid">Xuất</button></td></tr></template>
+  <!-- Dòng con: biến thể (data-kind=variant) hoặc dải độ (data-kind=tier) -->
+  <template id="tpl-stock-sub"><tr data-bind-attr="class:cls"><td></td><td class="mono muted-xs" data-bind="sku"></td>
+    <td data-bind-attr="colspan:span"><div class="cell-flex"><span data-kind="tier" class="mono" style="font-size:12.5px" data-bind="tier"></span><span data-kind="variant" class="swatch" data-bind-attr="style:swatch"></span><span data-kind="variant"><span data-bind="color"></span> · <span class="mono" data-bind="size"></span></span></div></td>
+    <td class="num mono" style="font-weight:700"><span data-bind="stock"></span> <span class="muted-xs" style="font-weight:400" data-bind="unit"></span></td><td></td>
+    <td><span class="badge badge-err" data-el="out">Hết</span></td>
+    <td style="white-space:nowrap" data-el="acts"><button class="btn btn-xs" data-slip="IN" data-bind-attr="data-p:pid,data-o:oid">Nhập</button> <button class="btn btn-xs" data-slip="OUT" data-bind-attr="data-p:pid,data-o:oid,disabled:outDis,style:outStyle">Xuất</button></td></tr></template>
+
+  <!-- Dòng sổ giao dịch -->
+  <template id="tpl-ledger-row"><tr data-bind-attr="class:cls">
+    <td class="mono muted-xs" style="white-space:nowrap" data-bind="at"></td>
+    <td><div class="slip-cell"><button class="lnk-btn" data-bind-attr="data-viewslip:slip,title:viewTitle" data-bind="slip"></button><button class="icon-btn-sm" data-bind-attr="data-printslip:slip,title:printTitle,aria-label:printTitle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button></div><button class="lnk-sub" data-bind-attr="data-slipq:slip" title="Lọc các dòng cùng phiếu" data-bind="slipCount"></button></td>
+    <td><span data-bind-attr="class:typeCls" data-bind="type"></span></td>
+    <td style="min-width:200px"><div style="font-weight:600;line-height:1.35" data-bind="name"></div><div class="mono muted-xs" data-bind="sku"></div></td>
+    <td style="min-width:200px"><span data-kind="tier" class="mono" style="font-size:12px" data-bind="tier"></span><div data-kind="variant" class="cell-flex"><span class="swatch" data-bind-attr="style:swatch"></span><span><span data-bind="color"></span> · <span class="mono" data-bind="size"></span></span></div><span data-kind="none" class="muted-xs">—</span></td>
+    <td data-bind-attr="class:deltaCls" data-bind="delta"></td>
+    <td class="num mono" data-bind="after"></td>
+    <td class="mono"><span data-el="ref" data-bind="ref"></span><span data-el="noref" class="muted-xs">—</span></td>
+    <td class="muted" style="min-width:180px" data-bind="note"></td>
+    <td class="muted-xs" data-bind="by"></td></tr></template>
+
+  <!-- Dòng danh sách phiếu -->
+  <template id="tpl-slip-row"><tr data-bind-attr="class:cls">
+    <td><button class="lnk-btn" data-bind-attr="data-viewslip:slip" title="Xem phiếu" data-bind="slip"></button></td>
+    <td class="mono muted-xs" style="white-space:nowrap" data-bind="at"></td>
+    <td><span data-bind-attr="class:typeCls" data-bind="mode"></span><div class="muted-xs" style="margin-top:3px" data-bind="type"></div></td>
+    <td class="mono"><span data-el="ref" data-bind="ref"></span><span data-el="noref" class="muted-xs">—</span></td>
+    <td class="num mono" data-bind="rows"></td>
+    <td class="num delta pos"><span data-el="in" data-bind="in"></span><span data-el="noin" class="muted-xs" style="font-weight:400">—</span></td>
+    <td class="num delta neg"><span data-el="out" data-bind="out"></span><span data-el="noout" class="muted-xs" style="font-weight:400">—</span></td>
+    <td class="muted-xs" data-bind="by"></td>
+    <td class="muted" style="min-width:180px" data-bind="note"></td>
+    <td style="white-space:nowrap"><button class="btn btn-xs" data-bind-attr="data-viewslip:slip">Xem</button> <button class="btn btn-xs" data-bind-attr="data-printslip:slip" data-testid="inv.slip.print"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>In</span></button></td></tr></template>
+
+  <!-- Xem / In phiếu đã ghi sổ -->
+  <template id="tpl-view"><div class="modal-backdrop drawer-wrap" id="viewBackdrop" role="dialog" aria-modal="true" aria-labelledby="vwTitle">
+    <div class="slip-card" data-testid="slip.view">
+      <div class="slip-head no-print"><div><div class="drawer-eyebrow" data-bind="eyebrow"></div><h2 class="drawer-title" id="vwTitle" data-bind="title"></h2></div>
+        <div class="head-actions"><button class="btn btn-primary btn-sm" id="vwPrint" data-testid="slip.print"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>In phiếu</span></button><button class="icon-close-btn" id="vwClose" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+      <div class="slip-body paper-bg">
+        <div class="guide no-print" style="margin-bottom:12px" data-el="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>Bấm <strong>In phiếu</strong> rồi chọn máy in hoặc <em>Lưu dưới dạng PDF</em> để lưu trữ. Chỉ phần giấy bên dưới được in.</div></div>
+        <article class="print-doc" data-testid="slip.doc">
+          <div class="pd-top"><div class="pd-store"><strong>Kính Mắt Minh Quang</strong><br>148 Xã Đàn, Đống Đa, Hà Nội</div>
+            <div class="pd-code">Mã phiếu: <strong class="mono" data-bind="slip"></strong><br>Ngày lập: <span class="mono" data-bind="at"></span></div></div>
+          <h2 class="pd-title" data-bind="titleUpper"></h2>
+          <div class="pd-meta">
+            <div><span>Loại / Lý do</span><b data-bind="kind"></b></div>
+            <div><span>Chứng từ / PO</span><b class="mono" data-bind="ref"></b></div>
+            <div><span>Người lập</span><b data-bind="by"></b></div>
+            <div><span>Số dòng</span><b data-bind="rows"></b></div>
+            <div class="span-all"><span>Diễn giải</span><b data-bind="note"></b></div>
+          </div>
+          <table class="pd-table"><thead><tr><th>#</th><th>Hàng hoá</th><th>Biến thể / SPH × CYL · Bên</th><th>ĐVT</th><th class="num">+/−</th><th class="num">Tồn sau</th></tr></thead>
+            <tbody data-el="rows"></tbody>
+            <tfoot><tr><td colspan="4" style="text-align:right">Tổng nhập / xuất</td><td class="num"><span class="delta pos" data-bind="in"></span> <span class="delta neg" data-bind="out"></span></td><td></td></tr>
+            <tr data-el="value"><td colspan="4" style="text-align:right">Giá trị theo giá vốn</td><td class="num" colspan="2"><span data-bind-attr="class:valCls" data-bind="val"></span></td></tr></tfoot></table>
+          <div class="pd-sign"><div><b>Người lập phiếu</b><span>(Ký, ghi rõ họ tên)</span></div><div><b>Thủ kho / KTV Lab</b><span>(Ký, ghi rõ họ tên)</span></div><div><b>Chủ cửa hàng</b><span>(Ký, ghi rõ họ tên)</span></div></div>
+          <div class="pd-note" data-bind="printed"></div>
+        </article>
+      </div>
+      <div class="slip-foot no-print"><div class="muted" style="font-size:13px">Phiếu đã ghi sổ · chỉ xem, không sửa</div>
+        <div style="display:flex;gap:8px"><button class="btn" id="vwLedger">Xem các dòng trong sổ</button><button class="btn" id="vwClose2">Đóng</button><button class="btn btn-primary" id="vwPrint2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>In / Lưu PDF</span></button></div></div>
+    </div></div></template>
+  <template id="tpl-view-row"><tr><td class="mono" data-bind="n"></td><td><strong data-bind="name"></strong><div class="mono sm" data-bind="sku"></div></td>
+    <td><span data-kind="tier" class="mono" data-bind="tier"></span><span data-kind="variant"><span data-bind="color"></span> · <span class="mono" data-bind="size"></span><div class="mono sm" data-bind="osku"></div></span><span data-kind="none">—</span></td>
+    <td data-bind="unit"></td><td data-bind-attr="class:deltaCls" data-bind="delta"></td><td class="num mono" data-bind="after"></td></tr></template>
+
+  <!-- Lập phiếu: khung hộp thoại -->
+  <template id="tpl-slip"><div class="modal-backdrop drawer-wrap" id="slipBackdrop" role="dialog" aria-modal="true" aria-labelledby="slipTitle">
+    <div class="slip-card" data-testid="slip.dialog">
+      <div class="slip-head"><div><div class="drawer-eyebrow">SỔ GIAO DỊCH KHO · PHIẾU MỚI</div><h2 class="drawer-title" id="slipTitle">Lập phiếu Nhập / Xuất / Điều chỉnh kho</h2></div>
+        <button class="icon-close-btn" id="slipClose" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="slip-body">
+        <div class="slip-grid">
+          <div class="field"><label>Loại phiếu</label>
+            <div class="seg mode" role="tablist"><button type="button" data-mode="IN" data-testid="slip.mode.IN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Nhập kho</button><button type="button" data-mode="OUT" data-testid="slip.mode.OUT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>Xuất kho</button><button type="button" data-mode="ADJ" data-testid="slip.mode.ADJ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M4 8h8M12 16h8"/></svg>Điều chỉnh</button></div></div>
+          <div class="field"><label for="reasonSel">Lý do</label><select id="reasonSel" class="select" data-testid="slip.reason"></select></div>
+          <div class="field"><label for="refInp" data-bind="refLabel"></label><input id="refInp" class="input mono" data-bind-attr="placeholder:refPh" data-testid="slip.ref" /><div class="hint" data-bind="refHint"></div></div>
+          <div class="field span-all"><label for="noteInp">Diễn giải <span data-el="noteReq"><span style="color:var(--err-text)">*</span> <span class="muted-xs" style="font-weight:400">(bắt buộc với phiếu điều chỉnh)</span></span><span data-el="noteOpt" class="muted-xs" style="font-weight:400">(không bắt buộc)</span></label>
+            <input id="noteInp" class="input" data-bind-attr="placeholder:notePh" data-testid="slip.note" /></div>
+        </div>
+        <div class="guide" style="margin:14px 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div data-guide="IN">Chọn hàng, <strong>chọn đúng biến thể nếu có</strong> rồi nhập số lượng nhận thực tế. Tồn của từng biến thể được cộng riêng.</div>
+          <div data-guide="OUT">Không xuất quá <strong>tồn hiện tại của đúng biến thể</strong>. Hệ thống báo ngay trên dòng nếu vượt tồn.</div>
+          <div data-guide="ADJ">Dùng khi tồn sổ sách lệch thực tế. <strong>Bắt buộc ghi diễn giải</strong> để chủ cửa hàng đối chiếu. Chọn <em>Kiểm kê</em> để nhập số đếm thực tế, hệ thống tự tính chênh lệch.</div></div>
+        <div class="lines" id="linesBox" data-testid="slip.lines"></div>
+        <div id="issueBox" style="margin-top:12px"></div>
+      </div>
+      <div class="slip-foot">
+        <div id="slipSummary" class="muted" style="font-size:13px"></div>
+        <div style="display:flex;gap:8px"><button class="btn" id="slipCancel">Hủy phiếu</button><button class="btn btn-primary" id="slipReview" data-testid="slip.review">Kiểm tra &amp; xem lại phiếu</button></div>
+      </div>
+    </div></div></template>
+
+  <!-- Lập phiếu: tiêu đề bảng dòng, một dòng, chân bảng -->
+  <template id="tpl-lines-head"><div class="ln-head"><span>#</span><span>Hàng hoá</span><span>Biến thể</span><span style="text-align:right">Tồn hiện tại</span><span style="text-align:right" data-bind="qLabel"></span><span style="text-align:right">Tồn sau phiếu</span><span></span></div></template>
+  <template id="tpl-line"><div data-bind-attr="class:lnCls,data-ln:id">
+    <div class="ln-row"><span class="idx" data-bind="n"></span>
+      <div><button type="button" data-bind-attr="class:prodCls,data-pickprod:id,data-testid:prodTid"><span class="t" data-kind="prod"><strong data-bind="name"></strong><br><span class="mono muted-xs" data-bind="sku"></span></span><span class="t ph" data-kind="noprod">Chọn hàng hoá / vật tư…</span><span class="muted-xs">▾</span></button></div>
+      <div data-el="opt">
+        <button type="button" class="pick-btn off" disabled data-opt="none"><span class="t ph">Chọn hàng hoá trước</span></button>
+        <div class="muted-xs" style="padding:0 4px" data-opt="plain">Không có biến thể</div>
+        <button type="button" class="pick-btn off" disabled data-opt="tier-empty"><span class="t ph">Chưa có dải độ</span></button>
+        <button type="button" data-opt="pick" data-bind-attr="class:optCls,data-pickopt:id,data-testid:optTid"><span class="t"><span data-kind="tier" class="mono" style="font-size:12px" data-bind="tier"></span><span data-kind="variant" class="cell-flex"><span class="swatch" data-bind-attr="style:swatch"></span><span data-bind="color"></span> · <span class="mono" data-bind="size"></span></span><span data-kind="choose" data-bind="choose"></span></span><span style="font-size:11px">▾</span></button>
+      </div>
+      <div class="n" data-bind-attr="data-cur:id"><span class="muted-xs" data-el="nocur">—</span><span data-el="cur"><b data-bind="cur"></b> <span class="muted-xs" data-bind="unit"></span></span></div>
+      <div><div class="qty-wrap"><div class="sign" data-el="sign"><button type="button" data-v="1" data-bind-attr="class:plusCls,data-sign:id" aria-label="Tăng">+</button><button type="button" data-v="-1" data-bind-attr="class:minusCls,data-sign:id" aria-label="Giảm">−</button></div><input inputmode="numeric" placeholder="0" data-bind-attr="class:qtyCls,data-qty:id,aria-label:qtyLabel,disabled:qtyDis,data-testid:qtyTid" /></div></div>
+      <div class="n" data-bind-attr="data-after:id"></div>
+      <button type="button" class="icon-close-btn" title="Xoá dòng" data-bind-attr="data-del:id,aria-label:delLabel,disabled:delDis,style:delStyle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ln-msg" data-bind-attr="data-msg:id"></div>
+  </div></template>
+  <template id="tpl-lines-foot"><div class="lines-foot"><button class="btn btn-sm" id="addLine" data-testid="slip.addLine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Thêm dòng hàng</button><span class="muted-xs" style="align-self:center">Mỗi biến thể là một dòng riêng.</span></div></template>
+
+  <!-- Ô "Tồn sau phiếu" -->
+  <template id="tpl-after-ok"><b data-bind-attr="class:cls" data-bind="after"></b> <span class="muted-xs" data-bind="unit"></span><div data-bind-attr="class:cls" style="font-size:11px" data-bind="delta"></div></template>
+  <template id="tpl-after-over"><b class="delta neg" data-bind="after"></b></template>
+
+  <!-- Thông báo dưới từng dòng (chọn đúng một biến thể theo data-msg-kind) -->
+  <template id="tpl-line-msg">
+    <span class="m warn" data-msg-kind="pick-tier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><strong>Chọn dải độ SPH/CYL</strong> của tròng này — tồn được theo dõi riêng từng dải.</span></span>
+    <span class="m warn" data-msg-kind="pick-variant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><strong>Chọn màu / size</strong> của gọng này — tồn được theo dõi riêng từng biến thể.</span></span>
+    <span class="m err" data-msg-kind="setup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Tròng này <strong>chưa khai báo dải độ</strong>, nên chưa nhập kho được. Mở <em>Sản phẩm</em> để thêm dải độ (hoặc nhập tồn đầu kỳ ở đó), rồi quay lại.</span></span>
+    <span class="m err" data-msg-kind="empty-stock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Biến thể này đang <strong data-bind="zero"></strong> — không có gì để xuất. Chọn biến thể khác hoặc đổi sang phiếu Nhập.</span>
+    <span class="m warn" data-msg-kind="qty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span data-bind="text"></span></span>
+    <span class="m err" data-msg-kind="qtybad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span data-bind="text"></span></span>
+    <span class="m err" data-msg-kind="dup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Biến thể này đã có ở dòng khác trong phiếu — gộp số lượng vào một dòng.</span>
+    <span class="m err" data-msg-kind="over"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Kho chỉ còn <strong data-bind="left"></strong> — <span data-bind="cannot"></span></span></span>
+    <button class="lnk" data-msg-kind="over" data-el="fixmax" data-bind-attr="data-fixmax:id" data-bind="fix"></button>
+    <span class="m warn" data-msg-kind="zero"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Số đếm trùng với tồn hiện tại — không cần điều chỉnh, có thể bỏ dòng này.</span>
+    <span class="m warn" data-msg-kind="ok-empty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Sau phiếu này biến thể sẽ <strong>hết hàng</strong>.</span>
+  </template>
+
+  <!-- Tổng kết ở chân hộp thoại và hộp lỗi -->
+  <template id="tpl-slip-summary"><strong data-bind="lines"></strong><span data-bind="valid"></span><span data-el="in"> · <span class="delta pos" data-bind="in"></span></span><span data-el="out"> · <span class="delta neg" data-bind="out"></span></span></template>
+  <template id="tpl-issues"><div class="guide err"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong data-bind="title"></strong><ul style="margin:4px 0 0;padding-left:18px"></ul></div></div></template>
+  <template id="tpl-issue">
+    <li data-issue="note">Điền <em>Diễn giải</em> cho phiếu điều chỉnh.</li>
+    <li data-issue="note2">Ghi <em>Diễn giải</em> nguyên nhân hao hụt / hỏng.</li>
+    <li data-issue="line" data-bind="text"></li>
+  </template>
+
+  <!-- Bộ chọn hàng hoá -->
+  <template id="tpl-picker-product"><div class="picker" data-testid="slip.picker.product"><div class="picker-head"><span data-bind="title"></span><button type="button" class="lnk" data-pkclose>Đóng</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="pkQ" class="input" style="flex:1;min-width:200px" placeholder="Tìm theo tên hoặc SKU…" aria-label="Tìm hàng hoá" />
+    <div class="pill-group"><button type="button" class="pill" data-pkcat="ALL">Tất cả</button><button type="button" class="pill" data-pkcat="FRAME">Gọng</button><button type="button" class="pill" data-pkcat="SUNGLASSES">Kính mát</button><button type="button" class="pill" data-pkcat="OTHER">Phụ kiện &amp; vật tư</button></div></div>
+    <div class="prod-list" id="pkList"></div></div></template>
+  <template id="tpl-picker-item"><button type="button" class="prod-item" data-bind-attr="data-pkprod:pid"><div><div class="nm" data-bind="name"></div><div class="sk" data-bind="sk"></div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex:none"><span data-el="tag" data-bind-attr="class:tagCls" data-bind="tag"></span><span class="mono" style="font-weight:700;font-size:12.5px" data-bind="total"></span></div></button></template>
+  <template id="tpl-picker-none"><div class="empty">Không tìm thấy hàng hoá.</div></template>
+
+  <!-- Bộ chọn biến thể -->
+  <template id="tpl-picker-option"><div class="picker" data-testid="slip.picker.option"><div class="picker-head"><span><span data-bind="title"></span> — <span style="font-weight:600" data-bind="name"></span></span><span><button type="button" class="lnk" data-pkback>← Đổi hàng hoá</button> &nbsp; <button type="button" class="lnk" data-pkclose>Đóng</button></span></div>
+    <div class="muted-xs" style="margin-bottom:8px" data-kind="tier">Mỗi dải gồm khoảng SPH (cận/viễn) × CYL (loạn). Số trên thẻ là <strong>tồn hiện tại của dải đó</strong>. Nhập độ khách để hệ thống gợi ý đúng dải.</div>
+    <div class="muted-xs" style="margin-bottom:8px" data-kind="variant">Số trên thẻ là <strong>tồn hiện tại của biến thể đó</strong>.</div>
+    <div class="finder" data-kind="tier"><div class="field"><label for="fSph">SPH khách (độ cầu)</label><input id="fSph" class="input sm mono" placeholder="VD: -3.50" inputmode="decimal" /></div>
+      <div class="field"><label for="fCyl">CYL khách (loạn)</label><input id="fCyl" class="input sm mono" placeholder="VD: -0.75 hoặc 0" inputmode="decimal" /></div>
+      <div class="res" id="fRes"></div></div>
+    <div class="opt-grid" role="listbox"></div></div></template>
+  <template id="tpl-opt-card"><button type="button" role="option" class="opt-card" data-bind-attr="data-pkopt:oid,disabled:dis">
+    <div class="r1"><span class="cell-flex"><span data-kind="tier" class="mono" data-bind="sph"></span><span data-kind="variant" class="swatch" data-bind-attr="style:swatch"></span><span data-kind="variant" data-bind="color"></span></span><span class="stk" data-bind-attr="style:stkStyle" data-bind="stk"></span></div>
+    <div class="r2" data-bind="r2"></div>
+    <div class="muted-xs" data-el="used">Đã có trong phiếu</div><div data-el="out"><span class="badge badge-err" style="font-size:10.5px">Hết hàng</span></div></button></template>
+  <template id="tpl-finder-res">
+    <span class="muted-xs" data-res="empty">Nhập SPH để tìm dải phù hợp (CYL bỏ trống = 0).</span>
+    <span style="color:var(--warn-text)" data-res="sign">Dải độ tròng trong kho dùng quy ước cận (−) và loạn (−). Kiểm tra lại dấu.</span>
+    <span style="color:var(--err-text)" data-res="miss" data-bind="miss"></span>
+    <span style="color:var(--ok-text)" data-res="hit"><strong>Gợi ý:</strong> <span data-bind="hit"></span></span>
+  </template>
+
+  <!-- Xác nhận trước khi ghi sổ -->
+  <template id="tpl-confirm"><div class="modal-backdrop drawer-wrap" role="dialog" aria-modal="true" aria-labelledby="cfTitle"><div class="slip-card" data-testid="slip.confirm">
+    <div class="slip-head"><div><div class="drawer-eyebrow">XÁC NHẬN TRƯỚC KHI GHI SỔ</div><h2 class="drawer-title" id="cfTitle" data-bind="title"></h2></div><button class="icon-close-btn" id="cfClose" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="slip-body">
+      <div class="confirm-sum">
+        <div class="c"><div class="k">Loại · Lý do</div><div class="v" style="font-size:13.5px" data-bind="kind"></div></div>
+        <div class="c"><div class="k">Chứng từ / PO</div><div class="v mono" style="font-size:13.5px" data-bind="ref"></div></div>
+        <div class="c"><div class="k">Tổng nhập / xuất</div><div class="v"><span class="delta pos" data-el="in" data-bind="in"></span> <span class="delta neg" data-el="out" data-bind="out"></span></div></div>
+        <div class="c"><div class="k" data-bind="lastK"></div><div class="v"><span data-el="val" data-bind-attr="class:valCls" data-bind="val"></span><span data-el="count" data-bind="count"></span></div></div>
+      </div>
+      <div class="muted" style="margin-bottom:12px;font-size:13px" data-el="note"><strong>Diễn giải:</strong> <span data-bind="note"></span></div>
+      <div class="table-wrap" style="border:1px solid var(--border-subtle);border-radius:10px"><table class="data-table">
+        <thead><tr><th>#</th><th>Hàng hoá</th><th>Biến thể</th><th class="num">Tồn trước</th><th class="num">+/−</th><th class="num">Tồn sau</th></tr></thead>
+        <tbody data-el="rows"></tbody></table></div>
+      <div class="guide warn" style="margin-top:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>Sau khi ghi, các dòng <strong>không sửa hoặc xoá được</strong>. Nếu nhập nhầm, lập phiếu Điều chỉnh mới để đưa tồn về đúng.</div></div>
+      <div style="margin-top:12px" data-el="ack"><label class="chk"><input type="checkbox" id="ackChk" /><span data-bind="ack"></span></label></div>
+    </div>
+    <div class="slip-foot"><div class="muted" style="font-size:13px"><span data-bind="rowsBy"></span><strong data-bind="who"></strong><span data-bind="when"></span></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="cfBack">← Quay lại sửa</button><button class="btn btn-primary" id="cfOk" data-testid="slip.commit">Xác nhận ghi sổ</button></div></div>
+  </div></div></template>
+  <template id="tpl-confirm-row"><tr><td class="mono muted-xs" data-bind="n"></td><td><strong data-bind="name"></strong><div class="mono muted-xs" data-bind="sku"></div></td>
+    <td><span data-kind="tier" class="mono" style="font-size:12px" data-bind="tier"></span><span data-kind="variant" class="cell-flex"><span class="swatch" data-bind-attr="style:swatch"></span><span data-bind="color"></span> · <span class="mono" data-bind="size"></span></span><span data-kind="none" class="muted-xs">—</span></td>
+    <td class="num mono" data-bind="cur"></td><td data-bind-attr="class:deltaCls"><span data-bind="delta"></span> <span class="muted-xs" style="font-weight:400" data-bind="unit"></span></td><td class="num mono" style="font-weight:700"><span data-bind="after"></span><span data-el="empty"> <span class="badge badge-warn">hết</span></span></td></tr></template>
+
+</body>
+</html>
