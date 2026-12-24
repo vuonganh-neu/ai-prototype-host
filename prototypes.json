@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:03:42+07:00",
+  "updated_at": "2026-12-24T09:39:25+07:00",
   "projects": [
     {
       "slug": "editor-platform",
@@ -869,6 +869,21 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v5-tablet-slip",
+              "created_at": "2026-12-24T09:24:07+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Giữ dòng hàng trong khung phiếu kho khi nhập số lượng ở iPad 768 px.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
@@ -1628,6 +1643,21 @@
                   "core"
                 ],
                 "open": 1
+              }
+            },
+            {
+              "version": "v2-filter-layout",
+              "created_at": "2026-12-24T09:24:07+07:00",
+              "phase": "P06",
+              "stage": "phase",
+              "notes": "Xếp lại bộ lọc, để trang cuộn qua bảng phân trang và chuyển toa viễn mẫu lên thanh demo.",
+              "rev": 1,
+              "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
               }
             }
           ]

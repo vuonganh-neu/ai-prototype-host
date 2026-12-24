@@ -93,6 +93,28 @@
         "result": "Chốt phiên bản hiện tại cho P06 theo xác nhận của chủ dự án.",
         "ui_hash": "f1072efce543431e"
       }
+    },
+    {
+      "version": "v2-filter-layout",
+      "created_at": "2026-12-24T09:24:07+07:00",
+      "phase": "P06",
+      "stage": "phase",
+      "notes": "Xếp lại bộ lọc, để trang cuộn qua bảng phân trang và chuyển toa viễn mẫu lên thanh demo.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "required",
+      "behavior_required": true,
+      "layout_hash": "d2ead797e0d5582f",
+      "behavior_hash": "d92a39f28cffefb7256b81328bdb8438e3a82c0b5eaa3cd503d7fcf708ea17d6",
+      "sealed_at": "2026-12-24T09:38:08+07:00",
+      "sealed_by": "Chủ dự án",
+      "human_approval": {
+        "by": "Chủ dự án",
+        "at": "2026-12-24T09:38:08+07:00",
+        "rev": 1,
+        "result": "Chốt bản v2-filter-layout cho P06 theo xác nhận của chủ dự án.",
+        "ui_hash": "6bbf0c89cd835cf3"
+      }
     }
   ]
 }
