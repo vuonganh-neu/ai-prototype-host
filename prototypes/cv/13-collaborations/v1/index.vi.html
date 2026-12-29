@@ -1,0 +1,74 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hợp tác & liên kết · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+
+  <link rel="stylesheet" href="./styles.css">
+
+<script src="../../00-layout/v1/components/locale.js" defer></script>
+<script src="../../00-layout/v1/components/conversation.js" defer></script>
+<script src="../../00-layout/v1/components/ops.js" defer></script>
+<script src="./app.js" defer></script>
+</head><body data-surface="owner" data-screen="13-collaborations">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../06-owner-workspace/v1/index.vi.html"><span class="logo-mark" aria-hidden="true">VA</span>Quản trị CV</a><div class="header-actions"><nav class="language-switch" aria-label="Ngôn ngữ CV"><a href="./index.html" hreflang="en" lang="en">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi" aria-current="true">VI</a></nav><a class="account-button" href="../../16-admin-login/v1/index.vi.html">Đăng nhập quản trị</a></div></div></header>
+<nav class="ops-rail" aria-label="Điều hướng quản trị">
+<div class="rail-group">Vận hành</div>
+<a href="../../06-owner-workspace/v1/index.vi.html#inbox" data-menu-screen="06-owner-workspace">Hộp thư</a>
+<a href="../../08-job-pipeline/v1/index.vi.html" data-menu-screen="08-job-pipeline">Yêu cầu tuyển dụng</a>
+<a href="../../13-collaborations/v1/index.vi.html" data-menu-screen="13-collaborations" aria-current="page">Hợp tác &amp; liên kết</a>
+<a href="../../11-contacts/v1/index.vi.html" data-menu-screen="11-contacts">Thông tin liên hệ</a>
+<div class="rail-group">Nội dung</div>
+<a href="../../10-admin-posts/v1/index.vi.html" data-menu-screen="10-admin-posts">Bài viết</a>
+<a href="../../12-assistant-sources/v1/index.vi.html" data-menu-screen="12-assistant-sources">Nguồn trợ lý</a>
+<a href="../../14-admin-profile/v1/index.vi.html#cv-admin" data-menu-screen="14-admin-profile">Thông tin CV</a>
+<a href="../../14-admin-profile/v1/index.vi.html#project-admin">Dự án tham gia</a>
+<div class="rail-group">Hệ thống</div>
+<a href="../../09-settings/v1/index.vi.html" data-menu-screen="09-settings">Cài đặt</a>
+<a href="../../01-profile/v1/index.vi.html" data-menu-screen="01-profile">Hồ sơ công khai ↗</a>
+</nav>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<header class="wrap page-intro"><h1 tabindex="-1">Hợp tác & liên kết</h1><p>Theo dõi đề nghị từ khi tiếp nhận đến khi chốt phản hồi.</p></header>
+<div class="wrap op-page"><div class="op-toolbar">
+<div class="field"><label for="partner-search">Tìm đối tác hoặc đề nghị</label><input id="partner-search" type="search" ></div>
+<div class="field"><label for="partner-filter">Trạng thái</label><select id="partner-filter"><option value="">Tất cả</option><option value="new">Mới</option><option value="review">Xem xét</option><option value="discovery">Trao đổi phạm vi</option><option value="approval">Chờ duyệt phản hồi</option><option value="done">Hoàn tất</option><option value="closed">Đã đóng</option></select></div>
+<button class="button secondary" type="button" id="partner-view" aria-pressed="false">Xem bảng tiến độ</button></div>
+<div id="partner-table"><div class="op-panel op-table-box"><table class="op-table" aria-label="Đề nghị"><thead><tr><th scope="col">Đề nghị</th><th scope="col">Trạng thái</th><th scope="col">Ưu tiên</th><th scope="col">Hạn xử lý</th><th scope="col">Việc tiếp theo</th></tr></thead><tbody id="partner-list"></tbody></table></div><template id="partner-list-row"><tr><td><button data-open type="button"></button><small data-org></small></td><td><span class="op-chip" data-state></span></td><td><span data-priority></span></td><td><span data-due></span></td><td><span data-next></span></td></tr></template></div><div class="op-board" id="partner-board" hidden></div><p id="partner-count" role="status"></p>
+<details class="op-panel op-panel-body workspace-section"><summary>Quy trình n8n</summary><ol>
+<li>Nhận yêu cầu từ hội thoại, phân loại và kiểm trùng.</li>
+<li>Giao việc, xác nhận phạm vi và chuẩn bị nội dung trả lời.</li>
+<li>Chủ hồ sơ duyệt trước khi phản hồi ra ngoài.</li></ol></details>
+<dialog class="side-drawer" id="partner-drawer" aria-labelledby="partner-drawer-title"><header class="drawer-head"><div><p class="eyebrow">Đề nghị hợp tác</p><h2 id="partner-drawer-title" data-title></h2></div><form method="dialog"><button class="button secondary" autofocus>Đóng</button></form></header><div class="drawer-body"><p id="partner-description"></p><dl class="op-detail-list"><dt>Nguồn</dt><dd id="partner-source"></dd><dt>Tiến độ</dt><dd id="partner-progress"></dd></dl>
+<form id="partner-edit" class="form-grid">
+<div class="field"><label for="partner-stage">Cập nhật trạng thái</label><select id="partner-stage"><option value="new">Mới</option><option value="review">Xem xét</option><option value="discovery">Trao đổi phạm vi</option><option value="approval">Chờ duyệt phản hồi</option><option value="done">Hoàn tất</option><option value="closed">Đã đóng</option></select></div>
+<div class="field"><label for="partner-priority">Ưu tiên</label><select id="partner-priority"><option value="normal">Thường</option><option value="high">Cao</option></select></div>
+<div class="field"><label for="partner-due">Hạn xử lý</label><input id="partner-due" type="date" ></div>
+<div class="field form-span"><label for="partner-next">Việc tiếp theo</label><input id="partner-next" type="text" maxlength="150"></div>
+<div class="actions form-span"><button class="button" type="submit">Lưu thay đổi</button></div></form>
+<p id="partner-feedback" role="status"></p><a id="partner-inbox" href="../../06-owner-workspace/v1/index.vi.html#inbox">Mở hội thoại liên quan</a>
+<h3>Hoạt động</h3><ol id="partner-history" class="op-history"></ol></div><form class="drawer-foot" method="dialog"><button class="button secondary">Đóng</button></form></dialog>
+</div>
+<template id="op-column"><section><h2></h2><div></div></section></template>
+<template id="op-task"><button type="button"><strong></strong><small></small></button></template>
+</main>
+<!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">Khu vận hành · bản thiết kế</div></footer>
+<!-- /shell:footer -->
+</body></html>
