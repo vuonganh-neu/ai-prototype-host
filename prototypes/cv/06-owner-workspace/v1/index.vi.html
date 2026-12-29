@@ -1,0 +1,75 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khu vận hành · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+
+  <link rel="stylesheet" href="./styles.css">
+
+<script src="../../00-layout/v1/components/locale.js" defer></script>
+<script src="../../00-layout/v1/mockup.js" defer></script>
+<script src="../../00-layout/v1/components/conversation.js" defer></script>
+<script src="../../00-layout/v1/components/ops.js" defer></script>
+<script src="./app.js" defer></script>
+</head><body data-surface="owner" data-screen="06-owner-workspace">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../06-owner-workspace/v1/index.vi.html"><span class="logo-mark" aria-hidden="true">VA</span>Quản trị CV</a><div class="header-actions"><nav class="language-switch" aria-label="Ngôn ngữ CV"><a href="./index.html" hreflang="en" lang="en">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi" aria-current="true">VI</a></nav><a class="account-button" href="../../16-admin-login/v1/index.vi.html">Đăng nhập quản trị</a></div></div></header>
+<nav class="ops-rail" aria-label="Điều hướng quản trị">
+<div class="rail-group">Vận hành</div>
+<a href="../../06-owner-workspace/v1/index.vi.html#inbox" data-menu-screen="06-owner-workspace" aria-current="page">Hộp thư</a>
+<a href="../../08-job-pipeline/v1/index.vi.html" data-menu-screen="08-job-pipeline">Yêu cầu tuyển dụng</a>
+<a href="../../13-collaborations/v1/index.vi.html" data-menu-screen="13-collaborations">Hợp tác &amp; liên kết</a>
+<a href="../../11-contacts/v1/index.vi.html" data-menu-screen="11-contacts">Thông tin liên hệ</a>
+<div class="rail-group">Nội dung</div>
+<a href="../../10-admin-posts/v1/index.vi.html" data-menu-screen="10-admin-posts">Bài viết</a>
+<a href="../../12-assistant-sources/v1/index.vi.html" data-menu-screen="12-assistant-sources">Nguồn trợ lý</a>
+<a href="../../14-admin-profile/v1/index.vi.html#cv-admin" data-menu-screen="14-admin-profile">Thông tin CV</a>
+<a href="../../14-admin-profile/v1/index.vi.html#project-admin">Dự án tham gia</a>
+<div class="rail-group">Hệ thống</div>
+<a href="../../09-settings/v1/index.vi.html" data-menu-screen="09-settings">Cài đặt</a>
+<a href="../../01-profile/v1/index.vi.html" data-menu-screen="01-profile">Hồ sơ công khai ↗</a>
+</nav>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<header class="wrap page-intro"><h1 tabindex="-1">Hộp thư</h1><p>Email tuyển dụng và hội thoại từ website, xem theo từng luồng trao đổi.</p></header>
+<div class="wrap op-page" id="inbox">
+<div class="op-toolbar">
+<div class="field"><label for="inbox-search">Tìm người gửi, tiêu đề hoặc nội dung</label><input id="inbox-search" type="search" ></div>
+<div class="field"><label for="inbox-channel">Kênh</label><select id="inbox-channel"><option value="">Mọi kênh</option><option value="email">Email</option><option value="chat">Chat website</option></select></div>
+<div class="field"><label for="inbox-filter">Trạng thái</label><select id="inbox-filter"><option value="">Tất cả</option><option value="open">Đang mở</option><option value="waiting">Chờ phản hồi</option><option value="closed">Đã xử lý</option><option value="unread">Chưa đọc</option></select></div>
+</div>
+<div class="inbox-workspace">
+<aside class="op-panel" aria-label="Danh sách trao đổi"><div class="op-panel-body"><h2>Trao đổi</h2><p id="inbox-count" role="status"></p></div><ul id="inbox-list" class="inbox-list"></ul></aside>
+<section class="op-panel" id="inbox-thread" hidden aria-labelledby="inbox-subject"><header class="inbox-head"><span class="op-chip" id="inbox-badge"></span><h2 id="inbox-subject" tabindex="-1"></h2><p id="inbox-sender"></p></header>
+<ol id="inbox-transcript" class="inbox-transcript" aria-label="Lịch sử trao đổi"></ol>
+<div class="op-panel-body"><form id="inbox-reply">
+<div class="field"><label for="reply-mode">Loại phản hồi</label><select id="reply-mode"><option value="reply">Trả lời mẫu</option><option value="note">Ghi chú nội bộ</option></select></div>
+<div class="field"><label for="reply-body">Nội dung</label><textarea id="reply-body" rows="3" maxlength="1200" required></textarea></div>
+<div class="actions"><button type="submit" class="button">Lưu phản hồi</button></div></form>
+<p id="inbox-feedback" role="status"></p></div></section>
+<aside class="op-panel op-panel-body" id="inbox-context" hidden><h2>Thông tin trao đổi</h2>
+<dl class="op-detail-list"><dt>Người liên hệ</dt><dd id="context-name"></dd><dt>Email</dt><dd id="context-email"></dd><dt>Liên kết nghiệp vụ</dt><dd><a id="inbox-linked" data-jobs="../../08-job-pipeline/v1/index.vi.html" data-partners="../../13-collaborations/v1/index.vi.html"></a></dd></dl>
+<div class="field"><label for="inbox-stage">Cập nhật trạng thái</label><select id="inbox-stage"><option value="open">Đang mở</option><option value="waiting">Chờ phản hồi</option><option value="closed">Đã xử lý</option></select></div>
+</aside></div></div>
+<template id="inbox-item"><li><button type="button"><strong></strong><small data-subject></small><small data-meta></small></button></li></template>
+<template id="inbox-message"><li><strong></strong> <small></small><p></p></li></template>
+</main>
+<!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">Khu vận hành · bản thiết kế</div></footer>
+<!-- /shell:footer -->
+</body></html>
