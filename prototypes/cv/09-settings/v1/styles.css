@@ -1,0 +1,22 @@
+.settings-grid {display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.25rem; align-items: start}
+.settings-card {background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: clamp(1rem, 3vw, 1.65rem)}
+.settings-card h2, .settings-card h3 {margin-top: 0}
+.settings-card .field + .field {margin-top: 1rem}
+.settings-card .actions {margin-top: 1.3rem}
+.settings-card .status:empty {display: none}
+.brand-preview {display: flex; align-items: center; gap: .75rem; padding: 1rem; border-radius: 10px; background: #142b59; color: white; overflow-wrap: anywhere}
+.brand-preview img {flex: 0 0 32px; width: 32px; height: 32px; border-radius: 7px}
+.brand-preview strong {font-size: 1.1rem}
+.color-list {list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; padding: 0}
+.color-list li {display: flex; align-items: center; gap: .5rem}
+.swatch {display: inline-block; width: 1.2rem; height: 1.2rem; border: 1px solid #13254a44; border-radius: .3rem}
+.swatch.blue {background: #142b59}
+.swatch.gold {background: #f5c74a}
+.checklist {list-style: none; padding: 0}
+.checklist li {padding: .8rem 0; border-top: 1px solid var(--border-subtle)}
+.checklist li p {margin: .3rem 0 0}
+.checklist-mark {display: inline-block; margin-left: .4rem; padding: .18rem .5rem; background: var(--accent-subtle); color: var(--text-primary); border-radius: 4px; font-size: .8rem}
+#profile-completion {margin-block: 1.25rem 2rem}
+@media (max-width: 900px) {.settings-grid {grid-template-columns: 1fr}}
+
+.brand-preview[data-theme=paper] {background: #fff3cb; color: #142b59; border: 1px solid #e0c56f}

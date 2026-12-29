@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "public_links",
+      "status": "needs_input",
+      "label": {
+        "vi": "Liên kết nghề nghiệp",
+        "en": "Professional links"
+      },
+      "prompt": {
+        "vi": "LinkedIn, GitHub hoặc portfolio được phép công khai.",
+        "en": "LinkedIn, GitHub or a portfolio link approved for public use."
+      },
+      "value": null,
+      "approvedForPublic": false
+    },
+    {
+      "id": "contact_channel",
+      "status": "needs_input",
+      "label": {
+        "vi": "Kênh liên hệ công việc",
+        "en": "Professional contact channel"
+      },
+      "prompt": {
+        "vi": "Chọn kênh muốn hiển thị cho nhà tuyển dụng.",
+        "en": "Choose which channel recruiters can use to reach you."
+      },
+      "value": null,
+      "approvedForPublic": false
+    },
+    {
+      "id": "project_evidence",
+      "status": "needs_input",
+      "label": {
+        "vi": "Minh chứng dự án",
+        "en": "Project evidence"
+      },
+      "prompt": {
+        "vi": "Cho từng dự án tiêu biểu, bổ sung vai trò cá nhân, phần đã bàn giao và liên kết demo hoặc ảnh đã duyệt nếu có.",
+        "en": "For each featured project, add your role, what you shipped and any approved demo or screenshots."
+      },
+      "value": null,
+      "approvedForPublic": false
+    },
+    {
+      "id": "project_metrics",
+      "status": "needs_input",
+      "label": {
+        "vi": "Số liệu kết quả",
+        "en": "Outcome metrics"
+      },
+      "prompt": {
+        "vi": "Bổ sung mốc trước/sau, cách đo và nguồn xác minh cho kết quả muốn công bố.",
+        "en": "Add a before-and-after baseline, a measurement method and a source for each outcome you want to publish."
+      },
+      "value": null,
+      "approvedForPublic": false
+    },
+    {
+      "id": "certifications",
+      "status": "needs_input",
+      "label": {
+        "vi": "Chứng chỉ hoặc khóa học",
+        "en": "Certifications or training"
+      },
+      "prompt": {
+        "vi": "Nếu có, bổ sung tên, đơn vị cấp, năm và URL xác minh.",
+        "en": "Where applicable, add the title, issuer, year and verification URL."
+      },
+      "value": null,
+      "approvedForPublic": false
+    }
+  ]
+}

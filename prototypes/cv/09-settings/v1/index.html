@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site settings · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+
+  <link rel="stylesheet" href="./styles.css">
+
+<script src="../../00-layout/v1/components/admin-config.js" defer></script>
+</head><body data-surface="owner" data-screen="09-settings">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../06-owner-workspace/v1/index.html"><span class="logo-mark" aria-hidden="true">VA</span>CV admin</a><div class="header-actions"><nav class="language-switch" aria-label="CV language"><a href="./index.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi">VI</a></nav><a class="account-button" href="../../16-admin-login/v1/index.html">Admin sign-in</a></div></div></header>
+<nav class="ops-rail" aria-label="Admin navigation">
+<div class="rail-group">Operations</div>
+<a href="../../06-owner-workspace/v1/index.html#inbox" data-menu-screen="06-owner-workspace">Inbox</a>
+<a href="../../08-job-pipeline/v1/index.html" data-menu-screen="08-job-pipeline">Recruiting requests</a>
+<a href="../../13-collaborations/v1/index.html" data-menu-screen="13-collaborations">Partnerships</a>
+<a href="../../11-contacts/v1/index.html" data-menu-screen="11-contacts">Contact details</a>
+<div class="rail-group">Content</div>
+<a href="../../10-admin-posts/v1/index.html" data-menu-screen="10-admin-posts">Articles</a>
+<a href="../../12-assistant-sources/v1/index.html" data-menu-screen="12-assistant-sources">Assistant sources</a>
+<a href="../../14-admin-profile/v1/index.html#cv-admin" data-menu-screen="14-admin-profile">CV information</a>
+<a href="../../14-admin-profile/v1/index.html#project-admin">Projects</a>
+<div class="rail-group">System</div>
+<a href="../../09-settings/v1/index.html" data-menu-screen="09-settings" aria-current="page">Settings</a>
+<a href="../../01-profile/v1/index.html" data-menu-screen="01-profile">Public profile ↗</a>
+</nav>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<header class="wrap page-intro"><h1>Site settings</h1><p>Manage theme, model, bots and the report schedule.</p></header><div class="wrap workspace-section">
+<form data-demo-config="website">
+<div class="workspace-grid"><section class="workspace-card"><h2>Theme and LLM</h2><div class="field"><label for="siteName">Display name</label><input id="siteName" name="siteName" type="text" maxlength="64" value="Vu Vuong Anh" required></div><div class="field"><label for="theme">Theme</label><select id="theme" name="theme"><option value="navy">Navy and gold</option><option value="paper">Light with blue and gold</option></select></div><div class="field"><label for="provider">LLM provider</label><select id="provider" name="provider"><option value="">Choose a provider</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="local">Local model</option></select></div><div class="field"><label for="model">Model name</label><input id="model" name="model" type="text" maxlength="80"></div><div class="field"><label for="llmToken">LLM API key</label><input id="llmToken" name="llmToken" type="password" autocomplete="new-password" placeholder="••••••••"></div></section>
+<section class="workspace-card" id="schedule"><h2>Bots and report schedule</h2><div class="field"><label for="zaloToken">Zalo bot token</label><input id="zaloToken" name="zaloToken" type="password" autocomplete="new-password" placeholder="••••••••"></div><div class="field"><label for="telegramToken">Telegram bot token</label><input id="telegramToken" name="telegramToken" type="password" autocomplete="new-password" placeholder="••••••••"></div><div class="field"><label for="timezone">Time zone</label><select id="timezone" name="timezone"><option value="Asia/Ho_Chi_Minh">Asia/Ho_Chi_Minh (UTC+7)</option><option value="UTC">UTC</option><option value="Asia/Singapore">Asia/Singapore (UTC+8)</option></select></div><div class="field"><label for="reportTime">Report time</label><input id="reportTime" name="reportTime" type="time" value="08:30" required></div><fieldset class="report-options"><legend>Report channels</legend><label><input id="flag-reportEmail" name="reportEmail" type="checkbox" > Email reports</label><label><input id="flag-reportTelegram" name="reportTelegram" type="checkbox" > Telegram reports</label></fieldset></section></div>
+<p class="muted">Sample tokens are masked on entry and cleared on demo save. Time zone and schedule are preview settings.</p>
+<div class="brand-preview" data-theme="navy"><img src="../../00-layout/v1/favicon.svg" alt="" width="32" height="32"><strong>Vu Vuong Anh</strong></div>
+<div class="actions"><button class="button" type="submit">Save demo</button><button class="button secondary" type="button" data-restore>Discard edits</button></div><p role="status"></p></form>
+<p><a href="./cv-completion.json">Open the JSON template for missing CV details</a></p>
+</div>
+</main>
+<!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">Owner workspace · design preview</div></footer>
+<!-- /shell:footer -->
+</body></html>
