@@ -1,0 +1,51 @@
+@media screen {
+  :root {
+    --bg-canvas: #f5f7fc;
+    --bg-surface: #fff;
+    --bg-subtle: #eaf0ff;
+    --text-primary: #13254a;
+    --text-secondary: #344767;
+    --text-muted: #4c5c76;
+    --border-subtle: #d5deee;
+    --border-strong: #a3b2cf;
+    --accent-primary: #f5c74a;
+    --accent-subtle: #fff3cb;
+    --link: #174698;
+    --signal: #2454b4;
+    --brand-blue: #142b59;
+  }
+  body[data-surface=public] :is(h1,h2), body[data-surface=owner] h1 {
+    letter-spacing: -.035em;
+  }
+  .site-header .logo-mark, .language-switch a[aria-current] {
+    background: var(--brand-blue);
+    color: var(--accent-primary);
+  }
+  .site-menu a[aria-current] {background: var(--bg-subtle); color: var(--link)}
+  .site-footer, .ops-rail {background: var(--brand-blue)}
+  .site-footer p:last-child {color: #dae4f8}
+  .ops-rail a {color: #f0f4ff}
+  .ops-rail a[aria-current] {background: var(--accent-primary); color: var(--text-primary); font-weight: 750}
+  .ops-rail a:not([aria-current]):hover {background: #243e72}
+  .evidence-grid article, .evidence-band {border-color: var(--border-subtle)}
+  .evidence-band {background: var(--bg-subtle)}
+  .tech-tags li, .ops-summary a, body[data-surface=owner] .job-select[aria-pressed=true] {
+    background: var(--bg-subtle); color: var(--link)
+  }
+  .button:not(.secondary), body[data-surface=owner] .button:not(.secondary) {
+    background: var(--accent-primary); color: var(--text-primary); border-color: transparent
+  }
+  .button:not(.secondary):hover, body[data-surface=owner] .button:not(.secondary):hover {
+    background: #ffda70; color: var(--text-primary)
+  }
+  :focus-visible {outline-color: #2454b4}
+  .ops-rail :focus-visible, .studio-hero :focus-visible, .site-footer :focus-visible {outline-color: #ffda70}
+  .completion {margin-block: 2rem; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid #e0c56f; border-left-width: 4px; border-radius: 12px; background: #fff9e7}
+  .completion h2 {font-size: clamp(1.3rem, 2.7vw, 1.8rem)}
+  .completion a {font-weight: 700}
+}
+:root {
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+  --font-display: var(--font-sans);
+}
+@media print {.completion {display: none !important}}

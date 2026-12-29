@@ -1,0 +1,68 @@
+@media screen {
+  :root {--editorial-line: #d5deee; --editorial-navy: #142b59; --editorial-gold: #f5c74a}
+  body[data-surface=public] .site-header {padding: .5rem 0; background: var(--bg-surface); border-bottom: 1px solid var(--editorial-line)}
+  body[data-surface=public] .site-header .wrap {display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem 1.4rem}
+  body[data-surface=public] .site-menu {justify-content: center; width: auto; gap: .18rem}
+  body[data-surface=public] .site-menu > a {position: relative; border-radius: 7px; padding-inline: .68rem}
+  body[data-surface=public] .site-menu > a[aria-current] {background: #edf2fc; color: var(--editorial-navy); font-weight: 700}
+  body[data-surface=public] .site-menu > a[aria-current]::after {content:""; position: absolute; inset: auto .68rem 3px; height: 3px; background: #ba8500; border-radius: 2px}
+  .header-actions {display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .45rem}
+  .tools-menu {position: relative}
+  .tools-menu summary {min-height: 44px; display: flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; border: 1px solid var(--editorial-line); border-radius: 8px; padding: .3rem .62rem; font-size: .85rem; font-weight: 650}
+  .tools-menu summary::after {content: "⌄"; font-size: 1rem}
+  .tools-menu[open] summary, .tools-menu:has(a[aria-current]) summary {border-color: #ba8500; background: #fff6d9}
+  .tools-menu > div {position: absolute; min-width: 12rem; right: 0; z-index: 5; top: calc(100% + .35rem); display: grid; padding: .38rem; border: 1px solid var(--editorial-line); background: white; border-radius: 8px; box-shadow: 0 10px 28px #142b591b}
+  .tools-menu a {display: block; padding: .68rem .55rem; border-radius: 5px; text-decoration: none; font-size: .9rem}
+  .tools-menu a:hover, .tools-menu a[aria-current] {background: #edf2fc}
+  .account-button {min-height: 44px; padding: .35rem .75rem; border: 0; border-radius: 8px; background: var(--editorial-navy); color: white; cursor: pointer; font-weight: 700; font-size: .82rem}
+  .account-strip {display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-block: 1.2rem; padding: .8rem 1rem; border: 1px solid var(--editorial-line); background: #edf2fc; border-radius: 8px}
+  .account-strip p {margin: 0; flex: 1 1 19rem}
+  .account-strip a {font-size: .88rem}
+  body[data-surface=owner] {grid-template-columns: 15rem minmax(0,1fr)}
+  .ops-rail .rail-group {margin-top: .6rem; padding: .35rem .5rem; color: #c6d4f4; font-size: .76rem; font-weight: 750}
+  .ops-rail .rail-group:first-child {margin-top: 0}
+  .workspace-grid,.compact-grid {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.15rem; align-items: start}
+  .workspace-grid > *, .compact-grid > * {min-width: 0}
+  .workspace-section {margin-block: 1.3rem 2rem}
+  .workspace-card {border: 1px solid var(--editorial-line); border-radius: 12px; background: var(--bg-surface); padding: clamp(1rem, 2.5vw, 1.6rem); min-width: 0}
+  .workspace-card h2, .workspace-card h3 {margin: 0 0 .65rem}
+  .workspace-card .field + .field {margin-top: .8rem}
+  .workspace-card .actions {margin-top: .9rem}
+  .workspace-card [role=status]:empty {display: none}
+  .workspace-section label {overflow-wrap: anywhere}
+  .owner-list {list-style: none; padding: 0; margin: 0}
+  .owner-list li {border-top: 1px solid var(--editorial-line); padding: .7rem 0; overflow-wrap: anywhere}
+  .owner-list li span {display: block; margin-top: .2rem; color: var(--text-muted); font-size: .85rem}
+  .owner-list button {display: block; width: 100%; padding: .6rem; text-align: left; background: #fff; border: 1px solid var(--editorial-line); border-radius: 7px; cursor: pointer}
+  .owner-list button[aria-pressed=true] {border-color: #a57506; background: #fff6d9}
+  .state-label {font-size: .85rem; color: var(--link)}
+  .studio-hero {margin-bottom: 1rem}
+  .profile-section {padding-block: clamp(1.5rem, 4vw, 3.4rem)}
+  .profile-section > h2 {margin: 0 0 .9rem}
+  .profile-section .lead {margin-top: 0; max-width: 72ch}
+  .career-highlights {display: grid; gap: .7rem; padding: 0; list-style: none}
+  .career-highlights li {display: grid; grid-template-columns: minmax(6rem, .24fr) 1fr; gap: .7rem; border-top: 1px solid var(--editorial-line); padding: .75rem 0}
+  .career-highlights li p {margin: .2rem 0 0}
+}
+@media screen and (max-width: 950px) {
+  body[data-surface=public] .site-header .wrap {grid-template-columns: 1fr auto}
+  body[data-surface=public] .site-menu {grid-column: 1 / -1; grid-row: 2; justify-content: flex-start}
+}
+@media screen and (max-width: 835px) {
+  body[data-surface=owner] {grid-template-columns: minmax(0,1fr)}
+  .ops-rail .rail-group {display: none}
+}
+@media screen and (max-width: 640px) {
+  .workspace-grid, .compact-grid {grid-template-columns: 1fr}
+  body[data-surface=public] .site-header .wrap {gap: .15rem .25rem}
+  body[data-surface=public] .site-menu > a {font-size: .79rem; padding-inline: .45rem}
+  .header-actions {gap: .25rem}
+  .header-actions .language-switch a {min-width: 31px; min-height: 36px}
+  .account-button,.tools-menu summary {font-size: .75rem; padding-inline: .45rem}
+}
+@media screen and (max-width: 415px) {
+  body[data-surface=public] .site-header .wrap {grid-template-columns: 1fr}
+  .header-actions {grid-row: 3; justify-content: flex-start}
+  .tools-menu > div {left: 0; right: auto}
+}
+@media print {.web-career-detail {display: none !important}}

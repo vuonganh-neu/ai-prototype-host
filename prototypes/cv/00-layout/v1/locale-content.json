@@ -1,0 +1,1674 @@
+{
+  "Profile | Vu Vuong Anh": {
+    "en": "Profile | Vu Vuong Anh",
+    "vi": "Hồ sơ · Vu Vuong Anh"
+  },
+  "Skip to content": {
+    "en": "Skip to content",
+    "vi": "Chuyển đến nội dung"
+  },
+  "Profile": {
+    "en": "Profile",
+    "vi": "Hồ sơ"
+  },
+  "Work": {
+    "en": "Work",
+    "vi": "Dự án"
+  },
+  "Résumé": {
+    "en": "Résumé",
+    "vi": "CV"
+  },
+  "Writing": {
+    "en": "Writing",
+    "vi": "Bài viết"
+  },
+  "Ask / connect": {
+    "en": "Ask / connect",
+    "vi": "Hỏi đáp"
+  },
+  "Role fit": {
+    "en": "Role fit",
+    "vi": "Đối chiếu JD"
+  },
+  "Vu Vuong Anh · Senior backend developer": {
+    "en": "Vu Vuong Anh · Senior backend developer",
+    "vi": "Vu Vuong Anh · Lập trình viên backend cấp cao"
+  },
+  "Backend engineering. AI-assisted delivery.": {
+    "en": "Backend engineering. AI-assisted delivery.",
+    "vi": "Kỹ thuật backend. Phát triển phần mềm cùng AI."
+  },
+  "I lead Java and Spring delivery, turn complex workflows into testable software, and build processes that let AI agents do the work under human control.": {
+    "en": "I lead Java and Spring delivery, turn complex workflows into testable software, and build processes that let AI agents do the work under human control.",
+    "vi": "Tôi dẫn dắt phát triển hệ thống Java và Spring, chuyển nghiệp vụ phức tạp thành phần mềm có thể kiểm thử và xây quy trình để AI agent làm việc dưới sự kiểm soát của con người."
+  },
+  "Compare a role ↗": {
+    "en": "Compare a role ↗",
+    "vi": "Đối chiếu vị trí ↗"
+  },
+  "Read résumé": {
+    "en": "Read résumé",
+    "vi": "Xem CV"
+  },
+  "4 projects": {
+    "en": "4 projects",
+    "vi": "4 dự án"
+  },
+  "Used the human-governed AI delivery workflow": {
+    "en": "Used the human-governed AI delivery workflow",
+    "vi": "Đã áp dụng quy trình AI do con người kiểm soát"
+  },
+  "Dealer order API latency · Vinasoy / IMT": {
+    "en": "Dealer order API latency · Vinasoy / IMT",
+    "vi": "Độ trễ API đặt hàng đại lý · Vinasoy / IMT"
+  },
+  "Developers led on backend teams": {
+    "en": "Developers led on backend teams",
+    "vi": "Lập trình viên trong các đội backend từng dẫn dắt"
+  },
+  "For hiring teams": {
+    "en": "For hiring teams",
+    "vi": "Dành cho nhà tuyển dụng"
+  },
+  "What I can take ownership of": {
+    "en": "What I can take ownership of",
+    "vi": "Những việc tôi có thể phụ trách"
+  },
+  "AI delivery engineering": {
+    "en": "AI delivery engineering",
+    "vi": "Quy trình phát triển cùng AI"
+  },
+  "Design a workflow teams can repeat": {
+    "en": "Design a workflow teams can repeat",
+    "vi": "Thiết kế quy trình cả đội có thể áp dụng"
+  },
+  "Applied role-specific agent rules, business review, staged handoffs and independent checks across Optic Shop, Telebot, CV and Voice Hub. Humans approve intent and exceptions.": {
+    "en": "Applied role-specific agent rules, business review, staged handoffs and independent checks across Optic Shop, Telebot, CV and Voice Hub. Humans approve intent and exceptions.",
+    "vi": "Áp dụng quy tắc theo vai trò, review nghiệp vụ, bàn giao theo stage và kiểm tra độc lập cho Optic Shop, Telebot, CV và Voice Hub. Con người phê duyệt ý định và ngoại lệ."
+  },
+  "Read the playbook case study →": {
+    "en": "Read the playbook case study →",
+    "vi": "Đọc case study về quy trình →"
+  },
+  "Technical leadership": {
+    "en": "Technical leadership",
+    "vi": "Dẫn dắt kỹ thuật"
+  },
+  "Lead a team from decisions to go-live": {
+    "en": "Lead a team from decisions to go-live",
+    "vi": "Dẫn dắt đội từ quyết định đến go-live"
+  },
+  "Led four to five developers, coordinated with QA and brought the OGSC health data platform through go-live at FPT Software.": {
+    "en": "Led four to five developers, coordinated with QA and brought the OGSC health data platform through go-live at FPT Software.",
+    "vi": "Dẫn dắt đội 4–5 lập trình viên, phối hợp QA và đưa nền tảng dữ liệu thiết bị y tế OGSC vào vận hành tại FPT Software."
+  },
+  "See the FPT delivery case →": {
+    "en": "See the FPT delivery case →",
+    "vi": "Xem dự án FPT →"
+  },
+  "Business analysis": {
+    "en": "Business analysis",
+    "vi": "Phân tích nghiệp vụ"
+  },
+  "Clarify workflows with complex rules": {
+    "en": "Clarify workflows with complex rules",
+    "vi": "Làm rõ nghiệp vụ có quy tắc phức tạp"
+  },
+  "Collected requirements directly from clinic teams at Jio Health and designed clinical decision support with clinician oversight. At Wata, built insurance recruitment and training features.": {
+    "en": "Collected requirements directly from clinic teams at Jio Health and designed clinical decision support with clinician oversight. At Wata, built insurance recruitment and training features.",
+    "vi": "Lấy yêu cầu trực tiếp từ đội phòng khám Jio Health và thiết kế công cụ hỗ trợ quyết định dưới sự giám sát của bác sĩ. Tại Wata, xây chức năng tuyển dụng và đào tạo đại lý bảo hiểm."
+  },
+  "See healthcare and insurance evidence →": {
+    "en": "See healthcare and insurance evidence →",
+    "vi": "Xem minh chứng y tế và bảo hiểm →"
+  },
+  "Performance diagnosis": {
+    "en": "Performance diagnosis",
+    "vi": "Phân tích hiệu năng"
+  },
+  "Find the cause and measure the fix": {
+    "en": "Find the cause and measure the fix",
+    "vi": "Tìm nguyên nhân và đo kết quả"
+  },
+  "Reduced Vinasoy dealer order API latency from 30 seconds to 3 seconds by addressing N+1 queries, missing indexes and inefficient joins.": {
+    "en": "Reduced Vinasoy dealer order API latency from 30 seconds to 3 seconds by addressing N+1 queries, missing indexes and inefficient joins.",
+    "vi": "Giảm độ trễ API đặt hàng đại lý Vinasoy từ 30 xuống 3 giây bằng cách sửa truy vấn N+1, bổ sung index và tối ưu join."
+  },
+  "Read how the API improved →": {
+    "en": "Read how the API improved →",
+    "vi": "Xem cách tối ưu API →"
+  },
+  "Have a role in mind?": {
+    "en": "Have a role in mind?",
+    "vi": "Bạn đang tuyển cho vị trí nào?"
+  },
+  "Compare the job description with published evidence, see what still needs confirmation, and request a follow-up.": {
+    "en": "Compare the job description with published evidence, see what still needs confirmation, and request a follow-up.",
+    "vi": "Đối chiếu JD với minh chứng công khai, xem những điểm cần xác nhận thêm và để lại yêu cầu trao đổi."
+  },
+  "Open role fit": {
+    "en": "Open role fit",
+    "vi": "Mở công cụ đối chiếu JD"
+  },
+  "Ask or connect": {
+    "en": "Ask or connect",
+    "vi": "Hỏi đáp hoặc liên hệ"
+  },
+  "Senior Backend Developer · Ho Chi Minh City, Vietnam": {
+    "en": "Senior Backend Developer · Ho Chi Minh City, Vietnam",
+    "vi": "Lập trình viên backend cấp cao · Thành phố Hồ Chí Minh, Việt Nam"
+  },
+  "Ask a question or get in touch": {
+    "en": "Ask a question or get in touch",
+    "vi": "Đặt câu hỏi hoặc liên hệ"
+  },
+  "Work | Vu Vuong Anh": {
+    "en": "Work | Vu Vuong Anh",
+    "vi": "Dự án · Vu Vuong Anh"
+  },
+  "Projects": {
+    "en": "Projects",
+    "vi": "Dự án"
+  },
+  "Explore what changed, how it was built and where it was delivered.": {
+    "en": "Explore what changed, how it was built and where it was delivered.",
+    "vi": "Khám phá bài toán, cách triển khai và kết quả của từng dự án."
+  },
+  "Search projects": {
+    "en": "Search projects",
+    "vi": "Tìm dự án"
+  },
+  "Category": {
+    "en": "Category",
+    "vi": "Loại dự án"
+  },
+  "All projects": {
+    "en": "All projects",
+    "vi": "Tất cả dự án"
+  },
+  "Professional": {
+    "en": "Professional",
+    "vi": "Công việc"
+  },
+  "Personal": {
+    "en": "Personal",
+    "vi": "Cá nhân"
+  },
+  "Reset": {
+    "en": "Reset",
+    "vi": "Đặt lại"
+  },
+  "No projects match your search. Clear the filters to see all projects.": {
+    "en": "No projects match your search. Clear the filters to see all projects.",
+    "vi": "Không có dự án phù hợp. Xóa bộ lọc để xem tất cả."
+  },
+  "API performance": {
+    "en": "API performance",
+    "vi": "Hiệu năng API"
+  },
+  "Cut dealer order API latency from 30 seconds to 3 seconds.": {
+    "en": "Cut dealer order API latency from 30 seconds to 3 seconds.",
+    "vi": "Giảm độ trễ API đặt hàng đại lý từ 30 xuống 3 giây."
+  },
+  "Project context": {
+    "en": "Project context",
+    "vi": "Bối cảnh dự án"
+  },
+  "Addressed N+1 queries, missing indexes and inefficient joins and SQL while working at IMT Solutions.": {
+    "en": "Addressed N+1 queries, missing indexes and inefficient joins and SQL while working at IMT Solutions.",
+    "vi": "Sửa truy vấn N+1, bổ sung index còn thiếu và tối ưu join, SQL khi làm việc tại IMT Solutions."
+  },
+  "Quick view": {
+    "en": "Quick view",
+    "vi": "Xem nhanh"
+  },
+  "Identified query overhead in the dealer order path and validated the fix against the same workflow.": {
+    "en": "Identified query overhead in the dealer order path and validated the fix against the same workflow.",
+    "vi": "Tìm chi phí truy vấn ở luồng đặt hàng đại lý và kiểm chứng lại trên cùng quy trình."
+  },
+  "Close": {
+    "en": "Close",
+    "vi": "Đóng"
+  },
+  "Clinical workflows": {
+    "en": "Clinical workflows",
+    "vi": "Nghiệp vụ phòng khám"
+  },
+  "Built clinic workflows and a configurable clinical decision support rule engine.": {
+    "en": "Built clinic workflows and a configurable clinical decision support rule engine.",
+    "vi": "Xây quy trình phòng khám và bộ quy tắc có thể cấu hình để hỗ trợ quyết định lâm sàng."
+  },
+  "The rule engine reads examination indicators and suggests conclusions. Doctors retain the final decision. Work included requirements, staff training and deployment.": {
+    "en": "The rule engine reads examination indicators and suggests conclusions. Doctors retain the final decision. Work included requirements, staff training and deployment.",
+    "vi": "Bộ quy tắc đọc chỉ số khám và đề xuất kết luận. Bác sĩ ra quyết định cuối. Công việc gồm nhận yêu cầu, đào tạo và triển khai."
+  },
+  "Surfaced assessment suggestions from examination indicators for clinician review.": {
+    "en": "Surfaced assessment suggestions from examination indicators for clinician review.",
+    "vi": "Đưa gợi ý từ chỉ số khám cho bác sĩ xem xét."
+  },
+  "Technical delivery": {
+    "en": "Technical delivery",
+    "vi": "Dẫn dắt triển khai"
+  },
+  "Led a healthcare device data platform through go-live.": {
+    "en": "Led a healthcare device data platform through go-live.",
+    "vi": "Dẫn dắt triển khai nền tảng dữ liệu thiết bị y tế đến khi go-live."
+  },
+  "Prepared architecture and API documentation, coordinated with QA and addressed security findings before release.": {
+    "en": "Prepared architecture and API documentation, coordinated with QA and addressed security findings before release.",
+    "vi": "Viết tài liệu kiến trúc, API, phối hợp QA và xử lý phát hiện bảo mật trước khi phát hành."
+  },
+  "Documented the APIs and operating procedures, coordinated QA and remediated security findings.": {
+    "en": "Documented the APIs and operating procedures, coordinated QA and remediated security findings.",
+    "vi": "Tài liệu hóa API và vận hành, phối hợp QA và khắc phục phát hiện bảo mật."
+  },
+  "Designed asynchronous services with Redis Stream and synchronous REST communication.": {
+    "en": "Designed asynchronous services with Redis Stream and synchronous REST communication.",
+    "vi": "Thiết kế dịch vụ giao tiếp bất đồng bộ qua Redis Stream và đồng bộ qua REST."
+  },
+  "Used the outbox pattern, idempotency and retry along with domain-driven and hexagonal design.": {
+    "en": "Used the outbox pattern, idempotency and retry along with domain-driven and hexagonal design.",
+    "vi": "Dùng outbox, idempotency và retry cùng thiết kế hướng miền và kiến trúc hexagonal."
+  },
+  "Separated synchronous and asynchronous service communication and handled retries with idempotency.": {
+    "en": "Separated synchronous and asynchronous service communication and handled retries with idempotency.",
+    "vi": "Tách giao tiếp đồng bộ và bất đồng bộ, xử lý retry với idempotency."
+  },
+  "Voice processing": {
+    "en": "Voice processing",
+    "vi": "Xử lý giọng nói"
+  },
+  "Built workflows for speech-to-text and text-to-speech.": {
+    "en": "Built workflows for speech-to-text and text-to-speech.",
+    "vi": "Xây luồng chuyển tiếng nói thành văn bản và chuyển văn bản thành tiếng nói."
+  },
+  "Applied event-driven and hexagonal design with Redis Stream and n8n.": {
+    "en": "Applied event-driven and hexagonal design with Redis Stream and n8n.",
+    "vi": "Áp dụng thiết kế hướng sự kiện và kiến trúc hexagonal với Redis Stream và n8n."
+  },
+  "Organized speech processing around events and hexagonal boundaries.": {
+    "en": "Organized speech processing around events and hexagonal boundaries.",
+    "vi": "Tổ chức xử lý tiếng nói theo sự kiện và các ranh giới hexagonal."
+  },
+  "Personal project": {
+    "en": "Personal project",
+    "vi": "Dự án cá nhân"
+  },
+  "CV platform": {
+    "en": "CV platform",
+    "vi": "Nền tảng CV"
+  },
+  "A personal software project using Docker Compose and observability, with documented AI-assisted delivery.": {
+    "en": "A personal software project using Docker Compose and observability, with documented AI-assisted delivery.",
+    "vi": "Dự án cá nhân dùng Docker Compose, có giám sát và tài liệu phát triển với AI."
+  },
+  "A personal project used to practice AI-assisted development with human review and a documented process.": {
+    "en": "A personal project used to practice AI-assisted development with human review and a documented process.",
+    "vi": "Dự án cá nhân áp dụng phát triển với AI, con người review và quy trình được tài liệu hóa."
+  },
+  "Ask about a project →": {
+    "en": "Ask about a project →",
+    "vi": "Hỏi về một dự án →"
+  },
+  "Business analysis in complex domains": {
+    "en": "Business analysis in complex domains",
+    "vi": "Phân tích các nghiệp vụ phức tạp"
+  },
+  "Jio Health · Clinical workflows": {
+    "en": "Jio Health · Clinical workflows",
+    "vi": "Jio Health · Nghiệp vụ phòng khám"
+  },
+  "Gathered requirements from clinic end users and built examiner workflows and a database-configurable clinical rules engine. Trained staff and supported deployment. Doctors retain the final decision.": {
+    "en": "Gathered requirements from clinic end users and built examiner workflows and a database-configurable clinical rules engine. Trained staff and supported deployment. Doctors retain the final decision.",
+    "vi": "Thu thập yêu cầu từ người dùng phòng khám, xây luồng khám và bộ quy tắc lâm sàng cấu hình qua cơ sở dữ liệu. Đào tạo nhân viên và hỗ trợ triển khai. Bác sĩ ra quyết định cuối."
+  },
+  "Wata · Insurance operations": {
+    "en": "Wata · Insurance operations",
+    "vi": "Wata · Vận hành bảo hiểm"
+  },
+  "Worked onsite on agent recruitment and training, reviewed legacy services and implemented Oracle-backed features and partner integrations.": {
+    "en": "Worked onsite on agent recruitment and training, reviewed legacy services and implemented Oracle-backed features and partner integrations.",
+    "vi": "Làm việc tại khách hàng về tuyển dụng và đào tạo đại lý, rà soát dịch vụ cũ và xây chức năng dùng Oracle, tích hợp đối tác."
+  },
+  "AI delivery workflow": {
+    "en": "AI delivery workflow",
+    "vi": "Quy trình phát triển với AI"
+  },
+  "Applied to Optic Shop, Telebot, CV and Voice Hub. The workflow is documented, with role-specific tools, acceptance evidence and human approval gates.": {
+    "en": "Applied to Optic Shop, Telebot, CV and Voice Hub. The workflow is documented, with role-specific tools, acceptance evidence and human approval gates.",
+    "vi": "Áp dụng cho Optic Shop, Telebot, CV và Voice Hub. Quy trình có tài liệu, công cụ theo vai trò, bằng chứng nghiệm thu và bước con người phê duyệt."
+  },
+  "See the detailed process →": {
+    "en": "See the detailed process →",
+    "vi": "Xem chi tiết quy trình →"
+  },
+  "Résumé | Vu Vuong Anh": {
+    "en": "Résumé | Vu Vuong Anh",
+    "vi": "CV · Vu Vuong Anh"
+  },
+  "Senior Backend Developer · Backend Team Lead": {
+    "en": "Senior Backend Developer · Backend Team Lead",
+    "vi": "Lập trình viên backend cấp cao · Trưởng nhóm backend"
+  },
+  "Ho Chi Minh City, Vietnam": {
+    "en": "Ho Chi Minh City, Vietnam",
+    "vi": "Thành phố Hồ Chí Minh, Việt Nam"
+  },
+  "· Contact options": {
+    "en": "· Contact options",
+    "vi": "· Cách liên hệ"
+  },
+  "Print / save PDF": {
+    "en": "Print / save PDF",
+    "vi": "In / lưu PDF"
+  },
+  "Java and Spring backend developer since 2015, with experience in healthcare, finance, insurance, education and telecommunications. Leads small backend teams and works across requirements, architecture, performance tuning and deployment.": {
+    "en": "Java and Spring backend developer since 2015, with experience in healthcare, finance, insurance, education and telecommunications. Leads small backend teams and works across requirements, architecture, performance tuning and deployment.",
+    "vi": "Lập trình backend bằng Java và Spring từ năm 2015 trong y tế, tài chính, bảo hiểm, giáo dục và viễn thông. Dẫn dắt đội backend nhỏ từ phân tích yêu cầu, kiến trúc đến tối ưu hiệu năng và triển khai."
+  },
+  "Selected results": {
+    "en": "Selected results",
+    "vi": "Kết quả tiêu biểu"
+  },
+  "Human-governed AI delivery:": {
+    "en": "Human-governed AI delivery:",
+    "vi": "Phát triển với AI do con người kiểm soát:"
+  },
+  "built and applied a repeatable workflow across four software projects.": {
+    "en": "built and applied a repeatable workflow across four software projects.",
+    "vi": "Xây và áp dụng quy trình có thể lặp lại cho bốn dự án phần mềm."
+  },
+  "Read process": {
+    "en": "Read process",
+    "vi": "Đọc quy trình"
+  },
+  "30s → 3s API latency": {
+    "en": "30s → 3s API latency",
+    "vi": "Độ trễ API từ 30 xuống 3 giây"
+  },
+  "on the Vinasoy dealer order flow.": {
+    "en": "on the Vinasoy dealer order flow.",
+    "vi": "ở luồng đặt hàng đại lý Vinasoy."
+  },
+  "4–5 developers led": {
+    "en": "4–5 developers led",
+    "vi": "Dẫn dắt 4–5 lập trình viên"
+  },
+  "on backend teams, with code review, mentoring and delivery coordination.": {
+    "en": "on backend teams, with code review, mentoring and delivery coordination.",
+    "vi": "trong các đội backend, phụ trách review, hướng dẫn và phối hợp triển khai."
+  },
+  "Clinical decision support": {
+    "en": "Clinical decision support",
+    "vi": "Hỗ trợ quyết định lâm sàng"
+  },
+  "at Jio Health with configurable rules and clinician oversight.": {
+    "en": "at Jio Health with configurable rules and clinician oversight.",
+    "vi": "tại Jio Health, với quy tắc có thể cấu hình và bác sĩ giám sát."
+  },
+  "Professional experience": {
+    "en": "Professional experience",
+    "vi": "Kinh nghiệm"
+  },
+  "2026 – Present": {
+    "en": "2026 – Present",
+    "vi": "2026 – Nay"
+  },
+  "Freelance Developer": {
+    "en": "Freelance Developer",
+    "vi": "Lập trình viên tự do"
+  },
+  "Developed websites and a web data collection add-on. Deployed an internal warehouse and sales application.": {
+    "en": "Developed websites and a web data collection add-on. Deployed an internal warehouse and sales application.",
+    "vi": "Phát triển website và tiện ích thu thập dữ liệu, triển khai ứng dụng nội bộ quản lý kho và bán hàng."
+  },
+  "Oct 2024 – Oct 2025": {
+    "en": "Oct 2024 – Oct 2025",
+    "vi": "10/2024 – 10/2025"
+  },
+  "Senior Backend Developer · Wata Software": {
+    "en": "Senior Backend Developer · Wata Software",
+    "vi": "Lập trình viên backend cấp cao · Wata Software"
+  },
+  "Built insurance-agent recruitment and training features. Integrated partner APIs, used Oracle procedures and addressed external penetration test findings.": {
+    "en": "Built insurance-agent recruitment and training features. Integrated partner APIs, used Oracle procedures and addressed external penetration test findings.",
+    "vi": "Xây chức năng tuyển dụng và đào tạo đại lý. Tích hợp API đối tác, dùng thủ tục Oracle và khắc phục phát hiện kiểm thử xâm nhập."
+  },
+  "Jan 2024 – Jul 2024": {
+    "en": "Jan 2024 – Jul 2024",
+    "vi": "01/2024 – 07/2024"
+  },
+  "Senior Backend Developer / Team Lead · IMT Solutions": {
+    "en": "Senior Backend Developer / Team Lead · IMT Solutions",
+    "vi": "Lập trình viên backend cấp cao / Trưởng nhóm · IMT Solutions"
+  },
+  "Reduced Vinasoy dealer order API latency from 30s to 3s by fixing N+1 queries, adding indexes and improving joins. Built services across securities and consumer goods.": {
+    "en": "Reduced Vinasoy dealer order API latency from 30s to 3s by fixing N+1 queries, adding indexes and improving joins. Built services across securities and consumer goods.",
+    "vi": "Giảm độ trễ API đặt hàng Vinasoy từ 30 xuống 3 giây bằng cách xử lý N+1, thêm index và tối ưu join. Xây dịch vụ trong chứng khoán và hàng tiêu dùng."
+  },
+  "Apr 2022 – Jan 2024": {
+    "en": "Apr 2022 – Jan 2024",
+    "vi": "04/2022 – 01/2024"
+  },
+  "Senior Backend Developer · Jio Health": {
+    "en": "Senior Backend Developer · Jio Health",
+    "vi": "Lập trình viên backend cấp cao · Jio Health"
+  },
+  "Built clinical and enterprise examination workflows. Designed a database-configured decision support rules engine, gathered requirements and trained end users.": {
+    "en": "Built clinical and enterprise examination workflows. Designed a database-configured decision support rules engine, gathered requirements and trained end users.",
+    "vi": "Xây luồng khám tại phòng khám và khám doanh nghiệp. Thiết kế bộ quy tắc hỗ trợ quyết định, lấy yêu cầu và đào tạo người dùng."
+  },
+  "Jun 2021 – Apr 2022": {
+    "en": "Jun 2021 – Apr 2022",
+    "vi": "06/2021 – 04/2022"
+  },
+  "Tech Lead · FPT Software": {
+    "en": "Tech Lead · FPT Software",
+    "vi": "Trưởng nhóm kỹ thuật · FPT Software"
+  },
+  "Led the OGSC healthcare device data platform through go-live. Produced architecture and API documents, coordinated QA and reviewed security findings.": {
+    "en": "Led the OGSC healthcare device data platform through go-live. Produced architecture and API documents, coordinated QA and reviewed security findings.",
+    "vi": "Dẫn dắt nền tảng dữ liệu thiết bị y tế OGSC đến khi go-live. Viết tài liệu kiến trúc và API, phối hợp QA và rà soát phát hiện bảo mật."
+  },
+  "Senior Backend Developer": {
+    "en": "Senior Backend Developer",
+    "vi": "Lập trình viên backend cấp cao"
+  },
+  "Earlier experience": {
+    "en": "Earlier experience",
+    "vi": "Kinh nghiệm trước đó"
+  },
+  "Apr 2020 – Apr 2021": {
+    "en": "Apr 2020 – Apr 2021",
+    "vi": "04/2020 – 04/2021"
+  },
+  "Senior Backend Developer / Team Lead · Tripath Vietnam": {
+    "en": "Senior Backend Developer / Team Lead · Tripath Vietnam",
+    "vi": "Lập trình viên backend cấp cao / Trưởng nhóm · Tripath Vietnam"
+  },
+  "Built and rolled out a school management system. Set up CI/CD and monitoring and guided the backend team.": {
+    "en": "Built and rolled out a school management system. Set up CI/CD and monitoring and guided the backend team.",
+    "vi": "Xây và triển khai hệ thống quản lý trường học. Thiết lập CI/CD, giám sát và hướng dẫn đội backend."
+  },
+  "Oct 2017 – 2019": {
+    "en": "Oct 2017 – 2019",
+    "vi": "10/2017 – 2019"
+  },
+  "Junior Software Developer · HiggsUp": {
+    "en": "Junior Software Developer · HiggsUp",
+    "vi": "Lập trình viên phần mềm sơ cấp · HiggsUp"
+  },
+  "Developed e-commerce, procurement, fleet and advertising applications, including legacy SQL mapper maintenance.": {
+    "en": "Developed e-commerce, procurement, fleet and advertising applications, including legacy SQL mapper maintenance.",
+    "vi": "Phát triển ứng dụng thương mại điện tử, mua sắm, quản lý phương tiện và quảng cáo; bảo trì SQL mapper cũ."
+  },
+  "Jan 2015 – Mar 2017": {
+    "en": "Jan 2015 – Mar 2017",
+    "vi": "01/2015 – 03/2017"
+  },
+  "Junior Software Developer · Viettel Software Center": {
+    "en": "Junior Software Developer · Viettel Software Center",
+    "vi": "Lập trình viên phần mềm sơ cấp · Trung tâm Phần mềm Viettel"
+  },
+  "Built BCCS billing modules and contributed to enterprise mobile application management. BCCS 2.0 received a Bronze Prize at the IT World Awards.": {
+    "en": "Built BCCS billing modules and contributed to enterprise mobile application management. BCCS 2.0 received a Bronze Prize at the IT World Awards.",
+    "vi": "Xây phân hệ tính cước BCCS và đóng góp cho hệ thống quản lý ứng dụng di động doanh nghiệp. BCCS 2.0 nhận Giải Đồng IT World Awards."
+  },
+  "Technical skills": {
+    "en": "Technical skills",
+    "vi": "Kỹ năng kỹ thuật"
+  },
+  "Data and messaging": {
+    "en": "Data and messaging",
+    "vi": "Dữ liệu và thông điệp"
+  },
+  "PostgreSQL, MySQL, MariaDB, Oracle, Redis Streams, RabbitMQ, SQS, SQL performance": {
+    "en": "PostgreSQL, MySQL, MariaDB, Oracle, Redis Streams, RabbitMQ, SQS, SQL performance",
+    "vi": "PostgreSQL, MySQL, MariaDB, Oracle, Redis Streams, RabbitMQ, SQS, tối ưu SQL"
+  },
+  "Delivery and quality": {
+    "en": "Delivery and quality",
+    "vi": "Triển khai và chất lượng"
+  },
+  "Architecture and automation": {
+    "en": "Architecture and automation",
+    "vi": "Kiến trúc và tự động hóa"
+  },
+  "Microservices, event-driven design, DDD, outbox, Spring AI, n8n, speech-to-text and text-to-speech": {
+    "en": "Microservices, event-driven design, DDD, outbox, Spring AI, n8n, speech-to-text and text-to-speech",
+    "vi": "Microservices, hướng sự kiện, DDD, outbox, Spring AI, n8n, nhận dạng và tổng hợp tiếng nói"
+  },
+  "Selected projects": {
+    "en": "Selected projects",
+    "vi": "Dự án tiêu biểu"
+  },
+  "Designed REST and Redis Streams microservices with outbox, idempotency and retry patterns.": {
+    "en": "Designed REST and Redis Streams microservices with outbox, idempotency and retry patterns.",
+    "vi": "Thiết kế microservices dùng REST và Redis Streams với outbox, idempotency và retry."
+  },
+  "Designed event-driven speech-to-text and text-to-speech workflows with Redis Streams and n8n.": {
+    "en": "Designed event-driven speech-to-text and text-to-speech workflows with Redis Streams and n8n.",
+    "vi": "Thiết kế luồng xử lý tiếng nói hướng sự kiện với Redis Streams và n8n."
+  },
+  "CV platform:": {
+    "en": "CV platform:",
+    "vi": "Nền tảng CV:"
+  },
+  "Built a documented AI-assisted development workflow with human review and deployed with Docker Compose.": {
+    "en": "Built a documented AI-assisted development workflow with human review and deployed with Docker Compose.",
+    "vi": "Xây quy trình phát triển với AI có tài liệu và người review, triển khai bằng Docker Compose."
+  },
+  "Education and languages": {
+    "en": "Education and languages",
+    "vi": "Học vấn và ngôn ngữ"
+  },
+  "National Economics University": {
+    "en": "National Economics University",
+    "vi": "Trường Đại học Kinh tế Quốc dân"
+  },
+  "· Bachelor in Management Information Systems, 2014": {
+    "en": "· Bachelor in Management Information Systems, 2014",
+    "vi": "· Cử nhân Hệ thống thông tin quản lý, 2014"
+  },
+  "Third Prize, university IT Olympiad, 2013 · English A2–B1 · Chinese HSK 3": {
+    "en": "Third Prize, university IT Olympiad, 2013 · English A2–B1 · Chinese HSK 3",
+    "vi": "Giải Ba Olympic Tin học cấp trường, 2013 · Tiếng Anh A2–B1 · Tiếng Trung HSK 3"
+  },
+  "Writing | Vu Vuong Anh": {
+    "en": "Writing | Vu Vuong Anh",
+    "vi": "Bài viết · Vu Vuong Anh"
+  },
+  "Engineering notes": {
+    "en": "Engineering notes",
+    "vi": "Ghi chú kỹ thuật"
+  },
+  "Short notes on backend architecture, API performance and delivery.": {
+    "en": "Short notes on backend architecture, API performance and delivery.",
+    "vi": "Ghi chú về kiến trúc backend, hiệu năng API và triển khai phần mềm."
+  },
+  "Delivery case study": {
+    "en": "Delivery case study",
+    "vi": "Case study triển khai"
+  },
+  "How I run AI-assisted software delivery with human control": {
+    "en": "How I run AI-assisted software delivery with human control",
+    "vi": "Cách tôi phát triển phần mềm với AI dưới sự kiểm soát của con người"
+  },
+  "A practical workflow for the PO, BA, designer, developer, tester and DevOps, used on four software projects.": {
+    "en": "A practical workflow for the PO, BA, designer, developer, tester and DevOps, used on four software projects.",
+    "vi": "Quy trình cho PO, BA, designer, developer, tester và DevOps, đã áp dụng trên bốn dự án phần mềm."
+  },
+  "Read the full case study": {
+    "en": "Read the full case study",
+    "vi": "Đọc toàn bộ case study"
+  },
+  "The problem I wanted to solve": {
+    "en": "The problem I wanted to solve",
+    "vi": "Bài toán tôi muốn giải quyết"
+  },
+  "An agent can produce a convincing prototype, test suite or patch while losing the business intent between sessions. I built a process where the approved decisions, test evidence and handoff live in the repository. The next role can continue from the artifacts instead of reconstructing a conversation.": {
+    "en": "An agent can produce a convincing prototype, test suite or patch while losing the business intent between sessions. I built a process where the approved decisions, test evidence and handoff live in the repository. The next role can continue from the artifacts instead of reconstructing a conversation.",
+    "vi": "AI agent có thể tạo mockup, kiểm thử hoặc bản sửa nhìn hợp lý nhưng làm mất ý định nghiệp vụ giữa các phiên. Tôi đưa quyết định đã duyệt, bằng chứng kiểm thử và tài liệu bàn giao vào repository để vai trò tiếp theo tiếp tục từ đầu ra đã có."
+  },
+  "Start with intent and make open decisions visible": {
+    "en": "Start with intent and make open decisions visible",
+    "vi": "Bắt đầu từ mục đích và ghi rõ quyết định còn mở"
+  },
+  "The Product Owner sets the outcome and decides cross-cutting trade-offs. The BA describes actors, rules, exceptions and acceptance cases. I use a decision register for unresolved choices and a project business review pack for terminology, sources and known failure scenarios. For a recruitment request, the rule should state who approves the recipient and attachment, what happens if an email is retried, and what can be shown to a visitor.": {
+    "en": "The Product Owner sets the outcome and decides cross-cutting trade-offs. The BA describes actors, rules, exceptions and acceptance cases. I use a decision register for unresolved choices and a project business review pack for terminology, sources and known failure scenarios. For a recruitment request, the rule should state who approves the recipient and attachment, what happens if an email is retried, and what can be shown to a visitor.",
+    "vi": "PO xác định kết quả và xử lý đánh đổi giữa các vai trò. BA mô tả tác nhân, quy tắc, ngoại lệ và ca nghiệm thu. Sổ quyết định theo dõi việc chưa chốt; sổ review nghiệp vụ lưu thuật ngữ, nguồn và tình huống dễ sai. Với yêu cầu ứng tuyển, cần nêu ai duyệt người nhận và tệp đính kèm, xử lý gửi lại ra sao và khách được xem dữ liệu nào."
+  },
+  "Design against a business record": {
+    "en": "Design against a business record",
+    "vi": "Thiết kế dựa trên hồ sơ nghiệp vụ"
+  },
+  "The designer versions static prototypes in a separate mockup repository. Design context sets persona and constraints; shared components keep navigation and controls consistent. Review starts with static checks and a bounded review packet. UI and business reviewers inspect the same version from separate sessions. The product owner confirms what can be promoted. UI lessons belong in design knowledge; project-specific business rules stay in the business review pack.": {
+    "en": "The designer versions static prototypes in a separate mockup repository. Design context sets persona and constraints; shared components keep navigation and controls consistent. Review starts with static checks and a bounded review packet. UI and business reviewers inspect the same version from separate sessions. The product owner confirms what can be promoted. UI lessons belong in design knowledge; project-specific business rules stay in the business review pack.",
+    "vi": "Designer tạo phiên bản prototype trong kho mockup riêng. Design context nêu người dùng và ràng buộc; thành phần dùng chung giữ điều hướng và điều khiển nhất quán. Review bắt đầu bằng kiểm tra tĩnh và bộ hồ sơ có giới hạn. Reviewer UI và nghiệp vụ kiểm cùng phiên bản ở các phiên độc lập. PO duyệt bản bàn giao. Bài học UI đưa vào kho tri thức thiết kế; quy tắc riêng ở sổ nghiệp vụ."
+  },
+  "Turn the mockup into a contract and tests": {
+    "en": "Turn the mockup into a contract and tests",
+    "vi": "Chuyển mockup thành contract và kiểm thử"
+  },
+  "The BA and QA turn an approved flow into state transitions, API and data contracts, permissions and test cases. For a job workflow, a proposed interview extracted from email and a confirmed calendar appointment are two different states. QA checks the happy path, missing time zone and duplicate email, and writes the expected outcome before implementation. A test failure cannot be cleared by silently changing the requirement.": {
+    "en": "The BA and QA turn an approved flow into state transitions, API and data contracts, permissions and test cases. For a job workflow, a proposed interview extracted from email and a confirmed calendar appointment are two different states. QA checks the happy path, missing time zone and duplicate email, and writes the expected outcome before implementation. A test failure cannot be cleared by silently changing the requirement.",
+    "vi": "BA và QA chuyển luồng đã duyệt thành trạng thái, contract API và dữ liệu, quyền và ca kiểm thử. Lịch trích xuất từ email khác với lịch đã xác nhận. QA kiểm trường hợp bình thường, thiếu múi giờ, email trùng và ghi kết quả kỳ vọng trước khi code. Khi test lỗi, giữ nguyên yêu cầu đã duyệt cho đến khi người có thẩm quyền quyết định thay đổi."
+  },
+  "Run stages in separate lanes": {
+    "en": "Run stages in separate lanes",
+    "vi": "Thực hiện stage theo lane riêng"
+  },
+  "A phase can use a Waterfall-style sequence where choices depend on prior artifacts and still run backend and frontend in parallel once an interface is stable. Git worktrees separate edits. A local slot, where provisioned, isolates preview data and ports. The Dev role implements the scoped slice. QA links architecture, unit and integration checks to acceptance evidence. DevOps prepares preview and CI/CD from the approved configuration.": {
+    "en": "A phase can use a Waterfall-style sequence where choices depend on prior artifacts and still run backend and frontend in parallel once an interface is stable. Git worktrees separate edits. A local slot, where provisioned, isolates preview data and ports. The Dev role implements the scoped slice. QA links architecture, unit and integration checks to acceptance evidence. DevOps prepares preview and CI/CD from the approved configuration.",
+    "vi": "Các stage phụ thuộc chạy tuần tự; backend và frontend có thể song song khi contract ổn định. Worktree tách thay đổi; slot cục bộ, khi đã cấp, tách dữ liệu và cổng preview. Dev triển khai lát cắt đã giao. QA đối chiếu kiểm thử kiến trúc, unit và integration với nghiệm thu. DevOps dựng preview và CI/CD từ cấu hình đã duyệt."
+  },
+  "Review the output, not the conversation": {
+    "en": "Review the output, not the conversation",
+    "vi": "Review đầu ra và bằng chứng"
+  },
+  "The review packet identifies the scoped diff, constraints and evidence. A separate reviewer validates the result independently of the author’s chat. Repeat failures and exhausted review budgets are handed back with evidence instead of cycling indefinitely. The PO reviews the demo, resolves exceptions and makes the final decision; the user performs the merge to main.": {
+    "en": "The review packet identifies the scoped diff, constraints and evidence. A separate reviewer validates the result independently of the author’s chat. Repeat failures and exhausted review budgets are handed back with evidence instead of cycling indefinitely. The PO reviews the demo, resolves exceptions and makes the final decision; the user performs the merge to main.",
+    "vi": "Bộ hồ sơ review xác định diff, ràng buộc và bằng chứng. Reviewer độc lập kiểm mà không dựa vào chat của người viết. Lỗi lặp lại hoặc đã hết ngân sách review được bàn giao kèm bằng chứng. PO xem demo, xử lý ngoại lệ và chốt; người dùng thực hiện merge vào main."
+  },
+  "Close the phase with a usable handoff": {
+    "en": "Close the phase with a usable handoff",
+    "vi": "Kết thúc phase bằng bàn giao dùng được"
+  },
+  "A phase ends with a demonstrable increment, a summary of decisions, test and review evidence, and a short retrospective. The same pattern scales down for maintenance and can be applied to a new MVP or a phased project. I applied it across Optic Shop, Telebot, CV and Voice Hub; hard numbers for token savings or release cadence need a measured baseline.": {
+    "en": "A phase ends with a demonstrable increment, a summary of decisions, test and review evidence, and a short retrospective. The same pattern scales down for maintenance and can be applied to a new MVP or a phased project. I applied it across Optic Shop, Telebot, CV and Voice Hub; hard numbers for token savings or release cadence need a measured baseline.",
+    "vi": "Mỗi phase kết thúc bằng phần tăng trưởng có thể demo, tóm tắt quyết định, bằng chứng test và review, cùng buổi nhìn lại ngắn. Có thể thu gọn cho bảo trì hoặc áp dụng cho MVP và phát triển theo phase. Tôi áp dụng trên Optic Shop, Telebot, CV và Voice Hub. Số liệu token hoặc nhịp phát hành cần đo với baseline."
+  },
+  "Performance": {
+    "en": "Performance",
+    "vi": "Hiệu năng"
+  },
+  "Tracing a slow dealer order API": {
+    "en": "Tracing a slow dealer order API",
+    "vi": "Lần theo nguyên nhân API đặt hàng chậm"
+  },
+  "Start from the request path. Count queries, identify N+1 reads, then check indexes and joins against the query plan. Measure the same workload after each change.": {
+    "en": "Start from the request path. Count queries, identify N+1 reads, then check indexes and joins against the query plan. Measure the same workload after each change.",
+    "vi": "Bắt đầu từ đường đi của request. Đếm truy vấn, tìm N+1, rồi kiểm index và join theo kế hoạch thực thi. Đo cùng tải sau mỗi thay đổi."
+  },
+  "See the Vinasoy case study →": {
+    "en": "See the Vinasoy case study →",
+    "vi": "Xem case study Vinasoy →"
+  },
+  "Delivery": {
+    "en": "Delivery",
+    "vi": "Triển khai"
+  },
+  "Documenting checkpoints for AI-assisted development": {
+    "en": "Documenting checkpoints for AI-assisted development",
+    "vi": "Tài liệu hóa các điểm kiểm soát khi phát triển cùng AI"
+  },
+  "Give each change a clear scope, testable acceptance criteria and a human review point. Keep the workflow usable across tools.": {
+    "en": "Give each change a clear scope, testable acceptance criteria and a human review point. Keep the workflow usable across tools.",
+    "vi": "Mỗi thay đổi cần phạm vi rõ, tiêu chí nghiệm thu có thể thử và điểm người review. Quy trình cần dùng được với nhiều công cụ."
+  },
+  "Sample notes for this design preview.": {
+    "en": "Sample notes for this design preview.",
+    "vi": "Ghi chú mẫu trong bản thiết kế."
+  },
+  "Read by topic": {
+    "en": "Read by topic",
+    "vi": "Đọc theo chủ đề"
+  },
+  "Explore database performance, distributed delivery and operational tradeoffs through practical examples.": {
+    "en": "Explore database performance, distributed delivery and operational tradeoffs through practical examples.",
+    "vi": "Tìm hiểu hiệu năng cơ sở dữ liệu, hệ thống phân tán và đánh đổi vận hành qua ví dụ thực tế."
+  },
+  "When to retry a distributed operation": {
+    "en": "When to retry a distributed operation",
+    "vi": "Khi nào nên thử lại thao tác phân tán?"
+  },
+  "A retry needs an idempotency key and a visible outcome. The outbox pattern can help align committed application changes with events dispatched downstream.": {
+    "en": "A retry needs an idempotency key and a visible outcome. The outbox pattern can help align committed application changes with events dispatched downstream.",
+    "vi": "Mỗi lần retry cần khóa idempotency và kết quả quan sát được. Outbox giúp ghép thay đổi đã commit với sự kiện chuyển xuống hệ thống sau."
+  },
+  "See the Telebot case study →": {
+    "en": "See the Telebot case study →",
+    "vi": "Xem case study Telebot →"
+  },
+  "Ask or connect | Vu Vuong Anh": {
+    "en": "Ask or connect | Vu Vuong Anh",
+    "vi": "Hỏi đáp · Vu Vuong Anh"
+  },
+  "Explore my engineering work with the CV assistant, or start a conversation with me about a role, a project or a collaboration.": {
+    "en": "Explore my engineering work with the CV assistant, or start a conversation with me about a role, a project or a collaboration.",
+    "vi": "Hỏi trợ lý CV về công việc kỹ thuật của tôi hoặc liên hệ trực tiếp về vị trí, dự án hay hợp tác."
+  },
+  "What brings you here?": {
+    "en": "What brings you here?",
+    "vi": "Bạn muốn trao đổi về điều gì?"
+  },
+  "Topic for the owner": {
+    "en": "Topic for the owner",
+    "vi": "Chủ đề gửi cho chủ website"
+  },
+  "Hiring": {
+    "en": "Hiring",
+    "vi": "Tuyển dụng"
+  },
+  "Technical question": {
+    "en": "Technical question",
+    "vi": "Câu hỏi kỹ thuật"
+  },
+  "Collaboration": {
+    "en": "Collaboration",
+    "vi": "Hợp tác"
+  },
+  "For a role or collaboration, include a short brief and the next step you have in mind.": {
+    "en": "For a role or collaboration, include a short brief and the next step you have in mind.",
+    "vi": "Khi trao đổi về vị trí hoặc hợp tác, hãy nêu ngắn gọn bối cảnh và bước tiếp theo bạn mong muốn."
+  },
+  "Ask about": {
+    "en": "Ask about",
+    "vi": "Gợi ý hỏi"
+  },
+  "Career history": {
+    "en": "Career history",
+    "vi": "Kinh nghiệm làm việc"
+  },
+  "Public sources": {
+    "en": "Public sources",
+    "vi": "Nguồn công khai"
+  },
+  "Vinasoy case study": {
+    "en": "Vinasoy case study",
+    "vi": "Case study Vinasoy"
+  },
+  "Telebot case study": {
+    "en": "Telebot case study",
+    "vi": "Case study Telebot"
+  },
+  "Résumé · experience": {
+    "en": "Résumé · experience",
+    "vi": "CV · kinh nghiệm"
+  },
+  "Conversation": {
+    "en": "Conversation",
+    "vi": "Cuộc trò chuyện"
+  },
+  "Design preview. Replies are examples, and the thread stays in this browser. Use sample text only.": {
+    "en": "Design preview. Replies are examples, and the thread stays in this browser. Use sample text only.",
+    "vi": "Bản thiết kế dùng câu trả lời mẫu và lưu hội thoại trong trình duyệt. Chỉ nhập dữ liệu mẫu."
+  },
+  "CV assistant available in the interactive preview": {
+    "en": "CV assistant available in the interactive preview",
+    "vi": "Có thể thử trợ lý CV trong bản tương tác"
+  },
+  "Your message": {
+    "en": "Your message",
+    "vi": "Nội dung của bạn"
+  },
+  "The assistant uses the public CV and published website content.": {
+    "en": "The assistant uses the public CV and published website content.",
+    "vi": "Trợ lý tham chiếu CV công khai và nội dung đã xuất bản."
+  },
+  "Send demo message": {
+    "en": "Send demo message",
+    "vi": "Gửi tin nhắn mẫu"
+  },
+  "Ask the website owner": {
+    "en": "Ask the website owner",
+    "vi": "Hỏi chủ website"
+  },
+  "For hiring, include the role, the team’s scope and a useful next step. For a technical question, link the relevant case study.": {
+    "en": "For hiring, include the role, the team’s scope and a useful next step. For a technical question, link the relevant case study.",
+    "vi": "Về tuyển dụng, nêu vị trí, phạm vi đội và bước tiếp theo. Với câu hỏi kỹ thuật, có thể dẫn case study liên quan."
+  },
+  "Owner workspace | Vu Vuong Anh": {
+    "en": "Owner workspace | Vu Vuong Anh",
+    "vi": "Khu vận hành · Vu Vuong Anh"
+  },
+  "Owner workspace": {
+    "en": "Owner workspace",
+    "vi": "Khu vận hành"
+  },
+  "Inbox": {
+    "en": "Inbox",
+    "vi": "Hộp thư"
+  },
+  "Manage site": {
+    "en": "Manage site",
+    "vi": "Quản lý website"
+  },
+  "Public profile ↗": {
+    "en": "Public profile ↗",
+    "vi": "Hồ sơ công khai ↗"
+  },
+  "Job pipeline": {
+    "en": "Job pipeline",
+    "vi": "Theo dõi ứng tuyển"
+  },
+  "Owner · design preview": {
+    "en": "Owner · design preview",
+    "vi": "Chủ website · bản thiết kế"
+  },
+  "Conversation inbox": {
+    "en": "Conversation inbox",
+    "vi": "Hộp thư trao đổi"
+  },
+  "Review visitor conversations or": {
+    "en": "Review visitor conversations or",
+    "vi": "Xem hội thoại với khách hoặc"
+  },
+  "open Job pipeline": {
+    "en": "open Job pipeline",
+    "vi": "mở danh sách ứng tuyển"
+  },
+  "to handle recruiter requests, job descriptions, email drafts and interviews.": {
+    "en": "to handle recruiter requests, job descriptions, email drafts and interviews.",
+    "vi": "để xử lý yêu cầu tuyển dụng, JD, email nháp và lịch hẹn."
+  },
+  "Visitor thread": {
+    "en": "Visitor thread",
+    "vi": "Hội thoại với khách"
+  },
+  "Reply as website owner": {
+    "en": "Reply as website owner",
+    "vi": "Trả lời với vai trò chủ website"
+  },
+  "Send demo reply": {
+    "en": "Send demo reply",
+    "vi": "Gửi trả lời mẫu"
+  },
+  "Open visitor preview ↗": {
+    "en": "Open visitor preview ↗",
+    "vi": "Mở màn khách ↗"
+  },
+  "Operations": {
+    "en": "Operations",
+    "vi": "Vận hành"
+  },
+  "Writing and technology news": {
+    "en": "Writing and technology news",
+    "vi": "Bài viết và tin công nghệ"
+  },
+  "Draft → review → publish or unpublish. Only published content can be a source for the public assistant.": {
+    "en": "Draft → review → publish or unpublish. Only published content can be a source for the public assistant.",
+    "vi": "Nháp → review → xuất bản hoặc gỡ. Trợ lý công khai chỉ dùng nội dung đã xuất bản."
+  },
+  "Applications via n8n": {
+    "en": "Applications via n8n",
+    "vi": "Ứng tuyển qua n8n"
+  },
+  "Import and deduplicate job posts. Prepare a draft and verify recipient, email and attachment before approval. Show delivery status and prevent duplicate sends.": {
+    "en": "Import and deduplicate job posts. Prepare a draft and verify recipient, email and attachment before approval. Show delivery status and prevent duplicate sends.",
+    "vi": "Nhập và loại tin trùng. Chuẩn bị bản nháp và kiểm người nhận, email, tệp trước khi duyệt. Theo dõi trạng thái và tránh gửi lặp."
+  },
+  "Daily reports": {
+    "en": "Daily reports",
+    "vi": "Báo cáo hằng ngày"
+  },
+  "Review the schedule, time zone and approved recipients. Track email and Telegram delivery separately.": {
+    "en": "Review the schedule, time zone and approved recipients. Track email and Telegram delivery separately.",
+    "vi": "Kiểm lịch, múi giờ và người nhận đã duyệt. Theo dõi email và Telegram riêng."
+  },
+  "Manage the site": {
+    "en": "Manage the site",
+    "vi": "Quản lý website"
+  },
+  "Content": {
+    "en": "Content",
+    "vi": "Nội dung"
+  },
+  "Applications": {
+    "en": "Applications",
+    "vi": "Ứng tuyển"
+  },
+  "Reports": {
+    "en": "Reports",
+    "vi": "Báo cáo"
+  },
+  "Assistant sources": {
+    "en": "Assistant sources",
+    "vi": "Nguồn của trợ lý"
+  },
+  "Editorial queue": {
+    "en": "Editorial queue",
+    "vi": "Hàng chờ biên tập"
+  },
+  "Save a sample draft and test the publish/unpublish states.": {
+    "en": "Save a sample draft and test the publish/unpublish states.",
+    "vi": "Lưu bản nháp mẫu và thử xuất bản hoặc gỡ bài."
+  },
+  "Article title": {
+    "en": "Article title",
+    "vi": "Tiêu đề"
+  },
+  "Type": {
+    "en": "Type",
+    "vi": "Loại"
+  },
+  "Engineering note": {
+    "en": "Engineering note",
+    "vi": "Ghi chú kỹ thuật"
+  },
+  "Technology news": {
+    "en": "Technology news",
+    "vi": "Tin công nghệ"
+  },
+  "Summary": {
+    "en": "Summary",
+    "vi": "Tóm tắt"
+  },
+  "Pair idempotency with a visible outcome.": {
+    "en": "Pair idempotency with a visible outcome.",
+    "vi": "Kết hợp idempotency với kết quả có thể quan sát."
+  },
+  "Save demo draft": {
+    "en": "Save demo draft",
+    "vi": "Lưu nháp mẫu"
+  },
+  "Sample item · Draft": {
+    "en": "Sample item · Draft",
+    "vi": "Bài mẫu · Bản nháp"
+  },
+  "Publish sample": {
+    "en": "Publish sample",
+    "vi": "Xuất bản mẫu"
+  },
+  "Recruiting": {
+    "en": "Recruiting",
+    "vi": "Tuyển dụng"
+  },
+  "Application queue": {
+    "en": "Application queue",
+    "vi": "Hàng chờ ứng tuyển"
+  },
+  "Review a job, its draft and the attachment before approval.": {
+    "en": "Review a job, its draft and the attachment before approval.",
+    "vi": "Xem tin, nội dung và tệp đính kèm trước khi duyệt."
+  },
+  "Sample listing · pending approval": {
+    "en": "Sample listing · pending approval",
+    "vi": "Tin mẫu · Chờ duyệt"
+  },
+  "Sample listing · duplicate held": {
+    "en": "Sample listing · duplicate held",
+    "vi": "Tin mẫu · Giữ lại vì trùng"
+  },
+  "Review application draft": {
+    "en": "Review application draft",
+    "vi": "Xem email ứng tuyển nháp"
+  },
+  "To": {
+    "en": "To",
+    "vi": "Người nhận"
+  },
+  "Subject": {
+    "en": "Subject",
+    "vi": "Chủ đề"
+  },
+  "Attachment": {
+    "en": "Attachment",
+    "vi": "Tệp đính kèm"
+  },
+  "Résumé PDF · sample": {
+    "en": "Résumé PDF · sample",
+    "vi": "PDF CV · mẫu"
+  },
+  "Awaiting approval · demo": {
+    "en": "Awaiting approval · demo",
+    "vi": "Chờ duyệt · bản mẫu"
+  },
+  "Review approval": {
+    "en": "Review approval",
+    "vi": "Xem và duyệt"
+  },
+  "Schedule and delivery": {
+    "en": "Schedule and delivery",
+    "vi": "Lịch và kết quả gửi"
+  },
+  "Choose a time and test separate delivery outcomes by channel.": {
+    "en": "Choose a time and test separate delivery outcomes by channel.",
+    "vi": "Chọn giờ và thử kết quả gửi riêng cho từng kênh."
+  },
+  "Local time (Asia/Ho_Chi_Minh)": {
+    "en": "Local time (Asia/Ho_Chi_Minh)",
+    "vi": "Giờ địa phương (Asia/Ho_Chi_Minh)"
+  },
+  "Preview delivery": {
+    "en": "Preview delivery",
+    "vi": "Xem trước kết quả gửi"
+  },
+  "No preview run yet.": {
+    "en": "No preview run yet.",
+    "vi": "Chưa chạy thử."
+  },
+  "Assistant": {
+    "en": "Assistant",
+    "vi": "Trợ lý"
+  },
+  "Public knowledge sources": {
+    "en": "Public knowledge sources",
+    "vi": "Nguồn dữ liệu công khai"
+  },
+  "Inspect why each item is included or excluded.": {
+    "en": "Inspect why each item is included or excluded.",
+    "vi": "Xem vì sao từng nguồn được đưa vào hoặc loại ra."
+  },
+  "Public CV": {
+    "en": "Public CV",
+    "vi": "CV công khai"
+  },
+  "Included · professional profile": {
+    "en": "Included · professional profile",
+    "vi": "Có dùng · hồ sơ nghề nghiệp"
+  },
+  "Published engineering notes": {
+    "en": "Published engineering notes",
+    "vi": "Ghi chú kỹ thuật đã xuất bản"
+  },
+  "Included · published content": {
+    "en": "Included · published content",
+    "vi": "Có dùng · nội dung đã xuất bản"
+  },
+  "Drafts and private conversations": {
+    "en": "Drafts and private conversations",
+    "vi": "Bản nháp và hội thoại riêng"
+  },
+  "Excluded · owner data": {
+    "en": "Excluded · owner data",
+    "vi": "Không dùng · dữ liệu chủ website"
+  },
+  "Preview source audit": {
+    "en": "Preview source audit",
+    "vi": "Kiểm tra nguồn mẫu"
+  },
+  "Sample index · unchanged": {
+    "en": "Sample index · unchanged",
+    "vi": "Chỉ mục mẫu · Chưa đổi"
+  },
+  "Approve the demo draft?": {
+    "en": "Approve the demo draft?",
+    "vi": "Duyệt bản nháp mẫu?"
+  },
+  "This changes the sample state to approved. No email is sent.": {
+    "en": "This changes the sample state to approved. No email is sent.",
+    "vi": "Thao tác đổi trạng thái mẫu thành đã duyệt và không gửi email."
+  },
+  "Cancel": {
+    "en": "Cancel",
+    "vi": "Hủy"
+  },
+  "Approve mock draft": {
+    "en": "Approve mock draft",
+    "vi": "Duyệt bản nháp mẫu"
+  },
+  "Owner workspace · design preview": {
+    "en": "Owner workspace · design preview",
+    "vi": "Khu vận hành · bản thiết kế"
+  },
+  "Role fit | Vu Vuong Anh": {
+    "en": "Role fit | Vu Vuong Anh",
+    "vi": "Đối chiếu JD · Vu Vuong Anh"
+  },
+  "How does the role line up?": {
+    "en": "How does the role line up?",
+    "vi": "Vị trí phù hợp ở điểm nào?"
+  },
+  "Compare a job description with evidence from this CV. See which requirements are demonstrated and which still need a conversation.": {
+    "en": "Compare a job description with evidence from this CV. See which requirements are demonstrated and which still need a conversation.",
+    "vi": "Đối chiếu mô tả công việc với minh chứng CV, xem yêu cầu đã có bằng chứng và điểm cần trao đổi thêm."
+  },
+  "Job description": {
+    "en": "Job description",
+    "vi": "Mô tả công việc"
+  },
+  "Use sample text in this demo. Paste requirements or import a plain-text JD. For PDF or DOCX, paste the extracted requirements.": {
+    "en": "Use sample text in this demo. Paste requirements or import a plain-text JD. For PDF or DOCX, paste the extracted requirements.",
+    "vi": "Chỉ dùng nội dung mẫu. Dán yêu cầu hoặc nhập JD dạng .txt. Với PDF hoặc DOCX, dán phần văn bản đã trích xuất."
+  },
+  "Role title": {
+    "en": "Role title",
+    "vi": "Tên vị trí"
+  },
+  "Upload a JD (.txt)": {
+    "en": "Upload a JD (.txt)",
+    "vi": "Tải JD (.txt)"
+  },
+  "Requirements, one per line": {
+    "en": "Requirements, one per line",
+    "vi": "Mỗi yêu cầu một dòng"
+  },
+  "Compare with CV": {
+    "en": "Compare with CV",
+    "vi": "Đối chiếu với CV"
+  },
+  "Use sample JD": {
+    "en": "Use sample JD",
+    "vi": "Dùng JD mẫu"
+  },
+  "CV evidence": {
+    "en": "CV evidence",
+    "vi": "Minh chứng từ CV"
+  },
+  "Enter a JD to compare.": {
+    "en": "Enter a JD to compare.",
+    "vi": "Nhập JD để đối chiếu."
+  },
+  "The score is an evidence coverage estimate. Unrecognized or ambiguous requirements remain unverified.": {
+    "en": "The score is an evidence coverage estimate. Unrecognized or ambiguous requirements remain unverified.",
+    "vi": "Điểm ước tính mức độ có minh chứng. Yêu cầu mơ hồ hoặc chưa nhận dạng cần được xác nhận thêm."
+  },
+  "Open résumé / save PDF": {
+    "en": "Open résumé / save PDF",
+    "vi": "Mở CV / lưu PDF"
+  },
+  "Contact options": {
+    "en": "Contact options",
+    "vi": "Cách liên hệ"
+  },
+  "Request a follow-up": {
+    "en": "Request a follow-up",
+    "vi": "Để lại yêu cầu trao đổi"
+  },
+  "View evidence →": {
+    "en": "View evidence →",
+    "vi": "Xem minh chứng →"
+  },
+  "Share this role with the owner?": {
+    "en": "Share this role with the owner?",
+    "vi": "Chia sẻ vị trí với chủ website?"
+  },
+  "The role, JD text and comparison result become a sample request in the local Job pipeline. This preview sends no email.": {
+    "en": "The role, JD text and comparison result become a sample request in the local Job pipeline. This preview sends no email.",
+    "vi": "Vị trí, JD và kết quả đối chiếu sẽ thành một yêu cầu mẫu trong danh sách ứng tuyển cục bộ. Bản mẫu không gửi email."
+  },
+  "Create demo request": {
+    "en": "Create demo request",
+    "vi": "Tạo yêu cầu mẫu"
+  },
+  "Job pipeline | Vu Vuong Anh": {
+    "en": "Job pipeline | Vu Vuong Anh",
+    "vi": "Theo dõi ứng tuyển · Vu Vuong Anh"
+  },
+  "Track incoming JDs, applications, email follow-ups and interview invitations in one place.": {
+    "en": "Track incoming JDs, applications, email follow-ups and interview invitations in one place.",
+    "vi": "Theo dõi JD, tiến độ ứng tuyển, email nhắc lại và lịch phỏng vấn ở một nơi."
+  },
+  "Opportunities": {
+    "en": "Opportunities",
+    "vi": "Cơ hội tuyển dụng"
+  },
+  "Stage": {
+    "en": "Stage",
+    "vi": "Trạng thái"
+  },
+  "All stages": {
+    "en": "All stages",
+    "vi": "Tất cả trạng thái"
+  },
+  "New": {
+    "en": "New",
+    "vi": "Mới"
+  },
+  "Review": {
+    "en": "Review",
+    "vi": "Đang xem"
+  },
+  "Preparing": {
+    "en": "Preparing",
+    "vi": "Đang chuẩn bị"
+  },
+  "Applied": {
+    "en": "Applied",
+    "vi": "Đã ứng tuyển"
+  },
+  "Awaiting reply": {
+    "en": "Awaiting reply",
+    "vi": "Chờ trả lời"
+  },
+  "Interview": {
+    "en": "Interview",
+    "vi": "Phỏng vấn"
+  },
+  "Closed": {
+    "en": "Closed",
+    "vi": "Đã đóng"
+  },
+  "Job details": {
+    "en": "Job details",
+    "vi": "Chi tiết cơ hội"
+  },
+  "Application stage": {
+    "en": "Application stage",
+    "vi": "Trạng thái ứng tuyển"
+  },
+  "Email intake and interview": {
+    "en": "Email intake and interview",
+    "vi": "Email đến và phỏng vấn"
+  },
+  "Test an email extract. This demo reads sample labels, and a person reviews every proposed change.": {
+    "en": "Test an email extract. This demo reads sample labels, and a person reviews every proposed change.",
+    "vi": "Thử lấy thông tin từ email mẫu. Bản thử đọc các nhãn cố định và cần người xác nhận từng thay đổi."
+  },
+  "Load sample interview email": {
+    "en": "Load sample interview email",
+    "vi": "Nạp email phỏng vấn mẫu"
+  },
+  "Email text": {
+    "en": "Email text",
+    "vi": "Nội dung email"
+  },
+  "Extract suggested details": {
+    "en": "Extract suggested details",
+    "vi": "Đề xuất thông tin từ email"
+  },
+  "Interview date and time": {
+    "en": "Interview date and time",
+    "vi": "Ngày và giờ phỏng vấn"
+  },
+  "Time zone": {
+    "en": "Time zone",
+    "vi": "Múi giờ"
+  },
+  "Confirm a time zone": {
+    "en": "Confirm a time zone",
+    "vi": "Xác nhận múi giờ"
+  },
+  "Follow-up or action": {
+    "en": "Follow-up or action",
+    "vi": "Việc cần làm tiếp"
+  },
+  "Confirm demo interview": {
+    "en": "Confirm demo interview",
+    "vi": "Xác nhận lịch mẫu"
+  },
+  "Prepare email or follow-up": {
+    "en": "Prepare email or follow-up",
+    "vi": "Soạn email hoặc nhắc lại"
+  },
+  "Demo recipient": {
+    "en": "Demo recipient",
+    "vi": "Người nhận mẫu"
+  },
+  "Purpose": {
+    "en": "Purpose",
+    "vi": "Mục đích"
+  },
+  "Application": {
+    "en": "Application",
+    "vi": "Ứng tuyển"
+  },
+  "Follow-up": {
+    "en": "Follow-up",
+    "vi": "Nhắc lại"
+  },
+  "Interview confirmation": {
+    "en": "Interview confirmation",
+    "vi": "Xác nhận phỏng vấn"
+  },
+  "Message draft": {
+    "en": "Message draft",
+    "vi": "Nội dung nháp"
+  },
+  "Attachment for application: résumé PDF (sample).": {
+    "en": "Attachment for application: résumé PDF (sample).",
+    "vi": "Tệp đính kèm ứng tuyển: CV PDF (mẫu)."
+  },
+  "Next action and activity": {
+    "en": "Next action and activity",
+    "vi": "Việc tiếp theo và lịch sử"
+  },
+  "Hiring team workspace": {
+    "en": "Hiring team workspace",
+    "vi": "Không gian dành cho nhà tuyển dụng"
+  },
+  "Backend engineering, led with AI.": {
+    "en": "Backend engineering, led with AI.",
+    "vi": "Kỹ thuật backend, dẫn dắt cùng AI."
+  },
+  "View project evidence": {
+    "en": "View project evidence",
+    "vi": "Xem minh chứng dự án"
+  },
+  "Browse work": {
+    "en": "Browse work",
+    "vi": "Khám phá dự án"
+  },
+  "Operating desk": {
+    "en": "Operating desk",
+    "vi": "Bàn điều hành"
+  },
+  "Owner preview": {
+    "en": "Owner preview",
+    "vi": "Bản thử của chủ website"
+  },
+  "Operations navigation": {
+    "en": "Operations navigation",
+    "vi": "Điều hướng vận hành"
+  },
+  "Overview": {
+    "en": "Overview",
+    "vi": "Tổng quan"
+  },
+  "Site content": {
+    "en": "Site content",
+    "vi": "Nội dung website"
+  },
+  "Open appointments": {
+    "en": "Open appointments",
+    "vi": "Lịch phỏng vấn"
+  },
+  "Recruiter requests": {
+    "en": "Recruiter requests",
+    "vi": "Yêu cầu từ nhà tuyển dụng"
+  },
+  "CV language": {
+    "en": "CV language",
+    "vi": "Ngôn ngữ CV"
+  },
+  "Primary": {
+    "en": "Primary",
+    "vi": "Điều hướng chính"
+  },
+  "Owner navigation": {
+    "en": "Owner navigation",
+    "vi": "Điều hướng chủ website"
+  },
+  "Selected evidence": {
+    "en": "Selected evidence",
+    "vi": "Minh chứng tiêu biểu"
+  },
+  "Project index": {
+    "en": "Project index",
+    "vi": "Danh sách dự án"
+  },
+  "Filter projects": {
+    "en": "Filter projects",
+    "vi": "Lọc dự án"
+  },
+  "Conversation options": {
+    "en": "Conversation options",
+    "vi": "Tùy chọn hội thoại"
+  },
+  "Messages": {
+    "en": "Messages",
+    "vi": "Tin nhắn"
+  },
+  "Visitor messages": {
+    "en": "Visitor messages",
+    "vi": "Tin nhắn của khách"
+  },
+  "Vu Vuong Anh on a wooden walkway": {
+    "en": "Vu Vuong Anh on a wooden walkway",
+    "vi": "Vu Vuong Anh trên lối đi bằng gỗ"
+  },
+  "Try healthcare or Redis": {
+    "en": "Try healthcare or Redis",
+    "vi": "Thử y tế hoặc Redis"
+  },
+  "Designing retries for background jobs": {
+    "en": "Designing retries for background jobs",
+    "vi": "Thiết kế retry cho tác vụ nền"
+  },
+  "1 project": {
+    "en": "1 project",
+    "vi": "1 dự án"
+  },
+  " projects": {
+    "en": " projects",
+    "vi": " dự án"
+  },
+  "Visitor": {
+    "en": "Visitor",
+    "vi": "Khách"
+  },
+  "CV assistant": {
+    "en": "CV assistant",
+    "vi": "Trợ lý CV"
+  },
+  "Website owner": {
+    "en": "Website owner",
+    "vi": "Chủ website"
+  },
+  "Java and Spring backend delivery since 2015.": {
+    "en": "Java and Spring backend delivery since 2015.",
+    "vi": "Làm backend Java và Spring từ năm 2015."
+  },
+  "Vinasoy dealer order API latency improved from 30s to 3s.": {
+    "en": "Vinasoy dealer order API latency improved from 30s to 3s.",
+    "vi": "Độ trễ API đặt hàng đại lý Vinasoy giảm từ 30 xuống 3 giây."
+  },
+  "Led backend developers and coordinated technical delivery and QA on OGSC.": {
+    "en": "Led backend developers and coordinated technical delivery and QA on OGSC.",
+    "vi": "Dẫn dắt đội backend, phối hợp triển khai kỹ thuật và QA tại OGSC."
+  },
+  "Jio Health and Wata case evidence in healthcare and insurance.": {
+    "en": "Jio Health and Wata case evidence in healthcare and insurance.",
+    "vi": "Minh chứng y tế và bảo hiểm từ Jio Health và Wata."
+  },
+  "Designed and applied human-governed AI delivery across four projects.": {
+    "en": "Designed and applied human-governed AI delivery across four projects.",
+    "vi": "Thiết kế và áp dụng quy trình AI có con người kiểm soát cho bốn dự án."
+  },
+  "Telebot uses Redis Streams, REST, outbox and idempotency.": {
+    "en": "Telebot uses Redis Streams, REST, outbox and idempotency.",
+    "vi": "Telebot dùng Redis Streams, REST, outbox và idempotency."
+  },
+  "Compare the updated JD to see evidence.": {
+    "en": "Compare the updated JD to see evidence.",
+    "vi": "Đối chiếu lại JD đã sửa để xem minh chứng."
+  },
+  "Sample JD loaded.": {
+    "en": "Sample JD loaded.",
+    "vi": "Đã nạp JD mẫu."
+  },
+  "Choose a .txt file under 32 KB or paste the text.": {
+    "en": "Choose a .txt file under 32 KB or paste the text.",
+    "vi": "Chọn tệp .txt dưới 32 KB hoặc dán văn bản."
+  },
+  "Loaded first 8,000 characters. Review before comparing.": {
+    "en": "Loaded first 8,000 characters. Review before comparing.",
+    "vi": "Đã nạp 8.000 ký tự đầu. Hãy kiểm tra trước khi đối chiếu."
+  },
+  "JD text loaded locally.": {
+    "en": "JD text loaded locally.",
+    "vi": "Đã nạp JD cục bộ."
+  },
+  "Could not read the file. Paste the JD text to continue.": {
+    "en": "Could not read the file. Paste the JD text to continue.",
+    "vi": "Không đọc được tệp. Hãy dán JD để tiếp tục."
+  },
+  "Enter a role title and at least one requirement.": {
+    "en": "Enter a role title and at least one requirement.",
+    "vi": "Nhập tên vị trí và ít nhất một yêu cầu."
+  },
+  "Partial evidence": {
+    "en": "Partial evidence",
+    "vi": "Minh chứng một phần"
+  },
+  "Evidence found": {
+    "en": "Evidence found",
+    "vi": "Có minh chứng"
+  },
+  "Needs confirmation": {
+    "en": "Needs confirmation",
+    "vi": "Cần xác nhận"
+  },
+  "The current CV has no mapped evidence for this requirement.": {
+    "en": "The current CV has no mapped evidence for this requirement.",
+    "vi": "CV hiện chưa có minh chứng tương ứng với yêu cầu này."
+  },
+  "% demo evidence coverage": {
+    "en": "% demo evidence coverage",
+    "vi": "% mức bao phủ minh chứng mẫu"
+  },
+  " supported · ": {
+    "en": " supported · ",
+    "vi": " có minh chứng · "
+  },
+  " partial · ": {
+    "en": " partial · ",
+    "vi": " một phần · "
+  },
+  " needs confirmation. Each line has equal weight; partial evidence counts as half.": {
+    "en": " needs confirmation. Each line has equal weight; partial evidence counts as half.",
+    "vi": " cần xác nhận. Mỗi dòng có trọng số bằng nhau, minh chứng một phần tính một nửa."
+  },
+  "Comparison complete.": {
+    "en": "Comparison complete.",
+    "vi": "Đã đối chiếu xong."
+  },
+  "This exact demo request is already in the owner pipeline.": {
+    "en": "This exact demo request is already in the owner pipeline.",
+    "vi": "Yêu cầu mẫu này đã có trong danh sách ứng tuyển."
+  },
+  "Demo request created. It is visible in Job pipeline on this browser.": {
+    "en": "Demo request created. It is visible in Job pipeline on this browser.",
+    "vi": "Đã tạo yêu cầu mẫu. Có thể xem ở trang Theo dõi ứng tuyển trong trình duyệt này."
+  },
+  "Browser storage is unavailable. The request cannot be shared with another tab.": {
+    "en": "Browser storage is unavailable. The request cannot be shared with another tab.",
+    "vi": "Trình duyệt không lưu được dữ liệu nên yêu cầu không dùng chung giữa các tab."
+  },
+  "Imported lead": {
+    "en": "Imported lead",
+    "vi": "Tin đã nhập"
+  },
+  "Recruiter": {
+    "en": "Recruiter",
+    "vi": "Nhà tuyển dụng"
+  },
+  "Recruiter request": {
+    "en": "Recruiter request",
+    "vi": "Yêu cầu nhà tuyển dụng"
+  },
+  " opportunities": {
+    "en": " opportunities",
+    "vi": " cơ hội"
+  },
+  "No jobs in this stage.": {
+    "en": "No jobs in this stage.",
+    "vi": "Không có cơ hội ở trạng thái này."
+  },
+  "No comparison recorded": {
+    "en": "No comparison recorded",
+    "vi": "Chưa đối chiếu JD"
+  },
+  "Confirmed in demo: ": {
+    "en": "Confirmed in demo: ",
+    "vi": "Đã xác nhận trong bản mẫu: "
+  },
+  "No confirmed appointment.": {
+    "en": "No confirmed appointment.",
+    "vi": "Chưa xác nhận lịch."
+  },
+  " · saved locally; no email sent.": {
+    "en": " · saved locally; no email sent.",
+    "vi": " · lưu cục bộ, chưa gửi email."
+  },
+  "No saved draft.": {
+    "en": "No saved draft.",
+    "vi": "Chưa có bản nháp."
+  },
+  "Review requirements and decide the next step.": {
+    "en": "Review requirements and decide the next step.",
+    "vi": "Xem yêu cầu và chốt bước tiếp theo."
+  },
+  "Source lines:\n": {
+    "en": "Source lines:\n",
+    "vi": "Dòng nguồn:\n"
+  },
+  "No labeled evidence found. Review the email and enter any confirmed details manually.": {
+    "en": "No labeled evidence found. Review the email and enter any confirmed details manually.",
+    "vi": "Không tìm thấy dòng có nhãn. Kiểm tra email và tự nhập thông tin đã xác nhận."
+  },
+  "Confirm the interview with the recruiter.": {
+    "en": "Confirm the interview with the recruiter.",
+    "vi": "Xác nhận lịch phỏng vấn với nhà tuyển dụng."
+  },
+  "Review the recipient, message and any attachment before email delivery.": {
+    "en": "Review the recipient, message and any attachment before email delivery.",
+    "vi": "Kiểm người nhận, nội dung và tệp đính kèm trước khi gửi email."
+  },
+  "Awaiting your reply": {
+    "en": "Awaiting your reply",
+    "vi": "Chờ bạn trả lời"
+  },
+  "Owner replying": {
+    "en": "Owner replying",
+    "vi": "Chủ website đang trao đổi"
+  },
+  "No conversation has been handed over yet.": {
+    "en": "No conversation has been handed over yet.",
+    "vi": "Chưa có hội thoại được chuyển tiếp."
+  },
+  " · Published (demo)": {
+    "en": " · Published (demo)",
+    "vi": " · Đã xuất bản (mẫu)"
+  },
+  " · Draft (demo)": {
+    "en": " · Draft (demo)",
+    "vi": " · Bản nháp (mẫu)"
+  },
+  "Unpublish sample": {
+    "en": "Unpublish sample",
+    "vi": "Gỡ bài mẫu"
+  },
+  "Approved · no external delivery": {
+    "en": "Approved · no external delivery",
+    "vi": "Đã duyệt · chưa gửi ra ngoài"
+  },
+  "Select a report channel first.": {
+    "en": "Select a report channel first.",
+    "vi": "Chọn một kênh báo cáo trước."
+  },
+  "Email · ready": {
+    "en": "Email · ready",
+    "vi": "Email · Sẵn sàng"
+  },
+  "Telegram · retry suggested (sample)": {
+    "en": "Telegram · retry suggested (sample)",
+    "vi": "Telegram · Đề xuất thử lại (mẫu)"
+  },
+  "2 public sources included. Drafts, applications and chats excluded.": {
+    "en": "2 public sources included. Drafts, applications and chats excluded.",
+    "vi": "Có 2 nguồn công khai. Loại trừ bản nháp, hồ sơ ứng tuyển và hội thoại."
+  },
+  "CV assistant · uses public sources": {
+    "en": "CV assistant · uses public sources",
+    "vi": "Trợ lý CV · dùng nguồn công khai"
+  },
+  "Waiting for the website owner · demo": {
+    "en": "Waiting for the website owner · demo",
+    "vi": "Đang chờ chủ website · mẫu"
+  },
+  "Website owner joined · demo": {
+    "en": "Website owner joined · demo",
+    "vi": "Chủ website đã tham gia · mẫu"
+  },
+  "Assistant replied.": {
+    "en": "Assistant replied.",
+    "vi": "Trợ lý đã trả lời."
+  },
+  "Message added to the demo thread.": {
+    "en": "Message added to the demo thread.",
+    "vi": "Đã thêm tin nhắn vào hội thoại mẫu."
+  },
+  "Enter a message before sending.": {
+    "en": "Enter a message before sending.",
+    "vi": "Nhập nội dung trước khi gửi."
+  },
+  "Add a short message before requesting the owner.": {
+    "en": "Add a short message before requesting the owner.",
+    "vi": "Nhập nội dung ngắn trước khi chuyển cho chủ website."
+  },
+  "Demo handoff requested. Your prior messages are included.": {
+    "en": "Demo handoff requested. Your prior messages are included.",
+    "vi": "Đã tạo yêu cầu chuyển tiếp mẫu kèm tin nhắn trước đó."
+  },
+  "I cannot verify that from the public sources available here. You can share the question with the website owner.": {
+    "en": "I cannot verify that from the public sources available here. You can share the question with the website owner.",
+    "vi": "Nguồn công khai hiện chưa đủ để xác nhận. Bạn có thể chuyển câu hỏi cho chủ website."
+  },
+  "At Vinasoy, I reduced a dealer order API from 30 seconds to 3 seconds by addressing N+1 queries, missing indexes and inefficient joins.": {
+    "en": "At Vinasoy, I reduced a dealer order API from 30 seconds to 3 seconds by addressing N+1 queries, missing indexes and inefficient joins.",
+    "vi": "Tại Vinasoy, API đặt hàng đại lý giảm từ 30 xuống 3 giây sau khi sửa N+1, bổ sung index và tối ưu join."
+  },
+  "Telebot uses Redis Stream for asynchronous communication and REST for synchronous calls, with outbox, idempotency and retry patterns.": {
+    "en": "Telebot uses Redis Stream for asynchronous communication and REST for synchronous calls, with outbox, idempotency and retry patterns.",
+    "vi": "Telebot dùng Redis Stream cho giao tiếp bất đồng bộ và REST cho đồng bộ, với outbox, idempotency và retry."
+  },
+  "Vu Vuong Anh has built Java and Spring applications since 2015 in healthcare, finance, insurance, education and telecommunications.": {
+    "en": "Vu Vuong Anh has built Java and Spring applications since 2015 in healthcare, finance, insurance, education and telecommunications.",
+    "vi": "Vu Vuong Anh phát triển ứng dụng Java và Spring từ năm 2015 trong y tế, tài chính, bảo hiểm, giáo dục và viễn thông."
+  },
+  "How did you improve API latency?": {
+    "en": "How did you improve API latency?",
+    "vi": "Bạn tối ưu độ trễ API bằng cách nào?"
+  },
+  "How did you design your microservices?": {
+    "en": "How did you design your microservices?",
+    "vi": "Bạn thiết kế các microservice như thế nào?"
+  },
+  "What is your professional background?": {
+    "en": "What is your professional background?",
+    "vi": "Kinh nghiệm nghề nghiệp của bạn là gì?"
+  }
+}
