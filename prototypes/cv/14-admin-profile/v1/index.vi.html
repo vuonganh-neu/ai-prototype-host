@@ -1,0 +1,97 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồ sơ & dự án · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+
+  <link rel="stylesheet" href="./styles.css">
+
+<script src="../../00-layout/v1/components/admin-config.js" defer></script><script src="../../00-layout/v1/components/ops.js" defer></script>
+<script src="../../00-layout/v1/components/tabs.js" defer></script>
+<script src="../../00-layout/v1/components/media.js" defer></script>
+<script src="./app.js" defer></script>
+</head><body data-surface="owner" data-screen="14-admin-profile">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../06-owner-workspace/v1/index.vi.html"><span class="logo-mark" aria-hidden="true">VA</span>Quản trị CV</a><div class="header-actions"><nav class="language-switch" aria-label="Ngôn ngữ CV"><a href="./index.html" hreflang="en" lang="en">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi" aria-current="true">VI</a></nav><a class="account-button" href="../../16-admin-login/v1/index.vi.html">Đăng nhập quản trị</a></div></div></header>
+<nav class="ops-rail" aria-label="Điều hướng quản trị">
+<div class="rail-group">Vận hành</div>
+<a href="../../06-owner-workspace/v1/index.vi.html#inbox" data-menu-screen="06-owner-workspace">Hộp thư</a>
+<a href="../../08-job-pipeline/v1/index.vi.html" data-menu-screen="08-job-pipeline">Yêu cầu tuyển dụng</a>
+<a href="../../13-collaborations/v1/index.vi.html" data-menu-screen="13-collaborations">Hợp tác &amp; liên kết</a>
+<a href="../../11-contacts/v1/index.vi.html" data-menu-screen="11-contacts">Thông tin liên hệ</a>
+<div class="rail-group">Nội dung</div>
+<a href="../../10-admin-posts/v1/index.vi.html" data-menu-screen="10-admin-posts">Bài viết</a>
+<a href="../../12-assistant-sources/v1/index.vi.html" data-menu-screen="12-assistant-sources">Nguồn trợ lý</a>
+<a href="../../14-admin-profile/v1/index.vi.html#cv-admin" data-menu-screen="14-admin-profile" aria-current="page">Thông tin CV</a>
+<a href="../../14-admin-profile/v1/index.vi.html#project-admin">Dự án tham gia</a>
+<div class="rail-group">Hệ thống</div>
+<a href="../../09-settings/v1/index.vi.html" data-menu-screen="09-settings">Cài đặt</a>
+<a href="../../01-profile/v1/index.vi.html" data-menu-screen="01-profile">Hồ sơ công khai ↗</a>
+</nav>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<header class="wrap page-intro"><h1>Nội dung hồ sơ</h1><p>Biên tập từng nhóm. Dữ liệu lưu ở bản nháp cục bộ để thử giao diện.</p></header>
+    <section class="wrap op-page"><div class="editor-workspace-v1"><div data-work-tabs id="profile-tabs"><div class="work-tabs" role="tablist" aria-label="Nhóm nội dung hồ sơ"><button id="profile-tabs-about-admin-tab" type="button" role="tab" aria-controls="about-admin" aria-selected="true" tabindex="0">Về tôi</button><button id="profile-tabs-cv-admin-tab" type="button" role="tab" aria-controls="cv-admin" aria-selected="false" tabindex="-1">CV</button><button id="profile-tabs-project-admin-tab" type="button" role="tab" aria-controls="project-admin" aria-selected="false" tabindex="-1">Danh sách dự án</button></div><section class="work-tab-panel" id="about-admin" role="tabpanel" aria-labelledby="profile-tabs-about-admin-tab"><form class="form-stack" data-demo-config="profile-content">
+      <div class="field"><label for="profile-headline">Tiêu đề hồ sơ</label><input id="profile-headline" name='profile-headline' type="text" value="Senior Backend Developer" maxlength="120"></div>
+      <div class="field"><label for="about-draft">Giới thiệu · VI</label><textarea id="about-draft" name="about-draft" rows="4" maxlength="500">Phát triển hệ thống Java và Spring từ năm 2015.</textarea></div>
+      <div class="field"><label for="about-en">Giới thiệu · EN</label><textarea id="about-en" name="about-en" rows="4" maxlength="500">Building Java and Spring systems since 2015.</textarea></div>
+      <div class="actions"><button class="button" type="submit">Lưu nháp</button><a href="../../01-profile/v1/index.vi.html">Xem hồ sơ công khai ↗</a></div><p role="status"></p>
+      </form></section><section class="work-tab-panel" id="cv-admin" role="tabpanel" aria-labelledby="profile-tabs-cv-admin-tab" hidden><form class="form-stack" data-demo-config="resume-content">
+      <div class="field"><label for="resume-draft">Tiêu đề CV · EN</label><input id="resume-draft" name='resume-draft' type="text" value="Senior Backend Developer" maxlength="100"></div>
+      <div class="field"><label for="resume-experience">Kinh nghiệm tiêu biểu</label><textarea id="resume-experience" name="resume-experience" rows="4" maxlength="2000">IMT Solutions · Tối ưu API đặt hàng.
+FPT Software · Dẫn dắt triển khai OGSC.</textarea></div>
+      <div class="field"><label for="resume-skills">Kỹ năng chuyên môn</label><textarea id="resume-skills" name="resume-skills" rows="4" maxlength="400">Java, Spring Boot, SQL, Redis Streams</textarea></div>
+      <div class="actions"><button class="button" type="submit">Lưu nháp</button><a href="../../03-resume/v1/index.vi.html">Xem CV công khai ↗</a></div><p role="status"></p>
+      </form></section><section class="work-tab-panel" id="project-admin" role="tabpanel" aria-labelledby="profile-tabs-project-admin-tab" hidden><div class="profile-v1-list"><aside class="op-panel op-panel-body"><h3>Danh sách mẫu</h3>
+      <div class="field"><label for="project-select">Chọn dự án</label><select id="project-select"></select></div></aside>
+      <div class="editor-workspace-v1"><div data-work-tabs id="project-tabs"><div class="work-tabs" role="tablist" aria-label="Biên tập dự án"><button id="project-tabs-project-info-tab" type="button" role="tab" aria-controls="project-info" aria-selected="true" tabindex="0">Thông tin</button><button id="project-tabs-project-media-tab" type="button" role="tab" aria-controls="project-media" aria-selected="false" tabindex="-1">Media</button><button id="project-tabs-project-preview-tab" type="button" role="tab" aria-controls="project-preview" aria-selected="false" tabindex="-1">Xem trước</button></div><section class="work-tab-panel" id="project-info" role="tabpanel" aria-labelledby="project-tabs-project-info-tab"><div class="form-stack"><div class="field"><label for="project-name">Tên dự án</label><input id="project-name" name='project-name' type="text" maxlength="100"></div>
+      <div class="field"><label for="project-role">Vai trò</label><input id="project-role" name='project-role' type="text" maxlength="100"></div>
+      <div class="field"><label for="project-summary">Tóm tắt</label><textarea id="project-summary" name="project-summary" rows="4" maxlength="500"></textarea></div>
+      <div class="actions"><button class="button" type="button" id="save-project">Lưu nháp dự án</button><a href="../../02-projects/v1/index.vi.html">Xem danh mục công khai ↗</a></div>
+      <p id="project-status" role="status"></p></div></section><section class="work-tab-panel" id="project-media" role="tabpanel" aria-labelledby="project-tabs-project-media-tab" hidden><div data-media-root="project-library" class="media-workspace">
+<section>
+  <h3>Thư viện media</h3>
+  <div class="field"><label for="project-library-search">Tìm ảnh</label><input id="project-library-search" type="search" data-media="search"></div>
+  <div class="media-grid workspace-section" data-media="tiles"></div>
+  <p data-media="empty" hidden>Không có ảnh phù hợp.</p>
+  <details class="media-upload">
+    <summary>Tải ảnh lên thư viện</summary>
+    <div class="form-stack">
+      <div class="field"><label for="project-library-file">Ảnh PNG, JPG, WebP · tối đa 600 KB</label><input id="project-library-file" type="file" data-media="file" accept="image/png,image/jpeg,image/webp"></div>
+      <div class="field"><label for="project-library-file-alt">Mô tả ảnh mặc định</label><input id="project-library-file-alt" data-media="file-alt" maxlength="140"></div>
+      <div class="actions"><button class="button secondary" type="button" data-media="upload">Thêm vào thư viện</button></div>
+    </div>
+  </details>
+  <p role="status" data-media="feedback"></p>
+</section>
+<section class="media-details op-panel-body op-panel" data-media="detail" hidden>
+  <h3>Xem ảnh</h3>
+  <img class="media-preview-img" data-media="preview" alt="">
+  <p><strong data-media="name"></strong></p>
+  <p class="muted" data-media="description"></p>
+  <div class="field"><label for="project-library-alt">Mô tả khi hiển thị</label><input id="project-library-alt" data-media="alt" maxlength="140"></div>
+  <div class="actions"><button class="button" type="button" data-media="apply">Dùng làm ảnh bìa</button></div>
+</section>
+<template data-media="tile"><button type="button" class="media-tile"><img alt="" loading="lazy"><strong></strong></button></template>
+</div></section><section class="work-tab-panel" id="project-preview" role="tabpanel" aria-labelledby="project-tabs-project-preview-tab" hidden><article class="op-panel op-panel-body"><h3 id="project-preview-name"></h3><p id="project-preview-role"></p><p id="project-preview-summary"></p>
+      <img id="project-preview-image" class="media-preview-img" alt="" hidden><p id="project-preview-empty">Chưa chọn ảnh bìa.</p></article></section></div></div></div></section></div></div></section>
+</main>
+<!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">Khu vận hành · bản thiết kế</div></footer>
+<!-- /shell:footer -->
+</body></html>
