@@ -1,0 +1,24 @@
+.thread { padding: 1.25rem; border: 1px solid var(--border-subtle); background: white; border-radius: var(--radius-lg); min-width: 0; }
+.thread h2 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+.thread h2 + p { margin-top: .65rem; }
+.messages { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .7rem; max-height: 25rem; overflow: auto; }
+.message { max-width: min(100%, 38rem); padding: .65rem .9rem; background: #edf4ff; border-radius: .65rem; overflow-wrap: anywhere; }
+.message p { white-space: pre-wrap; }
+.message[data-author="visitor"] { background: #e8f6d5; justify-self: end; }
+.message[data-author="owner"] { background: #fff3d4; border: 1px solid #e7cd89; }
+.message a { display: inline-block; color: var(--link); min-height: 44px; padding-top: .5rem; }
+textarea { width: 100%; min-height: 5rem; resize: vertical; padding: .6rem; font: inherit; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .75rem; }
+.status { padding: .55rem .75rem; align-self: start; background: var(--accent-subtle); border-radius: var(--radius-sm); }
+
+.chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(1rem,4vw,3rem); padding-block: 1.5rem; }
+.context h2 { font-size: 1.65rem; margin-bottom: .9rem; }
+.context p, .context h3 { margin-top: .85rem; }
+.context ul { padding-inline-start: 1.25rem; }
+.context a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); }
+.status { margin-top: .85rem; }
+@media(max-width:720px) {
+  .chat-layout { grid-template-columns: 1fr; }
+  .thread { grid-row: 1; }
+  .messages { max-height: 45vh; }
+}
