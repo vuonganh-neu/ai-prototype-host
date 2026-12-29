@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo dõi ứng tuyển · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+<link rel="stylesheet" href="./styles.css">
+<script src="../../00-layout/v1/components/locale.js" defer></script>
+<script src="../../00-layout/v1/components/jobs.js" defer></script>
+<script src="../../00-layout/v1/components/files.js" defer></script>
+<script src="../../00-layout/v1/components/ops.js" defer></script>
+<script src="./app.js" defer></script>
+</head><body data-surface="owner" data-screen="08-job-pipeline">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../06-owner-workspace/v1/index.vi.html"><span class="logo-mark" aria-hidden="true">VA</span>Quản trị CV</a><div class="header-actions"><nav class="language-switch" aria-label="Ngôn ngữ CV"><a href="./index.html" hreflang="en" lang="en">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi" aria-current="true">VI</a></nav><a class="account-button" href="../../16-admin-login/v1/index.vi.html">Đăng nhập quản trị</a></div></div></header>
+<nav class="ops-rail" aria-label="Điều hướng quản trị">
+<div class="rail-group">Vận hành</div>
+<a href="../../06-owner-workspace/v1/index.vi.html#inbox" data-menu-screen="06-owner-workspace">Hộp thư</a>
+<a href="../../08-job-pipeline/v1/index.vi.html" data-menu-screen="08-job-pipeline" aria-current="page">Yêu cầu tuyển dụng</a>
+<a href="../../13-collaborations/v1/index.vi.html" data-menu-screen="13-collaborations">Hợp tác &amp; liên kết</a>
+<a href="../../11-contacts/v1/index.vi.html" data-menu-screen="11-contacts">Thông tin liên hệ</a>
+<div class="rail-group">Nội dung</div>
+<a href="../../10-admin-posts/v1/index.vi.html" data-menu-screen="10-admin-posts">Bài viết</a>
+<a href="../../12-assistant-sources/v1/index.vi.html" data-menu-screen="12-assistant-sources">Nguồn trợ lý</a>
+<a href="../../14-admin-profile/v1/index.vi.html#cv-admin" data-menu-screen="14-admin-profile">Thông tin CV</a>
+<a href="../../14-admin-profile/v1/index.vi.html#project-admin">Dự án tham gia</a>
+<div class="rail-group">Hệ thống</div>
+<a href="../../09-settings/v1/index.vi.html" data-menu-screen="09-settings">Cài đặt</a>
+<a href="../../01-profile/v1/index.vi.html" data-menu-screen="01-profile">Hồ sơ công khai ↗</a>
+</nav>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<header class="wrap page-intro"><h1 tabindex="-1">Yêu cầu tuyển dụng</h1><p>Theo dõi từ khi gửi CV đến các vòng phỏng vấn, bài test và email chốt. Điều chỉnh giai đoạn theo từng công ty.</p></header><section class="wrap op-page"><div class="op-toolbar">
+<div class="field"><label for="job-search">Tìm vị trí, công ty hoặc người liên hệ</label><input id="job-search" type="search" ></div>
+<div class="field"><label for="stage-filter">Giai đoạn</label><select id="stage-filter"><option value="">Tất cả</option><option value="New">Yêu cầu mới</option><option value="Review">Rà JD</option><option value="Applied">Đã gửi CV</option><option value="First interview">Vòng 1 · HR</option><option value="Technical test">Vòng 2 · Test kỹ thuật</option><option value="Final interview">Vòng 3 · Phỏng vấn</option><option value="Offer">Trao đổi offer</option><option value="Closed">Đã đóng</option></select></div>
+<button class="button secondary" type="button" id="job-view" aria-pressed="false">Xem bảng tiến độ</button></div>
+<div id="job-list-panel"><div class="op-panel op-table-box"><table class="op-table" aria-label="Vị trí"><thead><tr><th scope="col">Vị trí</th><th scope="col">Trạng thái</th><th scope="col">Hạn xử lý</th><th scope="col">Việc tiếp theo</th></tr></thead><tbody id="jobs"></tbody></table></div><template id="job-template"><tr><td><button type="button"><strong></strong></button><small data-company></small></td><td><span class="op-chip" data-stage></span></td><td><span data-due></span></td><td><span data-task></span></td></tr></template></div><div class="op-board" id="job-board" hidden></div><p id="queue-status" role="status"></p><dialog class="side-drawer" id="job-drawer" aria-labelledby="job-drawer-title"><header class="drawer-head"><div><p class="eyebrow">Hồ sơ tuyển dụng</p><h2 id="job-drawer-title" tabindex="-1" data-title></h2></div><form method="dialog"><button class="button secondary" autofocus>Đóng</button></form></header><div class="drawer-body"><div id="job-detail" hidden>
+  <p class="eyebrow" id="job-origin"></p><p id="job-score"></p><p id="job-company" class="muted"></p><ol id="job-progress" class="op-stage-list" aria-label="Các bước tuyển dụng"></ol>
+  <div class="field"><label for="stage">Trạng thái ứng tuyển</label><select id="stage"><option value="New">Yêu cầu mới</option><option value="Review">Rà JD</option><option value="Applied">Đã gửi CV</option><option value="First interview">Vòng 1 · HR</option><option value="Technical test">Vòng 2 · Test kỹ thuật</option><option value="Final interview">Vòng 3 · Phỏng vấn</option><option value="Offer">Trao đổi offer</option><option value="Closed">Đã đóng</option></select></div>
+  <details open><summary>Mô tả công việc</summary><p id="job-jd" class="preserve"></p></details><section id="recruiter-contact" hidden><h3>Yêu cầu trao đổi</h3>
+<dl><dt>Email</dt><dd id="recruiter-email"></dd><dt>Lịch đề xuất</dt><dd id="recruiter-slot"></dd><dt>Tin nhắn</dt><dd id="recruiter-message"></dd></dl>
+<button type="button" class="button secondary" id="get-attachment"></button><p id="attachment-status" role="status"></p></section>
+  <details><summary>Email đến và phỏng vấn</summary>
+   <p class="muted">Thử lấy thông tin từ email mẫu. Bản thử đọc các nhãn cố định và cần người xác nhận từng thay đổi.</p>
+   <div class="actions"><button id="sample-email" type="button" class="button secondary">Nạp email phỏng vấn mẫu</button></div>
+   <form id="extract">
+    <div class="field"><label for="mail">Nội dung email</label><textarea id="mail" rows="5" maxlength="5000" required></textarea></div>
+    <button class="button" type="submit">Đề xuất thông tin từ email</button>
+   </form>
+   <form id="confirm-extract" hidden>
+    <div class="field"><label for="start">Ngày và giờ phỏng vấn</label><input id="start" type="datetime-local" required></div>
+    <div class="field"><label for="zone">Múi giờ</label><select id="zone" required><option value="">Xác nhận múi giờ</option><option>Asia/Ho_Chi_Minh</option><option>Asia/Singapore</option><option>UTC</option></select></div>
+    <div class="field"><label for="next-step">Việc cần làm tiếp</label><input id="next-step" maxlength="250"></div>
+    <p id="evidence" class="preserve muted"></p>
+    <button type="submit" class="button">Xác nhận lịch mẫu</button>
+   </form>
+   <p id="appointment" role="status"></p>
+  </details>
+  <details><summary>Soạn email hoặc nhắc lại</summary>
+   <form id="draft-email">
+    <div class="field"><label for="email-to">Người nhận mẫu</label><input type="email" id="email-to" value="recruiting@example.test" required></div>
+    <div class="field"><label for="email-type">Mục đích</label><select id="email-type"><option value="Application">Ứng tuyển</option><option value="Follow-up">Nhắc lại</option><option value="Interview confirmation">Xác nhận phỏng vấn</option></select></div>
+    <div class="field"><label for="email-body">Nội dung nháp</label><textarea id="email-body" required maxlength="3000"></textarea></div>
+    <p>Tệp đính kèm ứng tuyển: CV PDF (mẫu).</p><button class="button" type="submit">Lưu nháp mẫu</button>
+   </form>
+   <p id="draft-state" role="status"></p>
+  </details>
+  <form id="job-plan" class="op-panel op-panel-body workspace-section"><h3>Kế hoạch xử lý</h3>
+      <div class="field"><label for="job-due">Hạn xử lý</label><input id="job-due" type="date" ></div>
+      <div class="field"><label for="job-task">Việc tiếp theo</label><input id="job-task" type="text" maxlength="200"></div>
+      <div class="actions"><button class="button" type="submit">Lưu kế hoạch</button></div><p id="job-plan-status" role="status"></p></form><section aria-labelledby="activity-title"><h3 id="activity-title">Việc tiếp theo và lịch sử</h3><p id="next-action"></p><ol id="history"></ol></section>
+ </div></div><form class="drawer-foot" method="dialog"><button class="button secondary">Đóng</button></form></dialog><template id="history-template"><li></li></template><template id="op-column"><section><h2></h2><div></div></section></template><template id="op-task"><button type="button"><strong></strong><small></small></button></template></section><details class="wrap workspace-card workspace-section" id="recruiting-workflow">
+<summary>Quy trình n8n · tuyển dụng</summary>
+<ol><li>Tiếp nhận JD và tệp đính kèm, kiểm yêu cầu trùng.</li>
+<li>Chuẩn hóa email, vị trí và lịch đề xuất vào hàng chờ.</li>
+<li>Chủ hồ sơ kiểm người nhận, nội dung và tệp trước khi duyệt gửi. Lịch đề xuất cần xác nhận.</li></ol>
+<p>Bản mẫu mô phỏng hàng chờ và các bước duyệt.</p></details>
+</main><!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">Khu vận hành · bản thiết kế</div></footer>
+<!-- /shell:footer -->
+</body></html>

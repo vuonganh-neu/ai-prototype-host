@@ -1,0 +1,15 @@
+.pipeline { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.7fr); gap:1rem; margin-top:1.4rem; align-items:start; }
+.pane { min-width:0; border:1px solid var(--border-subtle); border-radius:16px; padding:clamp(.85rem,3vw,1.5rem); background:var(--bg-surface); }
+.pane h2 { font-size:clamp(1.7rem,4.3vw,2.65rem); margin-bottom:.6rem; overflow-wrap:anywhere; }
+.job-list { display:grid; gap:.6rem; list-style:none; padding:0; margin:.8rem 0; }
+.job-select { width:100%; min-height:44px; text-align:left; background:var(--bg-subtle); color:var(--text-primary); border:1px solid transparent; border-radius:8px; padding:.55rem .7rem; }
+.job-select[aria-pressed=true] { border-color:var(--link); }
+.job-select span { display:block; color:var(--text-muted); font-size:.86rem; }
+.job-detail details { border-top:1px solid var(--border-subtle); margin-top:.85rem; }
+.job-detail summary { font-weight:650; min-height:44px; padding:.55rem 0; cursor:pointer; }
+.job-detail form { display:grid; gap:.6rem; padding:0 0 .65rem; }
+.job-detail textarea { width:100%; min-height:4rem; font:inherit; padding:.5rem; border:1px solid var(--border-strong); border-radius:6px; }
+.job-detail form button, .actions { justify-self:start; }
+.job-detail h3 { margin-top:1rem; }
+.preserve { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:720px) { .pipeline { grid-template-columns:1fr; } }
