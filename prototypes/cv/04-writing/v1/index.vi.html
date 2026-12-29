@@ -1,0 +1,84 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài viết · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+
+  <link rel="stylesheet" href="./styles.css">
+
+<script src="../../00-layout/v1/components/account.js" defer></script>
+<script src="../../00-layout/v1/components/locale.js" defer></script>
+<script src="../../00-layout/v1/mockup.js" defer></script>
+
+<script src="../../00-layout/v1/components/blog.js" defer></script>
+<script src="./app.js" defer></script>
+<link rel="stylesheet" href="../../00-layout/v1/blog.css">
+</head><body data-surface="public" data-screen="04-writing">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../01-profile/v1/index.vi.html"><span class="logo-mark" aria-hidden="true">VA</span>Vu Vuong Anh</a><nav class="site-menu" aria-label="Điều hướng chính" data-part="menu">
+  <a data-menu-screen="01-profile" href="../../01-profile/v1/index.vi.html">Hồ sơ</a>
+  <a data-menu-screen="02-projects" href="../../02-projects/v1/index.vi.html">Dự án</a>
+  <a data-menu-screen="03-resume" href="../../03-resume/v1/index.vi.html">CV</a>
+  <a data-menu-screen="04-writing" aria-current="page" href="../../04-writing/v1/index.vi.html">Bài viết</a>
+  
+
+<a data-menu-screen="05-conversation" href="../../05-conversation/v1/index.vi.html">Hỏi đáp</a><a data-menu-screen="07-role-fit" href="../../07-role-fit/v1/index.vi.html">Đối chiếu JD</a></nav><div class="header-actions"><nav class="language-switch" aria-label="Ngôn ngữ CV"><a href="./index.html" hreflang="en" lang="en">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi" aria-current="true">VI</a></nav><a class="account-button" href="../../15-recruiter-login/v1/index.vi.html" data-demo-account>Đăng nhập</a></div></div></header>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+
+<header class="wrap section page-intro"><h1>Blog kỹ thuật</h1>
+<p>Chia sẻ cách tôi phát triển phần mềm, phân tích các quyết định kỹ thuật và tối ưu hệ thống qua dự án thực tế.</p></header>
+<div class="wrap blog-toolbar"><label for="post-topic">Chủ đề</label><select id="post-topic" hidden><option value="">Tất cả chủ đề</option></select></div>
+<p class="wrap muted" role="status" id="blog-status"></p>
+<div class="wrap blog-grid" id="blog-list"><article class="blog-card" id="ai-delivery" data-featured="true"><p class="eyebrow" data-topic>AI</p><h2>Tổ chức quy trình phát triển phần mềm có AI tham gia</h2><p data-summary>Từ yêu cầu nghiệp vụ đến review và bàn giao, mỗi vai trò cần biết quyết định nào đã chốt và bằng chứng nào còn thiếu.</p><a href="./article.vi.html?post=ai-delivery">Đọc bài →</a></article><article class="blog-card" id="api-latency" data-featured="false"><p class="eyebrow" data-topic>API / SQL</p><h2>Từ 30 giây xuống 3 giây: lần theo độ trễ API đặt hàng</h2><p data-summary>Case Vinasoy về số lượng truy vấn, index và phép join trong luồng đặt hàng đại lý.</p><a href="./article.vi.html?post=api-latency">Đọc bài →</a></article><article class="blog-card" id="redis-notes" data-featured="false"><p class="eyebrow" data-topic>Microservices</p><h2>Khi nào nên thử lại tác vụ nền?</h2><p data-summary>Một cách nhìn về retry, idempotency và outbox từ thiết kế Telebot.</p><a href="./article.vi.html?post=redis-notes">Đọc bài →</a></article></div>
+<template id="post-template"><article class="blog-card"><p class="eyebrow" data-topic></p><h2></h2><p data-summary></p><a>Đọc bài →</a></article></template>
+<div class="site-band band-context"><section class="wrap section curated-reading" aria-labelledby="curated">
+  <h2 id="curated">Bài đọc sưu tầm</h2>
+  <p>Tóm tắt bằng tiếng Việt. Liên kết mở bài gốc bằng tiếng Anh.</p>
+  <div class="reading-grid">
+    <article>
+  <p class="eyebrow">AI</p>
+  <h3 id="source-1">Bắt đầu xây dựng AI agent</h3>
+  <p>Hướng dẫn chọn mô hình, xây công cụ, viết chỉ dẫn và đặt điểm kiểm soát cho AI agent.</p>
+  <p class="source">Nguồn sưu tầm · OpenAI</p>
+  <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" hreflang="en" aria-describedby="source-1">Đọc bài gốc ↗</a>
+</article>
+<article>
+  <p class="eyebrow">Microservices</p>
+  <h3 id="source-2">Cần chuẩn bị gì trước khi dùng microservices?</h3>
+  <p>Các năng lực vận hành cần có, từ triển khai nhanh, giám sát đến phối hợp xử lý sự cố.</p>
+  <p class="source">Nguồn sưu tầm · Martin Fowler</p>
+  <a href="https://martinfowler.com/bliki/MicroservicePrerequisites.html" hreflang="en" aria-describedby="source-2">Đọc bài gốc ↗</a>
+</article>
+<article>
+  <p class="eyebrow">Lập trình phần mềm</p>
+  <h3 id="source-3">Cộng tác với GitHub Flow</h3>
+  <p>Quy trình làm việc theo nhánh, từ mở pull request và review đến hợp nhất thay đổi.</p>
+  <p class="source">Nguồn sưu tầm · GitHub Docs</p>
+  <a href="https://docs.github.com/en/get-started/using-github/github-flow" hreflang="en" aria-describedby="source-3">Đọc bài gốc ↗</a>
+</article>
+  </div>
+</section></div>
+</main>
+<!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">
+  <div><strong>Vu Vuong Anh</strong><p>Lập trình viên backend cấp cao · Thành phố Hồ Chí Minh, Việt Nam</p></div>
+  <div><a href="../../05-conversation/v1/index.vi.html">Đặt câu hỏi hoặc liên hệ</a></div>
+</div></footer>
+<!-- /shell:footer -->
+</body></html>

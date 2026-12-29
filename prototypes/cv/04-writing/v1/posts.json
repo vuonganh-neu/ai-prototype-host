@@ -1,0 +1,105 @@
+[
+  {
+    "id": "ai-delivery",
+    "topic": "AI",
+    "featured": true,
+    "title": {
+      "vi": "Tổ chức quy trình phát triển phần mềm có AI tham gia",
+      "en": "Designing a software delivery workflow with AI"
+    },
+    "summary": {
+      "vi": "Từ yêu cầu nghiệp vụ đến review và bàn giao, mỗi vai trò cần biết quyết định nào đã chốt và bằng chứng nào còn thiếu.",
+      "en": "From requirements to review and handoff, each role needs to know which decisions are settled and which evidence is missing."
+    },
+    "body": {
+      "vi": "## Bắt đầu bằng đầu ra của từng vai trò\nPO xác định kết quả cần đạt. BA ghi quy tắc nghiệp vụ, ngoại lệ và ca nghiệm thu. Designer dùng những dữ kiện đó để dựng và kiểm tra luồng thao tác.\n\n## Đặt điểm duyệt trước khi chuyển bước\nTrước khi code, chuyển luồng đã duyệt thành contract và ca kiểm thử. Khi AI đề xuất thay đổi ngoài phạm vi, ghi lại lý do và đưa cho người có thẩm quyền quyết định.\n\n## Bàn giao bằng bằng chứng\nLưu trong kho dự án phần thay đổi, ca kiểm đã chạy, lỗi còn mở và quyết định cần người duyệt. Có thể đối chiếu cách làm này với Optic Shop, Telebot, CV và Voice Hub.",
+      "en": "## Start with each role’s output\nThe product owner defines the desired outcome. The analyst records rules, exceptions and acceptance cases. The designer uses those to build and validate the flow.\n\n## Review before moving forward\nTurn the approved flow into contracts and tests before coding. When AI proposes a change outside the agreed scope, record the rationale and route it to the person who can decide.\n\n## Hand off evidence\nKeep the change, test results, open issues and decisions for human approval in the repository. This workflow was applied to Optic Shop, Telebot, CV and Voice Hub."
+    },
+    "tags": [
+      "AI",
+      "Review"
+    ]
+  },
+  {
+    "id": "api-latency",
+    "topic": "API / SQL",
+    "title": {
+      "vi": "Từ 30 giây xuống 3 giây: lần theo độ trễ API đặt hàng",
+      "en": "From 30 seconds to 3: tracing a slow order API"
+    },
+    "summary": {
+      "vi": "Case Vinasoy về số lượng truy vấn, index và phép join trong luồng đặt hàng đại lý.",
+      "en": "A Vinasoy case study about query count, indexes and joins in the dealer order flow."
+    },
+    "body": {
+      "vi": "## Đo đường đi của request\nĐộ trễ của API cần được tách theo từng bước. Với luồng đặt hàng đại lý, kiểm tra số truy vấn giúp xác định các lần lấy thêm bản ghi do N+1.\n\n## Kiểm tra index và join\nĐọc kế hoạch thực thi với tham số đại diện. Rà lại index còn thiếu và cách join trước khi so sánh kết quả trên cùng luồng.\n\n## Kết quả\nĐộ trễ ghi nhận trong CV giảm từ 30 giây xuống 3 giây. Chi tiết tải và điều kiện đo đang chờ chủ hồ sơ bổ sung.",
+      "en": "## Measure the request path\nBreak the API latency down by step. In the dealer order flow, counting queries helped identify repeated fetches caused by N+1.\n\n## Inspect indexes and joins\nRead the execution plan with representative parameters. Review missing indexes and joins before comparing results for the same flow.\n\n## Outcome\nThe CV records a drop from 30 seconds to 3 seconds. Load details and measurement conditions are pending confirmation."
+    },
+    "tags": [
+      "SQL",
+      "Hiệu năng"
+    ]
+  },
+  {
+    "id": "redis-notes",
+    "topic": "Microservices",
+    "title": {
+      "vi": "Khi nào nên thử lại tác vụ nền?",
+      "en": "When should a background job retry?"
+    },
+    "summary": {
+      "vi": "Một cách nhìn về retry, idempotency và outbox từ thiết kế Telebot.",
+      "en": "A look at retry, idempotency and outbox from the Telebot design."
+    },
+    "body": {
+      "vi": "## Bắt đầu từ trạng thái lỗi\nNếu bên nhận đã xử lý mà bên gửi chưa nhận xác nhận, gửi lại có thể tạo hiệu ứng trùng. Giữ một mã định danh ổn định cho mỗi tác vụ để bên nhận nhận biết lần gửi lặp.\n\n## Ghép cập nhật với thông điệp cần phát\nOutbox lưu sự kiện cùng thay đổi nghiệp vụ. Một tiến trình riêng chuyển tiếp thông điệp và ghi lại kết quả để truy vết.\n\n## Đặt điều kiện dừng\nXác định lỗi nào có thể thử lại, khoảng chờ và khi nào cần người vận hành kiểm tra.",
+      "en": "## Start with the failure state\nIf a consumer processed a message but the sender missed the acknowledgement, a retry can repeat the effect. Keep a stable identifier for each task so the consumer can recognize duplicates.\n\n## Tie updates to messages\nAn outbox records the event alongside the business update. A separate process relays messages and records outcomes for troubleshooting.\n\n## Decide when to stop\nDefine which errors can be retried, how long to wait and when an operator needs to inspect the issue."
+    },
+    "tags": [
+      "Redis Streams",
+      "Outbox"
+    ]
+  },
+  {
+    "id": "event-delivery",
+    "topic": "Microservices",
+    "tags": [
+      "Outbox",
+      "Redis Streams"
+    ],
+    "demoStatus": "draft",
+    "title": {
+      "vi": "Checklist bàn giao luồng sự kiện",
+      "en": "Event workflow handoff checklist"
+    },
+    "summary": {
+      "vi": "Bản nháp về bước bàn giao và theo dõi lỗi.",
+      "en": "A draft about handoff and failure monitoring."
+    },
+    "body": {
+      "vi": "## Việc cần kiểm tra\nTheo dõi số thông điệp chờ, lần thử lại và lỗi cuối cùng trước khi đưa luồng vào vận hành.",
+      "en": "## Handoff checks\nTrack pending messages, retries and final failures before releasing the workflow."
+    }
+  },
+  {
+    "id": "tech-lead-notes",
+    "topic": "Kỹ thuật",
+    "tags": [
+      "Review",
+      "Bàn giao"
+    ],
+    "demoStatus": "draft",
+    "title": {
+      "vi": "Ghi chú bàn giao dành cho trưởng nhóm",
+      "en": "Tech lead handoff notes"
+    },
+    "summary": {
+      "vi": "Dự thảo cách giữ quyết định và việc đang chờ duyệt.",
+      "en": "Draft notes on decisions and pending reviews."
+    },
+    "body": {
+      "vi": "## Khi bàn giao\nGhi rõ phạm vi, rủi ro còn mở và ai sẽ xác nhận bước tiếp theo.",
+      "en": "## At handoff\nRecord scope, open risks and who will approve the next step."
+    }
+  }
+]
