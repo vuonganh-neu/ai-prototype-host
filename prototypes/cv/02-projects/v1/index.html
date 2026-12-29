@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+
+  <link rel="stylesheet" href="./styles.css">
+
+<script src="../../00-layout/v1/components/account.js" defer></script>
+<script src="../../00-layout/v1/components/locale.js" defer></script>
+<script src="../../00-layout/v1/mockup.js" defer></script>
+
+<script src="./app.js" defer></script>
+</head><body data-surface="public" data-screen="02-projects">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../01-profile/v1/index.html"><span class="logo-mark" aria-hidden="true">VA</span>Vu Vuong Anh</a><nav class="site-menu" aria-label="Primary" data-part="menu">
+  <a data-menu-screen="01-profile" href="../../01-profile/v1/index.html">Profile</a>
+  <a data-menu-screen="02-projects" aria-current="page" href="../../02-projects/v1/index.html">Work</a>
+  <a data-menu-screen="03-resume" href="../../03-resume/v1/index.html">Résumé</a>
+  <a data-menu-screen="04-writing" href="../../04-writing/v1/index.html">Writing</a>
+  
+
+<a data-menu-screen="05-conversation" href="../../05-conversation/v1/index.html">Ask / connect</a><a data-menu-screen="07-role-fit" href="../../07-role-fit/v1/index.html">Role fit</a></nav><div class="header-actions"><nav class="language-switch" aria-label="CV language"><a href="./index.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi">VI</a></nav><a class="account-button" href="../../15-recruiter-login/v1/index.html" data-demo-account>Sign in</a></div></div></header>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<section class="wrap section page-intro">
+  <h1>Projects</h1>
+  <p class="measure">Explore what changed, how it was built and where it was delivered.</p>
+</section>
+<section class="wrap project-index" aria-label="Project index">
+  <form aria-label="Filter projects" id="filters" hidden>
+  <div class="field"><label for="query">Search projects</label>
+    <input id="query" type="search" placeholder="Try healthcare or Redis"></div>
+  <div class="field"><label for="category">Category</label>
+    <select id="category">
+      <option value="">All projects</option>
+      <option value="professional">Professional</option>
+      <option value="personal">Personal</option>
+    </select></div>
+  <button class="button secondary" type="reset">Reset</button>
+</form>
+  <p id="results" role="status" class="muted"></p>
+  <p id="empty" hidden>No projects match your search. Clear the filters to see all projects.</p>
+<div class="catalogue-grid">
+<!-- projects:start -->
+<article class="catalogue-card" id="vinasoy" data-category="professional" data-featured="true">
+<div class="project-visual" data-tone="gold"><span class="project-mark">VINASOY</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">API performance</p><h2>Vinasoy</h2>
+<p class="project-company">Vinasoy / IMT Solutions · Backend · API and SQL performance</p><p class="catalogue-outcome">Cut dealer order API latency from 30 seconds to 3 seconds.</p>
+<ul class="tech-tags"><li>Spring Boot</li><li>Spring Data JPA</li><li>Hibernate</li><li>MariaDB</li></ul>
+<details><summary>View case study</summary><p>Addressed N+1 queries, missing indexes and inefficient joins and SQL while working at IMT Solutions.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-vinasoy" aria-label="View case study · Vinasoy" hidden>View case study</button></div>
+<dialog class="side-drawer" id="case-vinasoy" aria-labelledby="title-vinasoy">
+<header class="drawer-head"><div><p class="eyebrow">API performance</p><h2 id="title-vinasoy">Vinasoy</h2><p>Vinasoy / IMT Solutions</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="gold"><span class="project-mark">VINASOY</span><small>Illustrative identity</small></div><section><h3>Role and approach</h3><p>Backend · API and SQL performance</p><p>Addressed N+1 queries, missing indexes and inefficient joins and SQL while working at IMT Solutions.</p></section>
+<section><h3>Outcome</h3><p>Cut dealer order API latency from 30 seconds to 3 seconds.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Spring Boot</li><li>Spring Data JPA</li><li>Hibernate</li><li>MariaDB</li></ul></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<article class="catalogue-card" id="jio-health" data-category="professional" data-featured="false">
+<div class="project-visual" data-tone="light"><span class="project-mark">JIO HEALTH</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">Clinical workflows</p><h2>Jio Health</h2>
+<p class="project-company">Jio Health · Backend · clinic workflows</p><p class="catalogue-outcome">Built clinic workflows and a configurable clinical decision support rule engine.</p>
+<ul class="tech-tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>Redis</li></ul>
+<details><summary>View case study</summary><p>The rule engine reads examination indicators and suggests conclusions. Doctors retain the final decision. Work included requirements, staff training and deployment.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-jio-health" aria-label="View case study · Jio Health" hidden>View case study</button></div>
+<dialog class="side-drawer" id="case-jio-health" aria-labelledby="title-jio-health">
+<header class="drawer-head"><div><p class="eyebrow">Clinical workflows</p><h2 id="title-jio-health">Jio Health</h2><p>Jio Health</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="light"><span class="project-mark">JIO HEALTH</span><small>Illustrative identity</small></div><section><h3>Role and approach</h3><p>Backend · clinic workflows</p><p>The rule engine reads examination indicators and suggests conclusions. Doctors retain the final decision. Work included requirements, staff training and deployment.</p></section>
+<section><h3>Outcome</h3><p>Built clinic workflows and a configurable clinical decision support rule engine.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>Redis</li></ul></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<article class="catalogue-card" id="ogsc" data-category="professional" data-featured="false">
+<div class="project-visual" data-tone="navy"><span class="project-mark">FPT SOFTWARE</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">Technical delivery</p><h2>OGSC · FPT Software</h2>
+<p class="project-company">FPT Software · OGSC · Technical lead</p><p class="catalogue-outcome">Led a healthcare device data platform through go-live.</p>
+<ul class="tech-tags"><li>Java</li><li>Spring</li><li>AWS ECS</li></ul>
+<details><summary>View case study</summary><p>Prepared architecture and API documentation, coordinated with QA and addressed security findings before release.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-ogsc" aria-label="View case study · OGSC · FPT Software" hidden>View case study</button></div>
+<dialog class="side-drawer" id="case-ogsc" aria-labelledby="title-ogsc">
+<header class="drawer-head"><div><p class="eyebrow">Technical delivery</p><h2 id="title-ogsc">OGSC · FPT Software</h2><p>FPT Software · OGSC</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="navy"><span class="project-mark">FPT SOFTWARE</span><small>Illustrative identity</small></div><section><h3>Role and approach</h3><p>Technical lead</p><p>Prepared architecture and API documentation, coordinated with QA and addressed security findings before release.</p></section>
+<section><h3>Outcome</h3><p>Led a healthcare device data platform through go-live.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Java</li><li>Spring</li><li>AWS ECS</li></ul></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<article class="catalogue-card" id="telebot" data-category="personal" data-featured="false">
+<div class="project-visual" data-tone="light"><span class="project-mark">TELEBOT</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">Microservices</p><h2>Telebot</h2>
+<p class="project-company">Telebot · Service design and development</p><p class="catalogue-outcome">Designed asynchronous services with Redis Stream and synchronous REST communication.</p>
+<ul class="tech-tags"><li>REST</li><li>Redis Streams</li><li>Spring AI</li><li>n8n</li></ul>
+<details><summary>View case study</summary><p>Used the outbox pattern, idempotency and retry along with domain-driven and hexagonal design.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-telebot" aria-label="View case study · Telebot" hidden>View case study</button></div>
+<dialog class="side-drawer" id="case-telebot" aria-labelledby="title-telebot">
+<header class="drawer-head"><div><p class="eyebrow">Microservices</p><h2 id="title-telebot">Telebot</h2><p>Telebot</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="light"><span class="project-mark">TELEBOT</span><small>Illustrative identity</small></div><section><h3>Role and approach</h3><p>Service design and development</p><p>Used the outbox pattern, idempotency and retry along with domain-driven and hexagonal design.</p></section>
+<section><h3>Outcome</h3><p>Designed asynchronous services with Redis Stream and synchronous REST communication.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>REST</li><li>Redis Streams</li><li>Spring AI</li><li>n8n</li></ul></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<article class="catalogue-card" id="voice-hub" data-category="personal" data-featured="false">
+<div class="project-visual" data-tone="navy"><span class="project-mark">VOICE HUB</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">Voice processing</p><h2>Voice Hub</h2>
+<p class="project-company">Voice Hub · Speech workflow design</p><p class="catalogue-outcome">Built workflows for speech-to-text and text-to-speech.</p>
+<ul class="tech-tags"><li>Spring AI</li><li>Redis Streams</li><li>n8n</li><li>STT/TTS</li></ul>
+<details><summary>View case study</summary><p>Applied event-driven and hexagonal design with Redis Stream and n8n.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-voice-hub" aria-label="View case study · Voice Hub" hidden>View case study</button></div>
+<dialog class="side-drawer" id="case-voice-hub" aria-labelledby="title-voice-hub">
+<header class="drawer-head"><div><p class="eyebrow">Voice processing</p><h2 id="title-voice-hub">Voice Hub</h2><p>Voice Hub</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="navy"><span class="project-mark">VOICE HUB</span><small>Illustrative identity</small></div><section><h3>Role and approach</h3><p>Speech workflow design</p><p>Applied event-driven and hexagonal design with Redis Stream and n8n.</p></section>
+<section><h3>Outcome</h3><p>Built workflows for speech-to-text and text-to-speech.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Spring AI</li><li>Redis Streams</li><li>n8n</li><li>STT/TTS</li></ul></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<article class="catalogue-card" id="cv-site" data-category="personal" data-featured="false">
+<div class="project-visual" data-tone="gold"><span class="project-mark">VA / CV</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">Personal project</p><h2>CV platform</h2>
+<p class="project-company">CV platform · Personal website development</p><p class="catalogue-outcome">A personal software project using Docker Compose and observability, with documented AI-assisted delivery.</p>
+<ul class="tech-tags"><li>Spring AI · Redis Streams · n8n</li></ul>
+<details><summary>View case study</summary><p>A personal software project using Docker Compose and observability, with documented AI-assisted delivery.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-cv-site" aria-label="View case study · CV platform" hidden>View case study</button></div>
+<dialog class="side-drawer" id="case-cv-site" aria-labelledby="title-cv-site">
+<header class="drawer-head"><div><p class="eyebrow">Personal project</p><h2 id="title-cv-site">CV platform</h2><p>CV platform</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="gold"><span class="project-mark">VA / CV</span><small>Illustrative identity</small></div><section><h3>Role and approach</h3><p>Personal website development</p><p>A personal software project using Docker Compose and observability, with documented AI-assisted delivery.</p></section>
+<section><h3>Outcome</h3><p>A personal software project using Docker Compose and observability, with documented AI-assisted delivery.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Spring AI · Redis Streams · n8n</li></ul></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<article class="catalogue-card" id="optic-shop" data-category="personal" data-featured="false">
+<div class="project-visual" data-tone="light"><span class="project-mark">OPTIC SHOP</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">Personal project</p><h2>Optic Shop</h2>
+<p class="project-company">Optic Shop · AI-assisted software development</p><p class="catalogue-outcome">A personal project used to practice AI-assisted development with human review and a documented process.</p>
+<ul class="tech-tags"><li>Spring AI · Spring Test</li></ul>
+<details><summary>View case study</summary><p>A personal project used to practice AI-assisted development with human review and a documented process.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-optic-shop" aria-label="View case study · Optic Shop" hidden>View case study</button></div>
+<dialog class="side-drawer" id="case-optic-shop" aria-labelledby="title-optic-shop">
+<header class="drawer-head"><div><p class="eyebrow">Personal project</p><h2 id="title-optic-shop">Optic Shop</h2><p>Optic Shop</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="light"><span class="project-mark">OPTIC SHOP</span><small>Illustrative identity</small></div><section><h3>Role and approach</h3><p>AI-assisted software development</p><p>A personal project used to practice AI-assisted development with human review and a documented process.</p></section>
+<section><h3>Outcome</h3><p>A personal project used to practice AI-assisted development with human review and a documented process.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Spring AI · Spring Test</li></ul></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<!-- projects:end -->
+</div></section>
+<p class="wrap no-print"><a href="../../05-conversation/v1/index.html#composer">Ask about a project →</a></p>
+<div class="site-band band-context"><section class="wrap section" id="domain-analysis">
+ <h2>Business analysis in complex domains</h2>
+ <div class="evidence-grid">
+  <article><h3>Jio Health · Clinical workflows</h3><p>Gathered requirements from clinic end users and built examiner workflows and a database-configurable clinical rules engine. Trained staff and supported deployment. Doctors retain the final decision.</p></article>
+  <article><h3>Wata · Insurance operations</h3><p>Worked onsite on agent recruitment and training, reviewed legacy services and implemented Oracle-backed features and partner integrations.</p></article>
+ </div>
+</section></div>
+<section class="wrap evidence-band" id="delivery-system"><h2>AI delivery workflow</h2>
+ <p>Applied to Optic Shop, Telebot, CV and Voice Hub. The workflow is documented, with role-specific tools, acceptance evidence and human approval gates.</p>
+ <a href="../../04-writing/v1/index.html#ai-delivery">See the detailed process →</a>
+</section><section class="wrap completion" aria-labelledby="completion-note">
+  <h2 id="completion-note">Project evidence and outcomes</h2>
+  <p><strong>To complete</strong> · Awaiting details and approval from the profile owner.</p>
+</section>
+</main>
+<!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">
+  <div><strong>Vu Vuong Anh</strong><p>Senior Backend Developer · Ho Chi Minh City, Vietnam</p></div>
+  <div><a href="../../05-conversation/v1/index.html">Ask a question or get in touch</a></div>
+</div></footer>
+<!-- /shell:footer -->
+</body></html>

@@ -1,0 +1,309 @@
+{
+  "source": {
+    "type": "public_cv_projection",
+    "notes": "CV source and addendum, using previously selected public facts. Edit this file and regenerate the two static pages."
+  },
+  "projects": [
+    {
+      "id": "vinasoy",
+      "category": "professional",
+      "featured": true,
+      "name": {
+        "en": "Vinasoy",
+        "vi": "Vinasoy"
+      },
+      "label": {
+        "en": "API performance",
+        "vi": "Hiệu năng API"
+      },
+      "outcome": {
+        "en": "Cut dealer order API latency from 30 seconds to 3 seconds.",
+        "vi": "Giảm độ trễ API đặt hàng đại lý từ 30 xuống 3 giây."
+      },
+      "details": {
+        "en": "Addressed N+1 queries, missing indexes and inefficient joins and SQL while working at IMT Solutions.",
+        "vi": "Sửa truy vấn N+1, bổ sung index còn thiếu và tối ưu join, SQL khi làm việc tại IMT Solutions."
+      },
+      "tech": {
+        "en": [
+          "Spring Boot",
+          "Spring Data JPA",
+          "Hibernate",
+          "MariaDB"
+        ],
+        "vi": [
+          "Spring Boot",
+          "Spring Data JPA",
+          "Hibernate",
+          "MariaDB"
+        ]
+      },
+      "role": {
+        "vi": "Backend · tối ưu API và SQL",
+        "en": "Backend · API and SQL performance"
+      },
+      "visual": {
+        "mark": "VINASOY",
+        "company": "Vinasoy / IMT Solutions",
+        "tone": "gold",
+        "kind": "illustrative_wordmark"
+      }
+    },
+    {
+      "id": "jio-health",
+      "category": "professional",
+      "featured": false,
+      "name": {
+        "en": "Jio Health",
+        "vi": "Jio Health"
+      },
+      "label": {
+        "en": "Clinical workflows",
+        "vi": "Nghiệp vụ phòng khám"
+      },
+      "outcome": {
+        "en": "Built clinic workflows and a configurable clinical decision support rule engine.",
+        "vi": "Xây quy trình phòng khám và bộ quy tắc có thể cấu hình để hỗ trợ quyết định lâm sàng."
+      },
+      "details": {
+        "en": "The rule engine reads examination indicators and suggests conclusions. Doctors retain the final decision. Work included requirements, staff training and deployment.",
+        "vi": "Bộ quy tắc đọc chỉ số khám và đề xuất kết luận. Bác sĩ ra quyết định cuối. Công việc gồm nhận yêu cầu, đào tạo và triển khai."
+      },
+      "tech": {
+        "en": [
+          "Java",
+          "Spring Boot",
+          "Spring Security",
+          "Redis"
+        ],
+        "vi": [
+          "Java",
+          "Spring Boot",
+          "Spring Security",
+          "Redis"
+        ]
+      },
+      "role": {
+        "vi": "Backend · quy trình phòng khám",
+        "en": "Backend · clinic workflows"
+      },
+      "visual": {
+        "mark": "JIO HEALTH",
+        "company": "Jio Health",
+        "tone": "light",
+        "kind": "illustrative_wordmark"
+      }
+    },
+    {
+      "id": "ogsc",
+      "category": "professional",
+      "featured": false,
+      "name": {
+        "en": "OGSC · FPT Software",
+        "vi": "OGSC · FPT Software"
+      },
+      "label": {
+        "en": "Technical delivery",
+        "vi": "Dẫn dắt triển khai"
+      },
+      "outcome": {
+        "en": "Led a healthcare device data platform through go-live.",
+        "vi": "Dẫn dắt triển khai nền tảng dữ liệu thiết bị y tế đến khi go-live."
+      },
+      "details": {
+        "en": "Prepared architecture and API documentation, coordinated with QA and addressed security findings before release.",
+        "vi": "Viết tài liệu kiến trúc, API, phối hợp QA và xử lý phát hiện bảo mật trước khi phát hành."
+      },
+      "tech": {
+        "en": [
+          "Java",
+          "Spring",
+          "AWS ECS"
+        ],
+        "vi": [
+          "Java",
+          "Spring",
+          "AWS ECS"
+        ]
+      },
+      "role": {
+        "vi": "Trưởng nhóm kỹ thuật",
+        "en": "Technical lead"
+      },
+      "visual": {
+        "mark": "FPT SOFTWARE",
+        "company": "FPT Software · OGSC",
+        "tone": "navy",
+        "kind": "illustrative_wordmark"
+      }
+    },
+    {
+      "id": "telebot",
+      "category": "personal",
+      "featured": false,
+      "name": {
+        "en": "Telebot",
+        "vi": "Telebot"
+      },
+      "label": {
+        "en": "Microservices",
+        "vi": "Microservices"
+      },
+      "outcome": {
+        "en": "Designed asynchronous services with Redis Stream and synchronous REST communication.",
+        "vi": "Thiết kế dịch vụ giao tiếp bất đồng bộ qua Redis Stream và đồng bộ qua REST."
+      },
+      "details": {
+        "en": "Used the outbox pattern, idempotency and retry along with domain-driven and hexagonal design.",
+        "vi": "Dùng outbox, idempotency và retry cùng thiết kế hướng miền và kiến trúc hexagonal."
+      },
+      "tech": {
+        "en": [
+          "REST",
+          "Redis Streams",
+          "Spring AI",
+          "n8n"
+        ],
+        "vi": [
+          "REST",
+          "Redis Streams",
+          "Spring AI",
+          "n8n"
+        ]
+      },
+      "role": {
+        "vi": "Thiết kế và phát triển dịch vụ",
+        "en": "Service design and development"
+      },
+      "visual": {
+        "mark": "TELEBOT",
+        "company": "Telebot",
+        "tone": "light",
+        "kind": "illustrative_wordmark"
+      }
+    },
+    {
+      "id": "voice-hub",
+      "category": "personal",
+      "featured": false,
+      "name": {
+        "en": "Voice Hub",
+        "vi": "Voice Hub"
+      },
+      "label": {
+        "en": "Voice processing",
+        "vi": "Xử lý giọng nói"
+      },
+      "outcome": {
+        "en": "Built workflows for speech-to-text and text-to-speech.",
+        "vi": "Xây luồng chuyển tiếng nói thành văn bản và chuyển văn bản thành tiếng nói."
+      },
+      "details": {
+        "en": "Applied event-driven and hexagonal design with Redis Stream and n8n.",
+        "vi": "Áp dụng thiết kế hướng sự kiện và kiến trúc hexagonal với Redis Stream và n8n."
+      },
+      "tech": {
+        "en": [
+          "Spring AI",
+          "Redis Streams",
+          "n8n",
+          "STT/TTS"
+        ],
+        "vi": [
+          "Spring AI",
+          "Redis Streams",
+          "n8n",
+          "STT/TTS"
+        ]
+      },
+      "role": {
+        "vi": "Thiết kế luồng xử lý tiếng nói",
+        "en": "Speech workflow design"
+      },
+      "visual": {
+        "mark": "VOICE HUB",
+        "company": "Voice Hub",
+        "tone": "navy",
+        "kind": "illustrative_wordmark"
+      }
+    },
+    {
+      "id": "cv-site",
+      "category": "personal",
+      "featured": false,
+      "name": {
+        "en": "CV platform",
+        "vi": "Nền tảng CV"
+      },
+      "label": {
+        "en": "Personal project",
+        "vi": "Dự án cá nhân"
+      },
+      "outcome": {
+        "en": "A personal software project using Docker Compose and observability, with documented AI-assisted delivery.",
+        "vi": "Dự án cá nhân dùng Docker Compose, có giám sát và tài liệu phát triển với AI."
+      },
+      "details": {
+        "en": "",
+        "vi": ""
+      },
+      "tech": {
+        "en": [
+          "Spring AI · Redis Streams · n8n"
+        ],
+        "vi": [
+          "Spring AI · Redis Streams · n8n"
+        ]
+      },
+      "role": {
+        "vi": "Phát triển website cá nhân",
+        "en": "Personal website development"
+      },
+      "visual": {
+        "mark": "VA / CV",
+        "company": "CV platform",
+        "tone": "gold",
+        "kind": "illustrative_wordmark"
+      }
+    },
+    {
+      "id": "optic-shop",
+      "category": "personal",
+      "featured": false,
+      "name": {
+        "en": "Optic Shop",
+        "vi": "Optic Shop"
+      },
+      "label": {
+        "en": "Personal project",
+        "vi": "Dự án cá nhân"
+      },
+      "outcome": {
+        "en": "A personal project used to practice AI-assisted development with human review and a documented process.",
+        "vi": "Dự án cá nhân áp dụng phát triển với AI, con người review và quy trình được tài liệu hóa."
+      },
+      "details": {
+        "en": "",
+        "vi": ""
+      },
+      "tech": {
+        "en": [
+          "Spring AI · Spring Test"
+        ],
+        "vi": [
+          "Spring AI · Spring Test"
+        ]
+      },
+      "role": {
+        "vi": "Thực hành phát triển phần mềm cùng AI",
+        "en": "AI-assisted software development"
+      },
+      "visual": {
+        "mark": "OPTIC SHOP",
+        "company": "Optic Shop",
+        "tone": "light",
+        "kind": "illustrative_wordmark"
+      }
+    }
+  ]
+}
