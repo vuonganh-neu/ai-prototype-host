@@ -1,0 +1,100 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý bài viết · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+
+  <link rel="stylesheet" href="./styles.css">
+
+<script src="../../00-layout/v1/components/blog.js" defer></script>
+<link rel="stylesheet" href="../../00-layout/v1/blog.css">
+<script src="../../00-layout/v1/components/ops.js" defer></script>
+<script src="../../00-layout/v1/components/tabs.js" defer></script>
+<script src="../../00-layout/v1/components/media.js" defer></script>
+<script src="./app.js" defer></script>
+</head><body data-surface="owner" data-screen="10-admin-posts">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../06-owner-workspace/v1/index.vi.html"><span class="logo-mark" aria-hidden="true">VA</span>Quản trị CV</a><div class="header-actions"><nav class="language-switch" aria-label="Ngôn ngữ CV"><a href="./index.html" hreflang="en" lang="en">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi" aria-current="true">VI</a></nav><a class="account-button" href="../../16-admin-login/v1/index.vi.html">Đăng nhập quản trị</a></div></div></header>
+<nav class="ops-rail" aria-label="Điều hướng quản trị">
+<div class="rail-group">Vận hành</div>
+<a href="../../06-owner-workspace/v1/index.vi.html#inbox" data-menu-screen="06-owner-workspace">Hộp thư</a>
+<a href="../../08-job-pipeline/v1/index.vi.html" data-menu-screen="08-job-pipeline">Yêu cầu tuyển dụng</a>
+<a href="../../13-collaborations/v1/index.vi.html" data-menu-screen="13-collaborations">Hợp tác &amp; liên kết</a>
+<a href="../../11-contacts/v1/index.vi.html" data-menu-screen="11-contacts">Thông tin liên hệ</a>
+<div class="rail-group">Nội dung</div>
+<a href="../../10-admin-posts/v1/index.vi.html" data-menu-screen="10-admin-posts" aria-current="page">Bài viết</a>
+<a href="../../12-assistant-sources/v1/index.vi.html" data-menu-screen="12-assistant-sources">Nguồn trợ lý</a>
+<a href="../../14-admin-profile/v1/index.vi.html#cv-admin" data-menu-screen="14-admin-profile">Thông tin CV</a>
+<a href="../../14-admin-profile/v1/index.vi.html#project-admin">Dự án tham gia</a>
+<div class="rail-group">Hệ thống</div>
+<a href="../../09-settings/v1/index.vi.html" data-menu-screen="09-settings">Cài đặt</a>
+<a href="../../01-profile/v1/index.vi.html" data-menu-screen="01-profile">Hồ sơ công khai ↗</a>
+</nav>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<header class="wrap page-intro"><h1 tabindex="-1">Quản lý bài viết</h1><p>Tìm và lọc danh sách, mở bài để sửa Markdown, phân loại hoặc hẹn giờ đăng.</p></header><div class="wrap op-page"><section id="editor-list-view"><div class="op-toolbar">
+    <div class="field"><label for="editor-search">Tìm bài hoặc thẻ</label><input id="editor-search" type="search" ></div>
+    <div class="field"><label for="editor-filter">Trạng thái</label><select id="editor-filter"><option value="">Tất cả</option><option value="draft">Nháp</option><option value="scheduled">Đã hẹn giờ</option><option value="published">Đã xuất bản</option></select></div>
+    <div class="field"><label for="editor-category-filter">Chuyên mục</label><select id="editor-category-filter"><option value="">Mọi chuyên mục</option></select></div>
+    <div class="field"><label for="editor-tag-filter">Thẻ</label><select id="editor-tag-filter"><option value="">Mọi thẻ</option></select></div>
+    <button class="button" id="new-post" type="button">Bài mới</button></div>
+    <div class="op-panel op-table-box"><table class="op-table" aria-label="Bài viết"><thead><tr><th scope="col">Bài viết</th><th scope="col">Chuyên mục</th><th scope="col">Thẻ</th><th scope="col">Trạng thái</th><th scope="col">Lịch đăng</th></tr></thead><tbody id="owner-post-list" data-source="../../04-writing/v1/posts.json"></tbody></table></div><template id="editor-row"><tr><td><button type="button"><strong></strong></button></td><td><span data-category></span></td><td><span data-tags></span></td><td><span data-state class="op-chip"></span></td><td><span data-schedule></span></td></tr></template><p id="post-count" role="status"></p><p><a href="../../04-writing/v1/index.vi.html">Mở blog công khai ↗</a></p></section><section class="editor-workspace-v1" id="editor-workspace" hidden aria-labelledby="editor-title">
+    <form id="post-editor" hidden>
+      <header class="editor-top"><div><button class="button secondary" type="button" id="close-editor">← Danh sách bài</button><h2 id="editor-title" tabindex="-1"></h2></div><div class="field"><label for="post-language">Ngôn ngữ bản soạn</label><select id="post-language" name="post-language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div></header>
+      <div data-work-tabs id="post-tabs"><div class="work-tabs" role="tablist" aria-label="Các bước biên tập"><button id="post-tabs-editor-write-tab" type="button" role="tab" aria-controls="editor-write" aria-selected="true" tabindex="0">Nội dung</button><button id="post-tabs-editor-meta-tab" type="button" role="tab" aria-controls="editor-meta" aria-selected="false" tabindex="-1">Phân loại</button><button id="post-tabs-editor-media-tab" type="button" role="tab" aria-controls="editor-media" aria-selected="false" tabindex="-1">Thư viện media</button><button id="post-tabs-editor-preview-tab" type="button" role="tab" aria-controls="editor-preview" aria-selected="false" tabindex="-1">Xem trước</button><button id="post-tabs-editor-publish-tab" type="button" role="tab" aria-controls="editor-publish" aria-selected="false" tabindex="-1">Xuất bản & lịch</button></div><section class="work-tab-panel" id="editor-write" role="tabpanel" aria-labelledby="post-tabs-editor-write-tab"><div class="form-stack"><div class="field"><label for="post-title">Tiêu đề</label><input id="post-title" name='post-title' type="text" maxlength="120"></div><div class="field"><label for="post-summary">Tóm tắt</label><textarea id="post-summary" name="post-summary" rows="4" maxlength="280"></textarea></div><div class="markdown-entry"><div class="field"><label for="post-markdown">Markdown</label><textarea id="post-markdown" name="post-markdown" rows="4" maxlength=24000></textarea></div></div></div></section><section class="work-tab-panel" id="editor-meta" role="tabpanel" aria-labelledby="post-tabs-editor-meta-tab" hidden><div class="form-grid"><div class="field"><label for="editor-topic">Chuyên mục</label><input id="editor-topic" name='editor-topic' type="text" maxlength=40></div><div class="field"><label for="editor-tags">Thẻ, cách nhau bằng dấu phẩy</label><input id="editor-tags" name='editor-tags' type="text" maxlength=180></div></div></section><section class="work-tab-panel" id="editor-media" role="tabpanel" aria-labelledby="post-tabs-editor-media-tab" hidden><div data-media-root="post-library" class="media-workspace">
+<section>
+  <h3>Thư viện media</h3>
+  <div class="field"><label for="post-library-search">Tìm ảnh</label><input id="post-library-search" type="search" data-media="search"></div>
+  <div class="media-grid workspace-section" data-media="tiles"></div>
+  <p data-media="empty" hidden>Không có ảnh phù hợp.</p>
+  <details class="media-upload">
+    <summary>Tải ảnh lên thư viện</summary>
+    <div class="form-stack">
+      <div class="field"><label for="post-library-file">Ảnh PNG, JPG, WebP · tối đa 600 KB</label><input id="post-library-file" type="file" data-media="file" accept="image/png,image/jpeg,image/webp"></div>
+      <div class="field"><label for="post-library-file-alt">Mô tả ảnh mặc định</label><input id="post-library-file-alt" data-media="file-alt" maxlength="140"></div>
+      <div class="actions"><button class="button secondary" type="button" data-media="upload">Thêm vào thư viện</button></div>
+    </div>
+  </details>
+  <p role="status" data-media="feedback"></p>
+</section>
+<section class="media-details op-panel-body op-panel" data-media="detail" hidden>
+  <h3>Xem ảnh</h3>
+  <img class="media-preview-img" data-media="preview" alt="">
+  <p><strong data-media="name"></strong></p>
+  <p class="muted" data-media="description"></p>
+  <div class="field"><label for="post-library-alt">Mô tả khi hiển thị</label><input id="post-library-alt" data-media="alt" maxlength="140"></div>
+  <div class="actions"><button class="button" type="button" data-media="apply">Chèn vào Markdown</button></div>
+</section>
+<template data-media="tile"><button type="button" class="media-tile"><img alt="" loading="lazy"><strong></strong></button></template>
+</div></section><section class="work-tab-panel" id="editor-preview" role="tabpanel" aria-labelledby="post-tabs-editor-preview-tab" hidden><article class="markdown-preview"><h3 class="editor-preview-heading" id="preview-post-title"></h3><p id="preview-post-summary"></p><div id="preview-post-body"></div></article></section><section class="work-tab-panel" id="editor-publish" role="tabpanel" aria-labelledby="post-tabs-editor-publish-tab" hidden><div class="editor-schedule"><div class="form-grid">
+    <div class="field"><label for="schedule-date">Ngày và giờ đăng</label><input id="schedule-date" name='schedule-date' type="datetime-local" ></div>
+    <div class="field"><label for="schedule-zone">Múi giờ</label><select id="schedule-zone" name="schedule-zone"><option value="Asia/Ho_Chi_Minh">Asia/Ho_Chi_Minh (UTC+7)</option><option value="Asia/Singapore">Asia/Singapore (UTC+8)</option><option value="UTC">UTC</option></select></div></div>
+    <p>Blog kiểm tra lịch khi được mở lại trong trình duyệt này.</p>
+    <div class="actions">
+      <button class="button" type="submit" value="publish">Xuất bản ngay (mẫu)</button>
+      <button class="button secondary" type="submit" value="schedule">Hẹn giờ đăng</button>
+      <button class="button secondary" type="button" id="cancel-schedule" hidden>Hủy lịch</button>
+      <button class="button secondary" type="button" id="unpublish-post" hidden>Gỡ bài</button>
+    </div></div></section></div>
+      <footer class="editor-bottom"><button class="button" type="submit" value="save">Lưu nháp</button><p id="editor-status" role="status"></p></footer>
+    </form></section></div>
+</main>
+<!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">Khu vận hành · bản thiết kế</div></footer>
+<!-- /shell:footer -->
+</body></html>
