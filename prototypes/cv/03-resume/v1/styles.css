@@ -1,0 +1,42 @@
+.resume-doc { width:min(100% - 2rem,55rem); margin:1.4rem auto; }
+.resume-page { padding:clamp(1rem,5vw,3.2rem); background:white; border:1px solid #dce2d8; margin-bottom:1.25rem; }
+.resume-head { border-bottom:1px solid #aabaaf; padding-bottom:.65rem; }
+.resume-head h1 { font-size:clamp(2.3rem,7vw,4.1rem); margin:0; }
+.resume-role { font-weight:700; margin:.3rem 0; }
+.resume-head button { margin-top:.6rem; }
+.resume-page section { margin-top:1.2rem; }
+.resume-page h2 { font-size:clamp(1.4rem,3.5vw,2rem); margin:0 0 .55rem; }
+.resume-page ul { margin:.3rem 0; padding-left:1.25em; }
+.career-row { display:grid; grid-template-columns:9rem 1fr; gap:.5rem; border-top:1px solid #dce2d8; padding:.5rem 0; }
+.career-row h3 { margin:0 0 .15rem; font-size:1rem; }
+.career-row p { margin:0; }
+.date { font-size:.8rem; }
+.skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem 1rem; margin:0; }
+.skills-grid dt { font-weight:700; }
+.skills-grid dd { margin:0; }
+@media screen and (max-width:620px) { .career-row,.skills-grid { grid-template-columns:1fr; } }
+@media print {
+  @page { size:A4; margin:13mm 15mm; }
+  html,body { background:white !important; }
+  body * { color:#111 !important; background:transparent !important; }
+  body { font:10.5pt/1.37 Arial,sans-serif; margin:0; }
+  .site-header,.site-footer,.no-print { display:none !important; }
+  .resume-doc { width:auto; margin:0; }
+  .resume-page { border:0; margin:0; padding:0; }
+  .resume-cont { break-before:page; }
+  .resume-head { padding-bottom:2.6mm; border-color:#555; }
+  .resume-head h1 { font:700 29pt/1.06 Arial,sans-serif; letter-spacing:-.035em; }
+  .resume-head .contact { margin-top:1mm; overflow-wrap:anywhere; }
+  .resume-page section { margin-top:4mm; }
+  .resume-page h2 { font:700 13pt/1.12 Arial,sans-serif; margin:0 0 1.5mm; letter-spacing:0; }
+  .career-row { grid-template-columns:32mm 1fr; gap:3mm; padding:2.4mm 0; border-color:#ccc; break-inside:avoid; }
+  .career-row h3 { font-size:10.5pt; }
+  .date { font-size:9pt; }
+  .skills-grid { gap:2.1mm 4mm; }
+  .resume-page li { margin-bottom:1mm; }
+}
+
+
+.web-career-detail {margin: .45rem 0 .8rem}
+.web-career-detail summary {color: var(--link); font-weight: 700; cursor: pointer}
+.web-career-detail ul {margin: .35rem 0}
