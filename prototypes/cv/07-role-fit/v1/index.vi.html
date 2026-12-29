@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối chiếu JD · Vu Vuong Anh</title>
+<!-- shell:head -->
+<link rel="stylesheet" href="../../00-layout/v1/tokens.css">
+<link rel="stylesheet" href="../../00-layout/v1/shell.css">
+<link rel="stylesheet" href="../../00-layout/v1/base.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/forms.css">
+<link rel="stylesheet" href="../../00-layout/v1/components/dialog.css">
+<link rel="stylesheet" href="../../00-layout/v1/orbit.css">
+<link rel="stylesheet" href="../../00-layout/v1/theme.css">
+<link rel="stylesheet" href="../../00-layout/v1/editorial.css">
+<link rel="stylesheet" href="../../00-layout/v1/operations.css">
+<link rel="stylesheet" href="../../00-layout/v1/v1.css">
+<link rel="icon" href="../../00-layout/v1/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- /shell:head -->
+<link rel="stylesheet" href="./styles.css">
+<script src="../../00-layout/v1/components/account.js" defer></script>
+<script src="../../00-layout/v1/components/locale.js" defer></script>
+<script src="../../00-layout/v1/components/jobs.js" defer></script>
+<script src="../../00-layout/v1/components/files.js" defer></script>
+<script src="./app.js" defer></script>
+</head><body data-surface="public" data-screen="07-role-fit">
+<!-- shell:header -->
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header" data-part="header"><div class="wrap"><a class="logo" href="../../01-profile/v1/index.vi.html"><span class="logo-mark" aria-hidden="true">VA</span>Vu Vuong Anh</a><nav class="site-menu" aria-label="Điều hướng chính" data-part="menu">
+  <a data-menu-screen="01-profile" href="../../01-profile/v1/index.vi.html">Hồ sơ</a>
+  <a data-menu-screen="02-projects" href="../../02-projects/v1/index.vi.html">Dự án</a>
+  <a data-menu-screen="03-resume" href="../../03-resume/v1/index.vi.html">CV</a>
+  <a data-menu-screen="04-writing" href="../../04-writing/v1/index.vi.html">Bài viết</a>
+  
+
+<a data-menu-screen="05-conversation" href="../../05-conversation/v1/index.vi.html">Hỏi đáp</a><a data-menu-screen="07-role-fit" aria-current="page" href="../../07-role-fit/v1/index.vi.html">Đối chiếu JD</a></nav><div class="header-actions"><nav class="language-switch" aria-label="Ngôn ngữ CV"><a href="./index.html" hreflang="en" lang="en">EN</a><a href="./index.vi.html" hreflang="vi" lang="vi" aria-current="true">VI</a></nav><a class="account-button" href="../../15-recruiter-login/v1/index.vi.html" data-demo-account>Đăng nhập</a></div></div></header>
+<!-- /shell:header -->
+<main id="main" tabindex="-1">
+<header class="wrap section page-intro"><p class="eyebrow">Tuyển dụng</p><h1>Vị trí phù hợp ở điểm nào?</h1>
+ <p>Đối chiếu mô tả công việc với minh chứng CV, xem yêu cầu đã có bằng chứng và điểm cần trao đổi thêm.</p>
+</header>
+<div class="wrap account-strip"><p data-account-status role="status">Khách · nội dung tra cứu chỉ lưu trong phiên của tab này.</p></div><div class="site-band band-accent"><div class="wrap fit-layout">
+ <section class="tool-panel" aria-labelledby="input-title"><h2 id="input-title">Mô tả công việc</h2>
+  <p class="muted" id="file-help">Chỉ dùng nội dung mẫu. Dán yêu cầu hoặc nhập JD dạng .txt. Với PDF hoặc DOCX, dán phần văn bản đã trích xuất.</p>
+  <form id="jd-form">
+   <div class="field"><label for="role">Tên vị trí</label><input id="role" maxlength="100" required></div>
+   <div class="field"><label for="jd-file">Tải JD (.txt)</label><input type="file" id="jd-file" accept=".txt,text/plain" aria-describedby="file-help"></div>
+   <div class="field"><label for="jd">Mỗi yêu cầu một dòng</label><textarea id="jd" rows="8" maxlength="8000" required></textarea></div>
+   <div class="actions"><button class="button" type="submit">Đối chiếu với CV</button><button class="button secondary" type="button" id="sample">Dùng JD mẫu</button></div>
+  </form>
+  <p id="input-status" role="status"></p>
+ </section>
+ <section class="tool-panel" aria-labelledby="results-title"><h2 id="results-title">Minh chứng từ CV</h2>
+  <p id="score" class="fit-score" role="status">Nhập JD để đối chiếu.</p>
+  <p id="basis" class="muted">Điểm ước tính mức độ có minh chứng. Yêu cầu mơ hồ hoặc chưa nhận dạng cần được xác nhận thêm.</p>
+  <ol id="findings" class="findings"></ol>
+  <div class="actions">
+   <a class="button secondary" href="../../03-resume/v1/index.vi.html">Mở CV / lưu PDF</a>
+   <a class="button secondary" href="../../05-conversation/v1/index.vi.html">Cách liên hệ</a>
+   <button class="button" type="button" id="request" hidden>Để lại yêu cầu trao đổi</button>
+  </div>
+  <p id="request-status" role="status" tabindex="-1"></p><p id="request-hint" class="muted">Đăng nhập mẫu để lưu yêu cầu trao đổi sau khi có minh chứng phù hợp.</p>
+ </section>
+</div></div>
+<template id="finding-template"><li><strong data-state></strong><p data-requirement></p><p data-evidence></p><a data-link hidden>Xem minh chứng →</a></li></template>
+
+<dialog class="side-drawer" id="request-dialog" aria-labelledby="request-title">
+  <header class="drawer-head"><h2 id="request-title">Yêu cầu trao đổi</h2></header><div class="drawer-body">
+  <p>Tệp JD và thông tin trao đổi sẽ xuất hiện trong Yêu cầu tuyển dụng của bản mẫu.</p>
+  <form id="exchange-form" class="form-grid">
+  <div class="field"><label for="exchange-email">Email công việc (bắt buộc)</label>
+  <input id="exchange-email" name="email" type="email" maxlength="160" required autocomplete="email"></div>
+  <div class="field"><label for="exchange-file">Tệp JD (bắt buộc)</label>
+  <input id="exchange-file" name="attachment" type="file" accept=".pdf,.docx,.txt" aria-describedby="attachment-hint" required>
+  <p class="muted" id="attachment-hint">PDF, DOCX, TXT · ≤ 5 MB</p></div>
+  <div class="field"><label for="exchange-slot">Đề xuất lịch trao đổi nhanh</label>
+  <select id="exchange-slot" name="slot"><option value="">Chọn sau</option><option value="2027-01-14 10:30 (UTC+7)">14/01/2027 · 10:30 (UTC+7)</option><option value="2027-01-15 15:00 (UTC+7)">15/01/2027 · 15:00 (UTC+7)</option></select>
+  <p class="muted">Khung giờ mẫu, chờ chủ hồ sơ xác nhận.</p></div>
+  <div class="field form-span"><label for="exchange-message">Tin nhắn</label><textarea id="exchange-message" name="message" maxlength="1200" rows="4"></textarea></div>
+  <div class="actions form-span"><button class="button secondary" type="button" id="cancel-exchange">Hủy</button><button class="button" type="submit">Lưu yêu cầu mẫu</button></div>
+  <p role="status"></p>
+  </form>
+</div></dialog>
+<section class="wrap section" id="saved-requests" hidden><h2>Yêu cầu đã lưu</h2><p>Chưa có yêu cầu trao đổi.</p><ul class="owner-list"></ul></section>
+
+</main><!-- shell:footer -->
+<footer class="site-footer" data-part="footer"><div class="wrap">
+  <div><strong>Vu Vuong Anh</strong><p>Lập trình viên backend cấp cao · Thành phố Hồ Chí Minh, Việt Nam</p></div>
+  <div><a href="../../05-conversation/v1/index.vi.html">Đặt câu hỏi hoặc liên hệ</a></div>
+</div></footer>
+<!-- /shell:footer -->
+
+</body></html>
