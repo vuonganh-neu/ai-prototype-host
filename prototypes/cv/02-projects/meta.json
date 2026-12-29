@@ -1,0 +1,35 @@
+{
+  "project": "cv",
+  "slug": "02-projects",
+  "title": "Work",
+  "domain": "03-editorial-showcase",
+  "persona": "consumer-reader",
+  "approved_version": "v1",
+  "versions": [
+    {
+      "version": "v1",
+      "created_at": "2026-12-29T10:54:58+07:00",
+      "phase": "P00",
+      "stage": "phase",
+      "notes": "V1 · Bản nền và khung chung sau các vòng góp ý P00.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "behavior_required": true,
+      "layout_hash": "d0d996766b3b549b",
+      "behavior_hash": "56e7aae3f595f189042b8e71b909f0a13eba947c28cd8d29e42285cf338cc1ac",
+      "sealed_at": "2026-12-29T11:06:08+07:00",
+      "sealed_by": "Chủ dự án CV",
+      "human_approval": {
+        "by": "Chủ dự án CV",
+        "at": "2026-12-29T11:06:08+07:00",
+        "rev": 1,
+        "result": "Chốt 16 màn hình V1 cho P00 theo xác nhận của chủ dự án. Bỏ qua review độc lập theo yêu cầu.",
+        "ui_hash": "8396eeaf42cbf3d6"
+      },
+      "promoted_at": "2026-12-29T11:06:54+07:00",
+      "promoted_to": "phase/cv-p00-mockups"
+    }
+  ],
+  "promoted_at": "2026-12-29T11:06:54+07:00"
+}

@@ -1,0 +1,35 @@
+{
+  "project": "cv",
+  "slug": "07-role-fit",
+  "title": "Role fit",
+  "domain": "03-editorial-showcase",
+  "persona": "consumer-reader",
+  "approved_version": "v1",
+  "versions": [
+    {
+      "version": "v1",
+      "created_at": "2026-12-29T10:54:59+07:00",
+      "phase": "P00",
+      "stage": "phase",
+      "notes": "V1 · Bản nền và khung chung sau các vòng góp ý P00.",
+      "rev": 1,
+      "sealed": true,
+      "business_review": "auto",
+      "behavior_required": true,
+      "layout_hash": "d0d996766b3b549b",
+      "behavior_hash": "906bf0c6255de29b07e148dd46701abb3037df9a8fd5cd63e33c9cba71eddc62",
+      "sealed_at": "2026-12-29T11:06:09+07:00",
+      "sealed_by": "Chủ dự án CV",
+      "human_approval": {
+        "by": "Chủ dự án CV",
+        "at": "2026-12-29T11:06:09+07:00",
+        "rev": 1,
+        "result": "Chốt 16 màn hình V1 cho P00 theo xác nhận của chủ dự án. Bỏ qua review độc lập theo yêu cầu.",
+        "ui_hash": "80c7191bb146f8e8"
+      },
+      "promoted_at": "2026-12-29T11:06:55+07:00",
+      "promoted_to": "phase/cv-p00-mockups"
+    }
+  ],
+  "promoted_at": "2026-12-29T11:06:55+07:00"
+}
