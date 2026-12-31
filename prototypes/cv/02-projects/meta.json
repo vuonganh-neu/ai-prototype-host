@@ -37,9 +37,20 @@
       "stage": "phase",
       "notes": "Cập nhật nội dung từ dữ liệu P02, giữ khung v1",
       "rev": 1,
-      "sealed": false,
+      "sealed": true,
       "business_review": "auto",
-      "behavior_required": true
+      "behavior_required": true,
+      "layout_hash": "efb8ae9a0ac6e3d4",
+      "behavior_hash": "96223ae93923d6cb2b23e0ca61ab79a6d3db83f66688bcaabc6bc228d0fd3dcd",
+      "sealed_at": "2026-12-31T13:17:49+07:00",
+      "sealed_by": "Chủ hồ sơ",
+      "human_approval": {
+        "by": "Chủ hồ sơ",
+        "at": "2026-12-31T13:17:49+07:00",
+        "rev": 1,
+        "result": "Chủ hồ sơ chốt mockup P02 và nội dung song ngữ.",
+        "ui_hash": "f97ca3de9e990681"
+      }
     }
   ],
   "promoted_at": "2026-12-29T11:06:54+07:00"

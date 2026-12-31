@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T13:12:23+07:00",
+  "updated_at": "2026-12-31T13:19:31+07:00",
   "projects": [
     {
       "slug": "cv",
@@ -41,7 +41,7 @@
               "stage": "phase",
               "notes": "Cập nhật nội dung từ dữ liệu P02, giữ khung v1",
               "rev": 1,
-              "sealed": false,
+              "sealed": true,
               "review": {
                 "core": null,
                 "business": null,
@@ -84,7 +84,7 @@
               "stage": "phase",
               "notes": "Cập nhật nội dung từ dữ liệu P02, giữ khung v1",
               "rev": 1,
-              "sealed": false,
+              "sealed": true,
               "review": {
                 "core": null,
                 "business": null,
@@ -127,7 +127,7 @@
               "stage": "phase",
               "notes": "Cập nhật nội dung từ dữ liệu P02, giữ khung v1",
               "rev": 1,
-              "sealed": false,
+              "sealed": true,
               "review": {
                 "core": null,
                 "business": null,
