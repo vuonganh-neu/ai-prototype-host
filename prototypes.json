@@ -1,10 +1,11 @@
 {
-  "updated_at": "2026-12-29T11:07:17+07:00",
+  "updated_at": "2026-12-31T11:46:47+07:00",
   "projects": [
     {
       "slug": "cv",
       "phases": [
-        "P00"
+        "P00",
+        "P02"
       ],
       "features": [
         {
@@ -14,7 +15,8 @@
           "persona": "consumer-reader",
           "approved_version": "v1",
           "phases": [
-            "P00"
+            "P00",
+            "P02"
           ],
           "versions": [
             {
@@ -25,6 +27,21 @@
               "notes": "V1 · Bản nền và khung chung sau các vòng góp ý P00.",
               "rev": 1,
               "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v2-p02-content",
+              "created_at": "2026-12-31T10:09:28+07:00",
+              "phase": "P02",
+              "stage": "phase",
+              "notes": "Cập nhật nội dung từ dữ liệu P02, giữ khung v1",
+              "rev": 1,
+              "sealed": false,
               "review": {
                 "core": null,
                 "business": null,
@@ -41,7 +58,8 @@
           "persona": "consumer-reader",
           "approved_version": "v1",
           "phases": [
-            "P00"
+            "P00",
+            "P02"
           ],
           "versions": [
             {
@@ -58,6 +76,21 @@
                 "stale": [],
                 "open": 0
               }
+            },
+            {
+              "version": "v2-p02-content",
+              "created_at": "2026-12-31T10:09:34+07:00",
+              "phase": "P02",
+              "stage": "phase",
+              "notes": "Cập nhật nội dung từ dữ liệu P02, giữ khung v1",
+              "rev": 1,
+              "sealed": false,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
             }
           ]
         },
@@ -68,7 +101,8 @@
           "persona": "consumer-reader",
           "approved_version": "v1",
           "phases": [
-            "P00"
+            "P00",
+            "P02"
           ],
           "versions": [
             {
@@ -79,6 +113,21 @@
               "notes": "V1 · Bản nền và khung chung sau các vòng góp ý P00.",
               "rev": 1,
               "sealed": true,
+              "review": {
+                "core": null,
+                "business": null,
+                "stale": [],
+                "open": 0
+              }
+            },
+            {
+              "version": "v2-p02-content",
+              "created_at": "2026-12-31T10:09:40+07:00",
+              "phase": "P02",
+              "stage": "phase",
+              "notes": "Cập nhật nội dung từ dữ liệu P02, giữ khung v1",
+              "rev": 1,
+              "sealed": false,
               "review": {
                 "core": null,
                 "business": null,

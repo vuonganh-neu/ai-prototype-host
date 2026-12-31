@@ -1,0 +1,361 @@
+{
+  "source": {
+    "type": "public_cv_projection",
+    "notes": "CV source and addendum, using previously selected public facts. Edit this file and regenerate the two static pages."
+  },
+  "projects": [
+    {
+      "id": "telebot",
+      "category": "personal",
+      "featured": true,
+      "name": {
+        "en": "Telebot",
+        "vi": "Telebot"
+      },
+      "label": {
+        "en": "Microservices",
+        "vi": "Microservices"
+      },
+      "outcome": {
+        "en": "Built Channel Hub for Zalo Bot, Zalo OA, Telegram Bot and Messenger Bot. Applications configure connections and manage bot data, credentials, tokens and webhooks; Channel Hub provides two-way connectivity.",
+        "vi": "Xây dựng Channel Hub hỗ trợ Zalo Bot, Zalo OA, Telegram Bot và Messenger Bot. Ứng dụng cấu hình kết nối kênh và quản lý dữ liệu bot, thông tin xác thực, token và webhook; Channel Hub đảm nhiệm kết nối hai chiều giữa kênh và ứng dụng."
+      },
+      "details": {
+        "en": "Used the outbox pattern, idempotency and retry along with domain-driven and hexagonal design.",
+        "vi": "Dùng outbox, idempotency và retry cùng thiết kế hướng miền và kiến trúc hexagonal."
+      },
+      "tech": {
+        "en": [
+          "REST",
+          "Redis Streams",
+          "Spring AI",
+          "n8n"
+        ],
+        "vi": [
+          "REST",
+          "Redis Streams",
+          "Spring AI",
+          "n8n"
+        ]
+      },
+      "role": {
+        "vi": "Thiết kế và phát triển Channel Hub thành thư viện độc lập, có thể dùng chung cho nhiều dự án.",
+        "en": "Designed and developed Channel Hub as an independent reusable library."
+      },
+      "visual": {
+        "mark": "TELEBOT",
+        "company": "Telebot",
+        "tone": "light",
+        "kind": "illustrative_wordmark"
+      },
+      "description": {
+        "vi": "Dự án cá nhân về kết nối hai chiều giữa ứng dụng và các kênh bot.",
+        "en": "A personal project connecting applications and bot channels in both directions."
+      }
+    },
+    {
+      "id": "jio-health",
+      "category": "professional",
+      "featured": false,
+      "name": {
+        "en": "Jio Health",
+        "vi": "Jio Health"
+      },
+      "label": {
+        "en": "Clinical workflows",
+        "vi": "Nghiệp vụ phòng khám"
+      },
+      "outcome": {
+        "en": "Built clinic workflows and a rules engine to help doctors analyze results.",
+        "vi": "Xây dựng quy trình phòng khám và bộ quy tắc hỗ trợ bác sĩ phân tích kết quả."
+      },
+      "details": {
+        "en": "The rule engine reads examination indicators and suggests conclusions. Doctors retain the final decision. Work included requirements, staff training and deployment.",
+        "vi": "Bộ quy tắc đọc chỉ số khám và đề xuất kết luận. Bác sĩ ra quyết định cuối. Công việc gồm nhận yêu cầu, đào tạo và triển khai."
+      },
+      "tech": {
+        "en": [
+          "Java",
+          "Spring Boot",
+          "Spring Security",
+          "Redis",
+          "AWS",
+          "Docker Compose",
+          "Google SDK"
+        ],
+        "vi": [
+          "Java",
+          "Spring Boot",
+          "Spring Security",
+          "Redis",
+          "AWS",
+          "Docker Compose",
+          "Google SDK"
+        ]
+      },
+      "role": {
+        "vi": "Phát triển backend, làm rõ yêu cầu và hỗ trợ triển khai.",
+        "en": "Backend development, requirements clarification and deployment support."
+      },
+      "visual": {
+        "mark": "JIO HEALTH",
+        "company": "Jio Health",
+        "tone": "light",
+        "kind": "illustrative_wordmark"
+      },
+      "description": {
+        "vi": "Hệ thống hỗ trợ quy trình khám và nghiệp vụ phòng khám.",
+        "en": "A system supporting clinic workflows and operations."
+      }
+    },
+    {
+      "id": "ogsc",
+      "category": "professional",
+      "featured": false,
+      "name": {
+        "en": "OGSC",
+        "vi": "OGSC"
+      },
+      "label": {
+        "en": "Technical delivery",
+        "vi": "Dẫn dắt triển khai"
+      },
+      "outcome": {
+        "en": "Led the platform through go-live.",
+        "vi": "Dẫn dắt nền tảng đến khi đưa vào sử dụng."
+      },
+      "details": {
+        "en": "Prepared architecture and API documentation, coordinated with QA and addressed security findings before release.",
+        "vi": "Viết tài liệu kiến trúc, API, phối hợp QA và xử lý phát hiện bảo mật trước khi phát hành."
+      },
+      "tech": {
+        "en": [
+          "Java",
+          "Spring",
+          "JHipster",
+          "Keycloak",
+          "AWS",
+          "Amazon ECS",
+          "Aliyun"
+        ],
+        "vi": [
+          "Java",
+          "Spring",
+          "JHipster",
+          "Keycloak",
+          "AWS",
+          "Amazon ECS",
+          "Aliyun"
+        ]
+      },
+      "role": {
+        "vi": "Trưởng nhóm kỹ thuật; phối hợp phát triển, kiểm thử và triển khai.",
+        "en": "Technical lead coordinating development, QA and deployment."
+      },
+      "visual": {
+        "mark": "OGSC",
+        "company": "FPT Software · OGSC",
+        "tone": "navy",
+        "kind": "illustrative_wordmark"
+      },
+      "description": {
+        "vi": "Nền tảng xử lý dữ liệu thiết bị trong lĩnh vực y tế.",
+        "en": "A healthcare device data platform."
+      }
+    },
+    {
+      "id": "vinasoy",
+      "category": "professional",
+      "featured": false,
+      "name": {
+        "en": "Vinasoy",
+        "vi": "Vinasoy"
+      },
+      "label": {
+        "en": "API performance",
+        "vi": "Hiệu năng API"
+      },
+      "outcome": {
+        "en": "Improved system latency and supported deployment quality.",
+        "vi": "Cải thiện độ trễ hệ thống và hỗ trợ đảm bảo chất lượng triển khai."
+      },
+      "details": {
+        "en": "Addressed N+1 queries, missing indexes and inefficient joins and SQL while working at IMT Solutions.",
+        "vi": "Sửa truy vấn N+1, bổ sung index còn thiếu và tối ưu join, SQL khi làm việc tại IMT Solutions."
+      },
+      "tech": {
+        "en": [
+          "Spring Boot",
+          "Spring Data JPA",
+          "Hibernate",
+          "MariaDB",
+          "Azure",
+          "Kubernetes"
+        ],
+        "vi": [
+          "Spring Boot",
+          "Spring Data JPA",
+          "Hibernate",
+          "MariaDB",
+          "Azure",
+          "Kubernetes"
+        ]
+      },
+      "role": {
+        "vi": "Phát triển backend, phân tích và tối ưu hệ thống.",
+        "en": "Backend development, analysis and system optimization."
+      },
+      "visual": {
+        "mark": "VINASOY",
+        "company": "Vinasoy / IMT Solutions",
+        "tone": "gold",
+        "kind": "illustrative_wordmark"
+      },
+      "description": {
+        "vi": "Hệ thống phục vụ hoạt động bán lẻ và quản lý kênh phân phối.",
+        "en": "A system for retail operations and distribution channels."
+      }
+    },
+    {
+      "id": "voice-hub",
+      "category": "personal",
+      "featured": false,
+      "name": {
+        "en": "Voice Hub",
+        "vi": "Voice Hub"
+      },
+      "label": {
+        "en": "Voice processing",
+        "vi": "Xử lý giọng nói"
+      },
+      "outcome": {
+        "en": "Completed the voice-to-intent-to-device-to-voice flow and built Interaction Runtime, a library for managing voice-oriented conversation state.",
+        "vi": "Hoàn thành luồng chính từ nhận tiếng nói, hiểu yêu cầu và thực thi qua API đến phản hồi bằng giọng nói. Xây dựng thư viện Interaction Runtime để quản lý trạng thái hội thoại, tập trung vào tương tác bằng giọng nói."
+      },
+      "details": {
+        "en": "Applied event-driven and hexagonal design with Redis Stream and n8n.",
+        "vi": "Áp dụng thiết kế hướng sự kiện và kiến trúc hexagonal với Redis Stream và n8n."
+      },
+      "tech": {
+        "en": [
+          "Spring AI",
+          "Redis Streams",
+          "n8n",
+          "STT/TTS"
+        ],
+        "vi": [
+          "Spring AI",
+          "Redis Streams",
+          "n8n",
+          "STT/TTS"
+        ]
+      },
+      "role": {
+        "vi": "Thiết kế và phát triển luồng tương tác, xử lý ý định và kết nối thiết bị.",
+        "en": "Designed and developed the interaction flow, intent processing and device integrations."
+      },
+      "visual": {
+        "mark": "VOICE HUB",
+        "company": "Voice Hub",
+        "tone": "navy",
+        "kind": "illustrative_wordmark"
+      },
+      "description": {
+        "vi": "Dự án cá nhân cho phép người dùng ra lệnh, đặt câu hỏi và điều khiển thiết bị bằng giọng nói. Hệ thống kết hợp AI để hiểu ý định, gọi API thiết bị và phản hồi kết quả bằng giọng nói.",
+        "en": "A personal project for voice commands, questions and device control. AI interprets intent, calls device APIs and responds by voice."
+      }
+    },
+    {
+      "id": "cv-site",
+      "category": "personal",
+      "featured": false,
+      "name": {
+        "en": "CV platform",
+        "vi": "Nền tảng CV"
+      },
+      "label": {
+        "en": "Personal project",
+        "vi": "Dự án cá nhân"
+      },
+      "outcome": {
+        "en": "Built a project with a documented, AI-assisted delivery workflow.",
+        "vi": "Xây dựng dự án với quy trình phát triển có AI hỗ trợ và tài liệu đi kèm."
+      },
+      "details": {
+        "en": "",
+        "vi": ""
+      },
+      "tech": {
+        "en": [
+          "Spring AI",
+          "Redis Streams",
+          "n8n"
+        ],
+        "vi": [
+          "Spring AI",
+          "Redis Streams",
+          "n8n"
+        ]
+      },
+      "role": {
+        "vi": "Thiết kế và phát triển website.",
+        "en": "Website design and development."
+      },
+      "visual": {
+        "mark": "VA / CV",
+        "company": "CV platform",
+        "tone": "gold",
+        "kind": "illustrative_wordmark"
+      },
+      "description": {
+        "vi": "Dự án website hồ sơ cá nhân.",
+        "en": "A personal profile website."
+      }
+    },
+    {
+      "id": "optic-shop",
+      "category": "personal",
+      "featured": false,
+      "name": {
+        "en": "Optic Shop",
+        "vi": "Optic Shop"
+      },
+      "label": {
+        "en": "Personal project",
+        "vi": "Dự án cá nhân"
+      },
+      "outcome": {
+        "en": "Built software for optical stores and eye care clinics, applying AI throughout development under human oversight.",
+        "vi": "Xây dựng hệ thống phần mềm cho cửa hàng và phòng khám nhãn khoa, ứng dụng AI trong toàn bộ quá trình phát triển dưới sự kiểm soát của con người."
+      },
+      "details": {
+        "en": "",
+        "vi": ""
+      },
+      "tech": {
+        "en": [
+          "Spring AI",
+          "Spring Test"
+        ],
+        "vi": [
+          "Spring AI",
+          "Spring Test"
+        ]
+      },
+      "role": {
+        "vi": "Thiết kế và phát triển sản phẩm cùng AI, với con người kiểm duyệt và kiểm soát toàn bộ dự án.",
+        "en": "Product design and development with AI assistance, under human review and control throughout the project."
+      },
+      "visual": {
+        "mark": "OPTIC SHOP",
+        "company": "Optic Shop",
+        "tone": "light",
+        "kind": "illustrative_wordmark"
+      },
+      "description": {
+        "vi": "Hệ thống phần mềm phục vụ cửa hàng và phòng khám chuyên về nhãn khoa.",
+        "en": "A software system for optical stores and eye care clinics."
+      }
+    }
+  ]
+}
