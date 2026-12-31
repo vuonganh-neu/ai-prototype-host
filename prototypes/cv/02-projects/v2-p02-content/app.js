@@ -14,7 +14,7 @@ function filterProjects() {
     entry.hidden = !(matchesText && matchesCategory);
     if (!entry.hidden) count += 1;
   }
-  results.textContent = count === 1 ? cvText('1 project') : count + cvText(' projects');
+  results.textContent = document.documentElement.lang === 'vi' ? `Đang hiển thị ${count} dự án tiêu biểu` : `Showing ${count} selected ${count === 1 ? 'project' : 'projects'}`;
   empty.hidden = count > 0;
 }
 

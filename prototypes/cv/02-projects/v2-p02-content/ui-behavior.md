@@ -23,3 +23,6 @@ Mỗi dự án có nhận diện minh họa theo JSON. Bật bộ lọc, mở ca
 
 ## Phản hồi P02
 - Telebot được đưa lên vị trí dự án nổi bật đầu tiên; OGSC hiển thị đúng tên dự án. Nội dung Optic Shop thể hiện AI hỗ trợ và con người kiểm soát.
+
+## Nội dung được duyệt mới
+- Danh sách chỉ tính các dự án tiêu biểu đang hiển thị; thử tìm kiếm và bộ lọc để kiểm số lượng. My School có đủ mô tả, vai trò, công nghệ và kết quả.

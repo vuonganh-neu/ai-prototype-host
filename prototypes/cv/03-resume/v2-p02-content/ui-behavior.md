@@ -22,3 +22,6 @@ Mở chi tiết kinh nghiệm, chuyển EN/VI và thử bản in. Menu công c�
 
 ## Phản hồi P02
 - Mục chứng chỉ chưa có nội dung được tạm ẩn; nội dung kỹ năng, kinh nghiệm và dự án đã cập nhật. In / lưu PDF dùng chính trang CV hiện tại.
+
+## Nội dung được duyệt mới
+- Kỹ năng mô tả kinh nghiệm áp dụng; các nút bài viết ở trạng thái chưa khả dụng và không xuất hiện trong bản in. Email xuất hiện trên trang và trong PDF; không hiển thị số điện thoại.

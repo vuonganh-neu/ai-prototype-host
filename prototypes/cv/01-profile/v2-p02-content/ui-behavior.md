@@ -19,3 +19,6 @@ Kiểm khoảng cách tiêu đề, dấu tiếng Việt và nhóm nút ở 390, 
 ## Nội dung được duyệt — P02
 - Bốn kết quả ngắn gọn hiển thị theo lưới; chọn Xem thêm hoặc dùng bàn phím để mở từng mục Về tôi ngay trong trang, chọn Thu gọn để đóng.
 - Bốn bài viết có nút Xem thêm chưa khả dụng cho tới khi bài viết được xuất bản.
+
+## Nội dung được duyệt mới
+- Liên hệ bằng email được duyệt; không hiển thị số điện thoại.

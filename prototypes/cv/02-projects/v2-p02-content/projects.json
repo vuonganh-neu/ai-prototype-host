@@ -109,6 +109,71 @@
       }
     },
     {
+      "id": "my-school",
+      "category": "professional",
+      "featured": false,
+      "name": {
+        "vi": "My School",
+        "en": "My School"
+      },
+      "label": {
+        "vi": "Giáo dục · Quản lý trường học",
+        "en": "Education · School management"
+      },
+      "description": {
+        "vi": "Hệ thống quản lý trường THPT và kết nối nhà trường, phụ huynh, học sinh, theo định hướng ứng dụng công nghệ thông tin trong giáo dục. Các chức năng gồm lịch công tác, bài giảng, lớp học, điểm danh và điểm thi.",
+        "en": "A secondary school management and communication system connecting schools, parents and students, supporting educational technology adoption. Features include schedules, lessons, classes, attendance and exam results."
+      },
+      "role": {
+        "vi": "Tham gia khởi động dự án; xây dựng architecture, rules và conventions; phát triển và triển khai toàn bộ backend.",
+        "en": "Helped initiate the project; established architecture, rules and conventions; developed and deployed the full backend."
+      },
+      "outcome": {
+        "vi": "Triển khai thành công tại ba trường ở Thái Bình.",
+        "en": "Successfully deployed at three schools in Thái Bình."
+      },
+      "details": {
+        "vi": "",
+        "en": ""
+      },
+      "tech": {
+        "vi": [
+          "Java",
+          "Spring",
+          "JWT",
+          "Kubernetes",
+          "MySQL",
+          "Amazon SES",
+          "Amazon S3",
+          "Amazon SQS",
+          "Firebase Cloud Messaging",
+          "Grafana",
+          "Loki",
+          "Promtail"
+        ],
+        "en": [
+          "Java",
+          "Spring",
+          "JWT",
+          "Kubernetes",
+          "MySQL",
+          "Amazon SES",
+          "Amazon S3",
+          "Amazon SQS",
+          "Firebase Cloud Messaging",
+          "Grafana",
+          "Loki",
+          "Promtail"
+        ]
+      },
+      "visual": {
+        "mark": "MY SCHOOL",
+        "company": "Tripath Vietnam",
+        "tone": "light",
+        "kind": "illustrative_wordmark"
+      }
+    },
+    {
       "id": "ogsc",
       "category": "professional",
       "featured": false,

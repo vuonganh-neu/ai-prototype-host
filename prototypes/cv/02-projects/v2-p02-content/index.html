@@ -24,7 +24,7 @@
 <script src="../../00-layout/v1/components/locale.js" defer></script>
 <script src="../../00-layout/v1/mockup.js" defer></script>
 
-<script src="./app.js" defer></script>
+<script src="./app.js?v=p02-selected-projects" defer></script>
 </head><body data-surface="public" data-screen="02-projects">
 <!-- shell:header -->
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,8 +39,8 @@
 <!-- /shell:header -->
 <main id="main" tabindex="-1">
 <section class="wrap section page-intro">
-  <h1>Projects</h1>
-  <p class="measure">Explore what changed, how it was built and where it was delivered.</p>
+  <h1>Selected projects</h1>
+  <p class="measure">A selection of projects, the challenges involved, my role and the results.</p>
 </section>
 <section class="wrap project-index" aria-label="Project index">
   <form aria-label="Filter projects" id="filters" hidden>
@@ -54,7 +54,7 @@
     </select></div>
   <button class="button secondary" type="reset">Reset</button>
 </form>
-  <p id="results" role="status" class="muted"></p>
+  <p id="results" role="status" class="muted">Showing 8 selected projects</p>
   <p id="empty" hidden>No projects match your search. Clear the filters to see all projects.</p>
 <div class="catalogue-grid">
 <!-- projects:start -->
@@ -82,6 +82,19 @@
 <header class="drawer-head"><div><p class="eyebrow">Clinical workflows</p><h2 id="title-jio-health">Jio Health</h2><p>Jio Health</p></div>
 <form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
 <div class="drawer-body"><div class="project-visual" data-tone="light"><span class="project-mark">JIO HEALTH</span><small>Illustrative identity</small></div><section><h3>Project description</h3><p>A system supporting clinic workflows and operations.</p></section><section><h3>Role</h3><p>Backend development, requirements clarification and deployment support.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>Redis</li><li>AWS</li><li>Docker Compose</li><li>Google SDK</li></ul></section><section><h3>Outcome</h3><p>Built clinic workflows and a rules engine to help doctors analyze results.</p></section></div>
+<form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
+</article>
+<article class="catalogue-card" id="my-school" data-category="professional" data-featured="false">
+<div class="project-visual" data-tone="light"><span class="project-mark">MY SCHOOL</span><small>Illustrative identity</small></div>
+<div class="project-copy"><p class="eyebrow">Education · School management</p><h2>My School</h2>
+<p class="project-company">Tripath Vietnam · Helped initiate the project; established architecture, rules and conventions; developed and deployed the full backend.</p><p class="catalogue-outcome">Successfully deployed at three schools in Thái Bình.</p>
+<ul class="tech-tags"><li>Java</li><li>Spring</li><li>JWT</li><li>Kubernetes</li><li>MySQL</li><li>Amazon SES</li><li>Amazon S3</li><li>Amazon SQS</li><li>Firebase Cloud Messaging</li><li>Grafana</li><li>Loki</li><li>Promtail</li></ul>
+<details><summary>View details</summary><h3>Project description</h3><p>A secondary school management and communication system connecting schools, parents and students, supporting educational technology adoption. Features include schedules, lessons, classes, attendance and exam results.</p><h3>Role</h3><p>Helped initiate the project; established architecture, rules and conventions; developed and deployed the full backend.</p><h3>Technology</h3><ul class="tech-tags"><li>Java</li><li>Spring</li><li>JWT</li><li>Kubernetes</li><li>MySQL</li><li>Amazon SES</li><li>Amazon S3</li><li>Amazon SQS</li><li>Firebase Cloud Messaging</li><li>Grafana</li><li>Loki</li><li>Promtail</li></ul><h3>Outcome</h3><p>Successfully deployed at three schools in Thái Bình.</p></details>
+<button class="button secondary" type="button" data-open-dialog="case-my-school" aria-label="View details · My School" hidden>View details</button></div>
+<dialog class="side-drawer" id="case-my-school" aria-labelledby="title-my-school">
+<header class="drawer-head"><div><p class="eyebrow">Education · School management</p><h2 id="title-my-school">My School</h2><p>Tripath Vietnam</p></div>
+<form method="dialog"><button class="button secondary" autofocus>Close</button></form></header>
+<div class="drawer-body"><div class="project-visual" data-tone="light"><span class="project-mark">MY SCHOOL</span><small>Illustrative identity</small></div><section><h3>Project description</h3><p>A secondary school management and communication system connecting schools, parents and students, supporting educational technology adoption. Features include schedules, lessons, classes, attendance and exam results.</p></section><section><h3>Role</h3><p>Helped initiate the project; established architecture, rules and conventions; developed and deployed the full backend.</p></section><section><h3>Technology</h3><ul class="tech-tags"><li>Java</li><li>Spring</li><li>JWT</li><li>Kubernetes</li><li>MySQL</li><li>Amazon SES</li><li>Amazon S3</li><li>Amazon SQS</li><li>Firebase Cloud Messaging</li><li>Grafana</li><li>Loki</li><li>Promtail</li></ul></section><section><h3>Outcome</h3><p>Successfully deployed at three schools in Thái Bình.</p></section></div>
 <form class="drawer-foot" method="dialog"><button class="button secondary">Close</button></form></dialog>
 </article>
 <article class="catalogue-card" id="ogsc" data-category="professional" data-featured="false">
@@ -151,7 +164,7 @@
 </article>
 <!-- projects:end -->
 </div></section>
-<p class="wrap no-print"><a href="../../05-conversation/v1/index.html#composer">Ask about a project →</a></p>
+<p class="wrap no-print"><a href="mailto:vuonganh.developer@gmail.com">Ask about a project by email →</a></p>
 <div class="site-band band-context" hidden><section class="wrap section" id="domain-analysis">
  <h2>Business analysis in complex domains</h2>
  <div class="evidence-grid">
@@ -170,7 +183,7 @@
 <!-- shell:footer -->
 <footer class="site-footer" data-part="footer"><div class="wrap">
   <div><strong>Vu Vuong Anh</strong><p>Senior Backend Developer</p></div>
-  <div><a href="../../05-conversation/v1/index.html">Ask a question or get in touch</a></div>
+  <div><a href="mailto:vuonganh.developer@gmail.com">vuonganh.developer@gmail.com</a></div>
 </div></footer>
 <!-- /shell:footer -->
 </body></html>
