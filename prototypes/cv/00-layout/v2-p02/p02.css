@@ -1,0 +1,21 @@
+/* P02: consistent calls to action and non-modal focused reading. */
+.profile-section > .about-grid { align-items: stretch; overflow: visible; }
+.about-slot { position: relative; min-width: 0; min-height: 15.5rem; }
+.about-slot.is-open { z-index: 20; }
+.about-card { box-sizing: border-box; min-height: 100%; height: 100%; }
+.about-card summary { box-sizing: border-box; min-height: 15.5rem; display: flex; flex-direction: column; }
+.about-card-title { line-height: 1.35; min-height: 2.7em; }
+.about-card-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; line-height: 1.55; min-height: 4.65em; }
+.about-card-action.button { align-self: flex-end; margin: auto 0 0; padding: .55rem 1rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.about-card-action::after, html[lang="en"] .about-card-action::after { content: none !important; }
+.about-card[open] { position: absolute; inset: 0 auto auto 0; width: 100%; height: auto; min-height: 100%; border: 2px solid transparent; background: linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--p02-glow-angle), #274b91, #f8d87c, #fff, #5888da, #274b91) border-box; box-shadow: 0 12px 30px #10295133; animation: p02-border-glow 4s linear infinite; }
+.about-card[open] summary { min-height: 0; padding-bottom: 0; }
+.about-card[open] .about-card-title { min-height: 0; }
+.about-card[open] .about-card-preview, .about-card[open] .about-card-action { display: none; }
+.about-card[open] .about-card-rest { padding: .6rem 1rem 1rem; }
+.band-featured .workspace-card { display: flex; flex-direction: column; }
+.band-featured .workspace-card p { margin-bottom: 1rem; }
+.band-featured .workspace-card > button { align-self: flex-end; margin-top: auto; }
+@property --p02-glow-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes p02-border-glow { to { --p02-glow-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .about-card[open] { animation: none; border-color: #315d9f; } }

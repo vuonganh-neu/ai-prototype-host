@@ -1,0 +1,37 @@
+:root {
+  --bg-canvas: #f7faff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #edf4ff;
+  --text-primary: #0c2443;
+  --text-secondary: #35516c;
+  --text-muted: #49647c;
+  --border-subtle: #d3e1ef;
+  --border-strong: #a4b9cf;
+  --accent-primary: #baf16b;
+  --accent-subtle: #f2fbdc;
+  --link: #104ebb;
+  --signal: #235dde;
+  --font-sans: 'Avenir Next', Avenir, Arial, sans-serif;
+  --font-display: 'Avenir Next', Avenir, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+}
+
+:root {
+  --bg-canvas: #f8f5ef;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #eaf1e9;
+  --text-primary: #21362e;
+  --text-secondary: #40574f;
+  --text-muted: #56675e;
+  --border-subtle: #dedfd5;
+  --border-strong: #a9b8ac;
+  --accent-primary: #bef0a8;
+  --accent-subtle: #e9f3db;
+  --link: #285c4f;
+  --font-sans: 'Avenir Next', Arial, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}

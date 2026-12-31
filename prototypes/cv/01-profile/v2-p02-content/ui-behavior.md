@@ -12,7 +12,7 @@ Kiểm khoảng cách tiêu đề, dấu tiếng Việt và nhóm nút ở 390, 
 
 ## P02 — cập nhật nội dung
 
-- Mở trang tiếng Việt để xem nội dung được cập nhật từ nguồn P02; bản tiếng Anh có liên kết đến nội dung tiếng Việt đầy đủ.
+- Mở trang tiếng Việt để xem nội dung được cập nhật từ nguồn P02; bản tiếng Anh dùng cùng cấu trúc và nội dung đã dịch.
 - Khung, điều hướng và các thao tác đã chốt ở v1 được giữ; các liên kết giữa ba màn dẫn tới bản P02.
 - Thông tin cá nhân/liên hệ ngoài phạm vi DEC-002 không hiển thị. Chưa có URL bài viết thì không hiện liên kết bài viết.
 
@@ -26,3 +26,7 @@ Kiểm khoảng cách tiêu đề, dấu tiếng Việt và nhóm nút ở 390, 
 ## Phản hồi giao diện P02
 - Bốn mục Về tôi xem trước tối đa ba dòng. Chọn Xem thêm để mở nội dung đầy đủ nổi tại chỗ; rời chuột, chuyển focus ra ngoài, click ra ngoài hoặc nhấn Escape để đóng. Viền sáng chuyển động dừng khi bật giảm chuyển động.
 - Các nút xem thêm bài viết căn phải; bài viết chưa xuất bản vẫn chưa khả dụng.
+
+## P02 — ngôn ngữ và layout chung
+
+Chọn EN hoặc VI để đổi nội dung ngay trên cùng trang; điều hướng giữa ba màn giữ ngôn ngữ đang chọn. Địa chỉ `index.vi.html` cũ chuyển tiếp đến trang tiếng Việt. Nội dung công khai nằm trong `content.json`, khung chung ở `00-layout/v2-p02`; mở qua HTTP.

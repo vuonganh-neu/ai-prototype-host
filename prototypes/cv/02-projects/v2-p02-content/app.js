@@ -23,3 +23,5 @@ filters.addEventListener('submit', (event) => event.preventDefault());
 filters.addEventListener('input', filterProjects);
 filters.addEventListener('reset', () => queueMicrotask(filterProjects));
 filterProjects();
+
+document.addEventListener('cv:locale-changed', filterProjects);
