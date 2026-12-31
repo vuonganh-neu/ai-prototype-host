@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
 <!-- /shell:head -->
 
-  <link rel="stylesheet" href="./styles.css?v=p02-approved-2">
+  <link rel="stylesheet" href="./styles.css?v=p02-read-more-4">
 
 <script src="../../00-layout/v1/components/account.js" defer></script>
 <script src="../../00-layout/v1/components/locale.js" defer></script>
@@ -164,7 +164,7 @@
 </article>
 <!-- projects:end -->
 </div></section>
-<p class="wrap no-print"><a href="mailto:vuonganh.developer@gmail.com">Hỏi về một dự án qua email →</a></p>
+<p class="wrap no-print"><a href="mailto:developer.vuonganh@gmail.com">Hỏi về một dự án qua email →</a></p>
 <section class="wrap section" id="p02-ai-delivery" hidden><p class="eyebrow">Kinh nghiệm · 2026</p><h2>Phát triển phần mềm bằng AI dưới sự giám sát của con người</h2><p>Thiết kế và áp dụng quy trình có tài liệu để AI agent phân tích yêu cầu, thiết kế, lập trình, kiểm thử, viết tài liệu và review độc lập. Con người xác định mục đích, duyệt quyết định chính, xử lý ngoại lệ và chốt kết quả.</p><p><a href="#optic-shop">Optic Shop</a> · <a href="#telebot">Telebot</a> · <a href="#cv-site">CV</a> · <a href="#voice-hub">Voice Hub</a></p><details><summary>Xem quy trình và kết quả</summary><ul><li>Xây dựng và áp dụng thành công quy trình cho Optic Shop, Telebot, CV và Voice Hub.</li><li>Thiết kế quy trình cho ba cách làm: bảo trì phần mềm, xây MVP mới và phát triển sản phẩm theo phase.</li><li>Kết hợp thứ tự stage kiểu Waterfall với demo và nhìn lại theo Scrum, dùng bảng Kanban theo dõi công việc và bàn giao.</li><li>Đưa kiểm thử kiến trúc, unit và integration vào quy trình, cùng review độc lập từ AI agent không tham gia viết thay đổi.</li><li>Theo dõi được tiến độ và quyết định qua brief phase, contract, bàn giao stage và bằng chứng kiểm thử dùng lại giữa các phiên agent.</li><li>Tách stage bằng Git worktree và slot cục bộ để kiểm thử hoặc demo trước khi chạy CI và CD tự động tới development và staging.</li><li>Kiểm soát token bằng ngữ cảnh giới hạn theo vai trò và stage, dùng lại tài liệu đã duyệt và giới hạn vòng review, sửa.</li></ul><h3>Hình thức triển khai</h3><ul><li><strong>Bảo trì:</strong> Tái hiện lỗi, xác nhận hành vi mong đợi, sửa đúng phạm vi và chạy kiểm thử hồi quy liên quan.</li><li><strong>Xây MVP mới:</strong> Xác định bản phát hành nhỏ nhất có ích, dựng prototype các luồng chính và kiểm tiêu chí nghiệm thu trước khi mở rộng.</li><li><strong>Phát triển theo phase:</strong> Đặt kết quả có thể bàn giao cho mỗi phase, rồi điều phối các stage phụ thuộc hoặc song song bằng contract và tài liệu bàn giao.</li></ul><h3>Vai trò và trách nhiệm</h3><ul><li><strong>Chủ sản phẩm (PO):</strong> Định nghĩa ý tưởng, mục tiêu và ưu tiên; duyệt phạm vi, quyết định chính và kết quả cuối.</li><li><strong>Phân tích nghiệp vụ (BA):</strong> Làm rõ yêu cầu, quy tắc nghiệp vụ, tiêu chí nghiệm thu và câu hỏi còn mở.</li><li><strong>Thiết kế (Designer):</strong> Tạo và hoàn thiện prototype, đặc tả tương tác và đầu ra bàn giao.</li><li><strong>Lập trình viên:</strong> Thực hiện thay đổi đã thống nhất, tuân thủ quy tắc dự án, cập nhật mã và tài liệu kỹ thuật.</li><li><strong>Kiểm thử / QA:</strong> Viết và chạy kiểm thử kiến trúc, unit, integration và ghi lại kết quả có thể tái hiện.</li><li><strong>DevOps:</strong> Chuẩn bị môi trường cục bộ độc lập, hỗ trợ preview và duy trì CI/CD cho development, staging.</li><li><strong>Reviewer độc lập:</strong> Đối chiếu thay đổi với phạm vi, contract và bằng chứng kiểm thử trong phiên tách khỏi người viết.</li></ul><h3>Các stage</h3><ol><li><strong>Mục đích và phạm vi:</strong> Mục tiêu đã duyệt; Phạm vi và kết quả của phase; Quyết định còn mở</li><li><strong>Yêu cầu và thiết kế:</strong> Yêu cầu và tiêu chí nghiệm thu; Prototype tương tác khi cần; Quyết định thiết kế</li><li><strong>Contract và kế hoạch:</strong> Giao diện và contract dữ liệu đã duyệt khi áp dụng; Ranh giới stage, phụ thuộc và kế hoạch kiểm thử</li><li><strong>Triển khai mã:</strong> Thay đổi mã trong phạm vi; Kiểm thử kiến trúc, unit và integration khi phù hợp; Tài liệu và bàn giao stage</li><li><strong>Kiểm chứng và review độc lập:</strong> Bằng chứng kiểm thử hoặc demo cục bộ; Kết quả CI; Báo cáo review độc lập; Phê duyệt hoặc quyết định xử lý của con người</li><li><strong>Phát hành và nhìn lại:</strong> Triển khai development hoặc staging qua CI/CD khi áp dụng; Demo phase; Quyết định, bài học và việc theo dõi</li></ol><h3>Các quyết định của con người</h3><ul><li>Xác định ý tưởng và kết quả mong đợi.</li><li>Duyệt phạm vi, thiết kế và các đánh đổi quan trọng.</li><li>Xử lý ngoại lệ, yêu cầu chưa rõ và các vấn đề được chuyển lên.</li><li>Review kết quả cuối và cho phép phát hành.</li></ul></details></section>
 <div class="site-band band-context" hidden><section class="wrap section" id="domain-analysis">
  <h2>Phân tích các nghiệp vụ phức tạp</h2>
@@ -184,7 +184,7 @@
 <!-- shell:footer -->
 <footer class="site-footer" data-part="footer"><div class="wrap">
   <div><strong>Vu Vuong Anh</strong><p>Lập trình viên backend cấp cao</p></div>
-  <div><a href="mailto:vuonganh.developer@gmail.com">vuonganh.developer@gmail.com</a></div>
+  <div><a href="mailto:developer.vuonganh@gmail.com">developer.vuonganh@gmail.com</a></div>
 </div></footer>
 <!-- /shell:footer -->
 </body></html>

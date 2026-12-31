@@ -25,3 +25,6 @@ Mở chi tiết kinh nghiệm, chuyển EN/VI và thử bản in. Menu công c�
 
 ## Nội dung được duyệt mới
 - Kỹ năng mô tả kinh nghiệm áp dụng; các nút bài viết ở trạng thái chưa khả dụng và không xuất hiện trong bản in. Email xuất hiện trên trang và trong PDF; không hiển thị số điện thoại.
+
+## Phản hồi giao diện P02
+- Nút bài viết sau từng nhóm kỹ năng cách khung nội dung và căn phải; nút vẫn không xuất hiện khi in.

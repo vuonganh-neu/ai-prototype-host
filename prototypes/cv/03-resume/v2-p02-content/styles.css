@@ -44,3 +44,6 @@
 @media print { .completion { display: none !important; } }
 
 .completion[hidden] { display: none !important; }
+
+/* Website-only article links sit apart from the skill grid, aligned right. */
+.resume-page .skills-grid + .button { display: flex; width: max-content; max-width: 100%; margin: .85rem 0 0 auto; justify-content: center; white-space: normal; text-align: center; }

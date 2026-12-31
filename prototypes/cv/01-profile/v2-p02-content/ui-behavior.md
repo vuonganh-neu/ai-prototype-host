@@ -17,8 +17,12 @@ Kiểm khoảng cách tiêu đề, dấu tiếng Việt và nhóm nút ở 390, 
 - Thông tin cá nhân/liên hệ ngoài phạm vi DEC-002 không hiển thị. Chưa có URL bài viết thì không hiện liên kết bài viết.
 
 ## Nội dung được duyệt — P02
-- Bốn kết quả ngắn gọn hiển thị theo lưới; chọn Xem thêm hoặc dùng bàn phím để mở từng mục Về tôi ngay trong trang, chọn Thu gọn để đóng.
+- Bốn kết quả ngắn gọn hiển thị theo lưới; chọn Xem thêm hoặc dùng bàn phím để mở từng mục Về tôi ngay trong trang, nhấp ra ngoài, rời focus hoặc nhấn Escape để đóng.
 - Bốn bài viết có nút Xem thêm chưa khả dụng cho tới khi bài viết được xuất bản.
 
 ## Nội dung được duyệt mới
 - Liên hệ bằng email được duyệt; không hiển thị số điện thoại.
+
+## Phản hồi giao diện P02
+- Bốn mục Về tôi xem trước tối đa ba dòng. Chọn Xem thêm để mở nội dung đầy đủ nổi tại chỗ; rời chuột, chuyển focus ra ngoài, click ra ngoài hoặc nhấn Escape để đóng. Viền sáng chuyển động dừng khi bật giảm chuyển động.
+- Các nút xem thêm bài viết căn phải; bài viết chưa xuất bản vẫn chưa khả dụng.

@@ -26,3 +26,6 @@ Mỗi dự án có nhận diện minh họa theo JSON. Bật bộ lọc, mở ca
 
 ## Nội dung được duyệt mới
 - Danh sách chỉ tính các dự án tiêu biểu đang hiển thị; thử tìm kiếm và bộ lọc để kiểm số lượng. My School có đủ mô tả, vai trò, công nghệ và kết quả.
+
+## Phản hồi giao diện P02
+- Nút Xem chi tiết được căn về bên phải trong thẻ dự án.
