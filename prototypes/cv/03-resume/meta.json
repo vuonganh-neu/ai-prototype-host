@@ -4,7 +4,7 @@
   "title": "Résumé",
   "domain": "03-editorial-showcase",
   "persona": "consumer-reader",
-  "approved_version": "v1",
+  "approved_version": "v2-p02-content",
   "versions": [
     {
       "version": "v1",
@@ -50,8 +50,10 @@
         "rev": 1,
         "result": "Chủ hồ sơ chốt mockup P02 và nội dung song ngữ.",
         "ui_hash": "8db06897ec82926d"
-      }
+      },
+      "promoted_at": "2026-12-31T13:23:42+07:00",
+      "promoted_to": "phase-cv-p02-mockups"
     }
   ],
-  "promoted_at": "2026-12-29T11:06:54+07:00"
+  "promoted_at": "2026-12-31T13:23:42+07:00"
 }

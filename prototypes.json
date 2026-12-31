@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T13:19:31+07:00",
+  "updated_at": "2026-12-31T13:26:18+07:00",
   "projects": [
     {
       "slug": "cv",
@@ -13,7 +13,7 @@
           "title": "Profile",
           "domain": "03-editorial-showcase",
           "persona": "consumer-reader",
-          "approved_version": "v1",
+          "approved_version": "v2-p02-content",
           "phases": [
             "P00",
             "P02"
@@ -56,7 +56,7 @@
           "title": "Work",
           "domain": "03-editorial-showcase",
           "persona": "consumer-reader",
-          "approved_version": "v1",
+          "approved_version": "v2-p02-content",
           "phases": [
             "P00",
             "P02"
@@ -99,7 +99,7 @@
           "title": "Résumé",
           "domain": "03-editorial-showcase",
           "persona": "consumer-reader",
-          "approved_version": "v1",
+          "approved_version": "v2-p02-content",
           "phases": [
             "P00",
             "P02"
